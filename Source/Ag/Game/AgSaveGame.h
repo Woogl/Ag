@@ -7,6 +7,16 @@
 #include "AgSaveGame.generated.h"
 
 USTRUCT()
+struct FAgTreasureChestItems
+{
+	GENERATED_BODY()
+
+	/** 상자에 남은 아이템 ID와 수입니다. */
+	UPROPERTY()
+	TMap<FName, int32> Items;
+};
+
+USTRUCT()
 struct FAgDungeonProgress
 {
 	GENERATED_BODY()
@@ -18,6 +28,10 @@ struct FAgDungeonProgress
 	/** 연 장치(성문) 액터의 이름입니다. */
 	UPROPERTY()
 	TSet<FName> OpenedDevices;
+
+	/** 연 보물상자 액터의 이름과 그 상자에 남은 아이템입니다. */
+	UPROPERTY()
+	TMap<FName, FAgTreasureChestItems> Chests;
 };
 
 /** 저장 슬롯 하나의 내용입니다. 읽고 쓰는 일은 UAgSaveSubsystem이 맡습니다. */

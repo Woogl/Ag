@@ -65,6 +65,9 @@ public:
 
 	bool IsDeviceOpened(const AActor& Device) const;
 
+	/** 그 보물상자에 남은 아이템입니다. 연 적 없는 상자는 nullptr입니다. */
+	const TMap<FName, int32>* FindChestItems(const AActor& Chest) const;
+
 	void SetItemCounts(const TMap<FName, int32>& Counts);
 
 	void SetLastStage(FName Stage);
@@ -72,6 +75,8 @@ public:
 	void SetRestedCheckpoint(const AActor& Checkpoint);
 
 	void AddOpenedDevice(const AActor& Device);
+
+	void SetChestItems(const AActor& Chest, const TMap<FName, int32>& Remaining);
 
 	/** 그 월드의 던전 진행(휴식한 체크포인트, 연 장치)을 지웁니다. */
 	void ClearDungeonProgress(const UWorld& World);

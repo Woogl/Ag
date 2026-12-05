@@ -162,6 +162,13 @@ bool UAgSaveSubsystem::IsDeviceOpened(const AActor& Device) const
 	return Progress && Progress->OpenedDevices.Contains(Device.GetFName());
 }
 
+const TMap<FName, int32>* UAgSaveSubsystem::FindChestItems(const AActor& Chest) const
+{
+	const FAgDungeonProgress* Progress = Current->Dungeons.Find(AgSaveSubsystemPrivate::GetDungeonKey(*Chest.GetWorld()));
+	const FAgTreasureChestItems* ChestItems = Progress ? Progress->Chests.Find(Chest.GetFName()) : nullptr;
+	return ChestItems ? &ChestItems->Items : nullptr;
+}
+
 void UAgSaveSubsystem::SetItemCounts(const TMap<FName, int32>& Counts)
 {
 	if (!Current->ItemCounts.OrderIndependentCompareEqual(Counts))
@@ -194,6 +201,17 @@ void UAgSaveSubsystem::AddOpenedDevice(const AActor& Device)
 {
 	Current->Dungeons.FindOrAdd(AgSaveSubsystemPrivate::GetDungeonKey(*Device.GetWorld())).OpenedDevices.Add(Device.GetFName());
 	Save();
+}
+
+void UAgSaveSubsystem::SetChestItems(const AActor& Chest, const TMap<FName, int32>& Remaining)
+{
+	FAgDungeonProgress& Progress = Current->Dungeons.FindOrAdd(AgSaveSubsystemPrivate::GetDungeonKey(*Chest.GetWorld()));
+	FAgTreasureChestItems* ChestItems = Progress.Chests.Find(Chest.GetFName());
+	if (!ChestItems || !ChestItems->Items.OrderIndependentCompareEqual(Remaining))
+	{
+		Progress.Chests.Add(Chest.GetFName()).Items = Remaining;
+		Save();
+	}
 }
 
 void UAgSaveSubsystem::ClearDungeonProgress(const UWorld& World)
