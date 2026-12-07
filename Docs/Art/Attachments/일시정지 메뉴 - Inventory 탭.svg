@@ -6,24 +6,23 @@
   <rect x="48" y="48" width="1824" height="984" fill="none" stroke="#9aa4b1" stroke-width="2" stroke-dasharray="12 10" opacity="0.4"/>
   <text x="56" y="34" font-size="16" fill="#9aa4b1">일시정지 메뉴 · Inventory 탭 · 기준 해상도 1920 × 1080</text>
 
-  <!-- 탭 바 -->
+  <!-- 탭 바: Inventory, Equipment, System, Settings (탭 이름 사이 64px) -->
   <g>
-    <rect x="726" y="51" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#1c1c20" stroke-opacity="0.6" stroke-width="1.5"/>
-    <text x="744" y="76" font-size="20" font-weight="700" fill="#1c1c20" text-anchor="middle">Q</text>
-
-    <text x="872" y="80" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Inventory</text>
-    <rect x="794" y="96" width="157" height="4" fill="#FFFFFF"/>
-
-    <text x="1071" y="80" font-size="32" fill="#8a929d" text-anchor="middle">System</text>
-
-    <rect x="1159" y="51" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#1c1c20" stroke-opacity="0.6" stroke-width="1.5"/>
-    <text x="1177" y="76" font-size="20" font-weight="700" fill="#1c1c20" text-anchor="middle">E</text>
+    <rect x="509" y="51" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#1c1c20" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="527" y="76" font-size="20" font-weight="700" fill="#1c1c20" text-anchor="middle">Q</text>
+    <text x="655" y="80" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Inventory</text>
+    <rect x="577" y="96" width="157" height="4" fill="#FFFFFF"/>
+    <text x="885" y="80" font-size="32" fill="#8a929d" text-anchor="middle">Equipment</text>
+    <text x="1093" y="80" font-size="32" fill="#8a929d" text-anchor="middle">System</text>
+    <text x="1278" y="80" font-size="32" fill="#8a929d" text-anchor="middle">Settings</text>
+    <rect x="1375" y="51" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#1c1c20" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="1393" y="76" font-size="20" font-weight="700" fill="#1c1c20" text-anchor="middle">E</text>
   </g>
   <g font-size="14" fill="#9aa4b1">
-    <text x="660" y="74" text-anchor="end">32px →</text>
-    <text x="983" y="44" text-anchor="middle">← 64px →</text>
-    <text x="1210" y="74">← 32px</text>
-    <text x="872" y="122" text-anchor="middle">밑줄 4px (이름 아래 8px)</text>
+    <text x="503" y="74" text-anchor="end">32px →</text>
+    <text x="766" y="44" text-anchor="middle">← 64px →</text>
+    <text x="1417" y="74">← 32px</text>
+    <text x="655" y="122" text-anchor="middle">밑줄 4px (이름 아래 8px)</text>
   </g>
 
   <!-- 그리드와 상세 패널: 48px 띄운 한 묶음을 화면 가운데에, 위쪽은 탭 바 아래 72px -->

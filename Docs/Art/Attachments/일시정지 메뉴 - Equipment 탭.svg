@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <!-- 불투명한 검은 배경: 뒤의 게임 화면은 보이지 않음 -->
+  <rect width="1920" height="1080" fill="#000000"/>
+
+  <!-- 화면 여백 48px -->
+  <rect x="48" y="48" width="1824" height="984" fill="none" stroke="#9aa4b1" stroke-width="2" stroke-dasharray="12 10" opacity="0.4"/>
+  <text x="56" y="34" font-size="16" fill="#9aa4b1">일시정지 메뉴 · Equipment 탭 · 기준 해상도 1920 × 1080</text>
+
+  <!-- 탭 바: Inventory, Equipment, System, Settings (탭 이름 사이 64px) -->
+  <g>
+    <rect x="509" y="51" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#1c1c20" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="527" y="76" font-size="20" font-weight="700" fill="#1c1c20" text-anchor="middle">Q</text>
+    <text x="655" y="80" font-size="32" fill="#8a929d" text-anchor="middle">Inventory</text>
+    <text x="885" y="80" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Equipment</text>
+    <rect x="798" y="96" width="175" height="4" fill="#FFFFFF"/>
+    <text x="1093" y="80" font-size="32" fill="#8a929d" text-anchor="middle">System</text>
+    <text x="1278" y="80" font-size="32" fill="#8a929d" text-anchor="middle">Settings</text>
+    <rect x="1375" y="51" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#1c1c20" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="1393" y="76" font-size="20" font-weight="700" fill="#1c1c20" text-anchor="middle">E</text>
+  </g>
+
+  <!-- 슬롯 열과 상세 칸: 48px 띄운 한 묶음을 화면 가운데에, 위쪽은 탭 바 아래 72px -->
+  <path d="M400 100 V172" stroke="#9aa4b1" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+  <text x="392" y="142" font-size="14" fill="#9aa4b1" text-anchor="end">72px</text>
+
+  <!-- 슬롯 1: 착용한 슬롯 (골라진 슬롯) -->
+  <rect x="416" y="172" width="480" height="128" fill="#FFFFFF" fill-opacity="0.15"/>
+  <g transform="translate(432 188) scale(1)"><rect x="20" y="10" width="56" height="76" rx="6" fill="#a86b32"/><rect x="28" y="18" width="40" height="60" rx="3" fill="none" stroke="#e0b07a" stroke-width="3"/><circle cx="48" cy="48" r="9" fill="#e0b07a"/></g>
+  <text x="552" y="222" font-size="19" fill="#8a929d">장비 슬롯 1</text>
+  <text x="552" y="264" font-size="32" font-weight="700" fill="#FFFFFF">벼린 청동패</text>
+  <rect x="416" y="172" width="480" height="128" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+
+  <!-- 슬롯 2: 빈 슬롯 -->
+  <rect x="416" y="316" width="480" height="128" fill="#FFFFFF" fill-opacity="0.06" rx="8"/>
+  <text x="552" y="366" font-size="19" fill="#8a929d">장비 슬롯 2</text>
+  <text x="552" y="408" font-size="32" fill="#8a929d">비어 있음</text>
+  <g font-size="14" fill="#9aa4b1">
+    <text x="416" y="472">슬롯 480 × 128px · 슬롯 사이 16px</text>
+    <text x="416" y="492">아이콘 96px (왼쪽 16px) · 글자는 아이콘 오른쪽 24px</text>
+    <text x="416" y="512">골라진 슬롯: 굵은 흰 테두리, 밝은 바탕 (Inventory 칸과 같음)</text>
+    <text x="416" y="532">빈 슬롯: 아이콘 없이 슬롯 이름과 비어 있음</text>
+  </g>
+
+  <!-- 상세 칸 (너비 560px): Inventory 탭의 상세 패널, 설명 자리에 착용 효과 문구 -->
+  <rect x="944" y="172" width="560" height="376" fill="#000000" fill-opacity="0.55"/>
+  <rect x="944" y="172" width="560" height="72" fill="#FFFFFF" fill-opacity="0.14"/>
+  <text x="968" y="220" font-size="32" font-weight="700" fill="#FFFFFF">벼린 청동패</text>
+  <text x="968" y="284" font-size="24" fill="#8a929d">장비 아이템</text>
+  <text x="968" y="336" font-size="19" fill="#8a929d">보유</text>
+  <text x="968" y="376" font-size="32" font-weight="700" fill="#FFFFFF">1 / 1</text>
+  <g transform="translate(1288 260) scale(2)"><rect x="20" y="10" width="56" height="76" rx="6" fill="#a86b32"/><rect x="28" y="18" width="40" height="60" rx="3" fill="none" stroke="#e0b07a" stroke-width="3"/><circle cx="48" cy="48" r="9" fill="#e0b07a"/></g>
+  <path d="M968 468 H1480" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="1"/>
+  <text x="968" y="516" font-size="24" fill="#e2e6eb">공격력 15% 증가</text>
+
+  <!-- 조작 버튼: 패널 아래 24px, 버튼 사이 24px -->
+  <rect x="944" y="572" width="268" height="72" rx="6" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="1078" y="619" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">교체</text>
+  <rect x="1236" y="572" width="268" height="72" rx="6" fill="#000000" fill-opacity="0.3" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="1370" y="619" font-size="32" font-weight="700" fill="#8a929d" text-anchor="middle">해제</text>
+  <g font-size="14" fill="#9aa4b1">
+    <text x="920" y="160" text-anchor="middle">← 슬롯 열과 48px</text>
+    <text x="1516" y="212">이름 띠 72px</text>
+    <text x="1516" y="360">아이콘 192px</text>
+    <text x="1516" y="512">착용 효과 문구</text>
+    <text x="1516" y="604">버튼: 패널 아래 24px</text>
+    <text x="1516" y="624">빈 슬롯이면 착용 하나</text>
+    <text x="1516" y="664">전투 중: 버튼을 흐리게, 버튼 아래 16px에</text>
+    <text x="1516" y="684">안내 문구 (Medium, 흐린 회색)</text>
+    <text x="1516" y="232">빈 슬롯: 이름 띠에 비어 있음만</text>
+  </g>
+
+  <!-- (참고) 착용·교체로 연 장신구 목록: 위 상세 칸 자리에 대신 열림 -->
+  <rect x="416" y="660" width="1088" height="368" fill="none" stroke="#9aa4b1" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.5"/>
+  <text x="432" y="686" font-size="16" fill="#9aa4b1">(참고) 장신구 목록을 연 상태 · 상세 칸 자리에 대신 열림, 슬롯은 고른 표시를 둔 채 고를 수 없음</text>
+  <rect x="944" y="700" width="560" height="224" fill="#000000" fill-opacity="0.55"/>
+  <rect x="944" y="700" width="560" height="112" rx="6" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-width="3"/>
+  <g transform="translate(960 716) scale(0.833333)"><rect x="20" y="10" width="56" height="76" rx="6" fill="#a86b32"/><rect x="28" y="18" width="40" height="60" rx="3" fill="none" stroke="#e0b07a" stroke-width="3"/><circle cx="48" cy="48" r="9" fill="#e0b07a"/></g>
+  <text x="1064" y="750" font-size="32" font-weight="700" fill="#FFFFFF">벼린 청동패</text>
+  <text x="1064" y="788" font-size="24" fill="#8a929d">공격력 15% 증가</text>
+  <rect x="944" y="812" width="560" height="112" rx="6" fill="#000000" fill-opacity="0.3" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.5"/>
+  <g transform="translate(960 828) scale(0.833333)"><circle cx="48" cy="52" r="28" fill="none" stroke="#b8323c" stroke-width="12"/><circle cx="48" cy="22" r="9" fill="#e86a6a"/></g>
+  <text x="1064" y="862" font-size="32" font-weight="700" fill="#8a929d">붉은 옥고리</text>
+  <text x="1064" y="900" font-size="24" fill="#8a929d">최대 체력 10% 증가</text>
+  <rect x="944" y="948" width="268" height="72" rx="6" fill="#000000" fill-opacity="0.3" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="1078" y="995" font-size="32" font-weight="700" fill="#8a929d" text-anchor="middle">취소</text>
+  <g font-size="14" fill="#9aa4b1">
+    <text x="928" y="724" text-anchor="end">목록 패널 너비 560px →</text>
+    <text x="928" y="748" text-anchor="end">줄 높이 112px · 아이콘 80px (왼쪽 16px) →</text>
+    <text x="928" y="772" text-anchor="end">이름 Large · 착용 효과 Medium 흐린 회색 →</text>
+    <text x="928" y="796" text-anchor="end">4줄이 넘으면 목록 안에서 세로 스크롤 →</text>
+    <text x="928" y="820" text-anchor="end">고를 장신구가 없으면 줄 대신 안내 문구 →</text>
+    <text x="928" y="988" text-anchor="end">취소: 목록 아래 24px →</text>
+    <text x="1516" y="752">열면 첫 줄 선택</text>
+    <text x="1516" y="772">(줄이 없으면 취소)</text>
+  </g>
+
+  <!-- UI 조작 안내 (참고용, 화면에 표시하지 않음) -->
+  <text x="960" y="1062" font-size="16" fill="#9aa4b1" text-anchor="middle">(참고) 탭 바꾸기: Q·E, 탭 이름 좌클릭 / 슬롯 고르기: 좌클릭, ↑·↓ / 실행: 좌클릭, Enter / 목록 닫기: 취소, Esc / 메뉴 닫기: Esc</text>
+</svg>

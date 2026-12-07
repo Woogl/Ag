@@ -154,7 +154,7 @@ classDiagram
 | `UAgSaveSubsystem` | `UGameInstanceSubsystem` | 저장 슬롯과 지금 진행의 주인(위 '저장'). 슬롯 6개의 파일을 읽어 상태(빈 슬롯, 저장됨, 읽을 수 없음)와 표시할 값을 돌려주기(`ReadSlots`), 새 게임(고른 슬롯, 저장이 있으면 덮어씀)·불러오기·가장 늦게 저장한 슬롯 불러오기·지우기·내려놓기, 지금 진행 읽기(보유 수, 착용 상태, 마지막 스테이지, 그 월드의 휴식한 체크포인트, 장치가 열렸는지, 보물상자에 남은 아이템), 값을 바꾸고 바로 저장하는 함수(보유 수, 착용 상태, 마지막 스테이지, 휴식한 체크포인트, 연 장치, 보물상자에 남은 아이템, 던전 진행 지우기). 저장할 때마다 플레이 시간을 더하고 저장한 시각을 적음 |
 | `UAgSaveGame` | `USaveGame` | 슬롯 하나의 저장 내용. 아이템별 보유 수, 장신구 슬롯 순서의 착용 아이템(빈 슬롯은 `None`), 던전(레벨 패키지 이름)마다 휴식한 체크포인트와 연 장치의 액터 이름, 연 보물상자의 액터 이름과 그 상자에 남은 아이템(`FAgDungeonProgress`), 마지막 스테이지, 플레이 시간, 저장한 시각 |
 | `UAgCombatStatsComponent` | `UActorComponent` | 플레이어의 지금 전투 기록. 전투 중인 적 목록이 비었다가 생기면 시작하고 비면 끝내며(플레이어 사망 → 사망, 상대한 적이 모두 사망 → 처치, 그 밖 → 이탈), Stage Clear가 정해지면 바로 처치로 끝냄. 패리·극한 회피는 플레이어 ASC의 `Event.Parry`·`Event.PerfectDodge`, 피격은 엔진 `OnGameplayEffectAppliedDelegateToSelf`의 `Effect.Damage.Result.Hit`로 세고, 전투 시간은 일시정지에 멈추고 시간 배율을 받지 않는 엔진 시계(`GetAudioTimeSeconds`)로 잼. 스테이지 결과가 정해진 뒤에 끝난 기록을 시뮬레이션 룸 결과창에 내줌(`GetStageResultStats`) |
-| `UAgCombatSubsystem` | `UWorldSubsystem` | 전투 중인 적 목록(`FAgEnemyAITask_Combat`이 등록·해제, `GetCombatants`)과 변경 알림(`OnCombatantsChanged`), 목록의 보스(`FindBoss`), 플레이어가 처형하는 동안의 패턴 금지(`ArePatternsBlocked`), 패턴 시작 허가(`CanStartPattern`: 패턴 금지, 패턴 후딜레이, 동시 공격 수의 차례)와 공격 시작·끝(`StartAttack`, `EndAttack`, 끝나면 재공격 대기), 적 그룹(그룹 이름별 그룹원과 사망한 그룹원의 인식이 끝나는 시각, `IsGroupNoticingTarget`: 살아 있는 그룹원의 자기 감각을 OR. 그룹원이 모두 사라진 그룹은 지워, 다시 생성된 그룹이 이전 인식을 잇지 않음) |
+| `UAgCombatSubsystem` | `UWorldSubsystem` | 전투 중인 적 목록(`FAgEnemyAITask_Combat`이 등록·해제, `GetCombatants`)과 변경 알림(`OnCombatantsChanged`), 전투 중인 적이 있는지(`HasCombatants`), 목록의 보스(`FindBoss`), 플레이어가 처형하는 동안의 패턴 금지(`ArePatternsBlocked`), 패턴 시작 허가(`CanStartPattern`: 패턴 금지, 패턴 후딜레이, 동시 공격 수의 차례)와 공격 시작·끝(`StartAttack`, `EndAttack`, 끝나면 재공격 대기), 적 그룹(그룹 이름별 그룹원과 사망한 그룹원의 인식이 끝나는 시각, `IsGroupNoticingTarget`: 살아 있는 그룹원의 자기 감각을 OR. 그룹원이 모두 사라진 그룹은 지워, 다시 생성된 그룹이 이전 인식을 잇지 않음) |
 | `AAgSimulationRoomGameMode` | `AAgGameMode` | 후보 적 클래스(`EnemyClasses`), 레벨의 배치 지점을 `Slot` 순으로 수집, 레벨 주소 옵션 `Enemies`(자리 번호 순서의 캐릭터 데이터 ID)로 받은 구성을 플레이어 참가 처리에서 배치하고 놓은 캐릭터마다 플레이어에게 맞은 것과 같은 엔진 대미지 감각 자극(`ReportDamageEvent`)을 보내 시야와 관계없이 전투 진입, 구성이 비었으면 적 선택 화면 열기, 어느 적을 어느 자리에 둘 수 있는지(`CanPlace`), 같은 맵을 구성 옵션으로 다시 열기, 후보 적마다 표시 액터(`EnemyPreviewClass`)를 처음 쓸 때 하나 띄워 두고 그 렌더 타깃을 돌려줌(`GetEnemyPreview`). Stage Clear 조건은 적 팀 캐릭터가 모두 사망. Game Over에서는 버튼 없이 다시 시작하지 않고(`ShouldRestartOnGameOver` false) Game Over UI를 띄움 |
 | `AAgEnemySpawnPoint` | `ATargetPoint` | 레벨에 놓는 배치 자리 표시. 자리 번호 `Slot`만 가짐 |
 | `AAgCharacterPreview` | `AActor` | 캐릭터 클래스 하나를 AI 빙의 없이 스폰해 정면의 씬 캡처(`Capture`)로 렌더 타깃에 그림. 띄운 캐릭터는 씬 캡처에만 보이고, 자기 조명(`Light`)과 함께 라이팅 채널 1에만 두어 레벨의 조명·그림자와 섞이지 않음. 게임이 멈춘 동안에도 메시와 캡처가 틱하며, 메시 범위로 캡처 높이와 거리를 맞춤 |
@@ -180,7 +180,11 @@ classDiagram
 | `UAgInventoryTab` | `UCommonActivatableWidget` | 일시정지 메뉴의 Inventory 탭. 켜질 때마다 인벤토리와 아이템 데이터로 그리드(CommonUI `UCommonTileView`)를 채우고 남은 자리를 빈 항목으로 채운 뒤(한 줄 칸 수와 보이는 줄 수는 탭의 에셋 기본값) 첫 칸을 고르며, 빈 항목은 리스트의 '고를 수 있는 항목' 판정으로 고르기와 방향키 이동에서 뺌. 고른 칸을 상세 패널에 넘김. 메뉴가 열린 동안 게임이 멈춰 보유 수가 바뀌지 않으므로 바뀜 알림은 받지 않음 |
 | `UAgInventoryEntry` | `UObject` | 그리드 항목 하나(아이템 ID, 보유 수). 아이템 ID가 없으면 빈 칸. 엔진 리스트 뷰가 항목을 UObject로 받음 |
 | `UAgInventorySlot` | `UCommonButtonBase`, `IUserObjectListEntry` | 그리드 칸. CommonUI 타일 뷰가 버튼 항목의 선택을 리스트의 선택과 맞추므로 모양과 효과음은 버튼 스타일이 맡음. 좌클릭과 방향키로 고르고, 마우스 올림으로는 고르지 않음. 빈 칸은 바탕만 보이고 마우스를 받지 않으며, 칸 위젯이 다른 항목에 다시 쓰이므로 고를 수 있는지는 항목이 바뀔 때마다 다시 정함 |
-| `UAgItemDetail` | `UCommonUserWidget` | 아이템 하나의 이름, 카테고리 이름(`CategoryNames`, 문구 표 항목), '보유 수 / 최대 보유 수', 아이콘, 설명 |
+| `UAgItemDetail` | `UCommonUserWidget` | 아이템 하나의 이름, 카테고리 이름(`CategoryNames`, 문구 표 항목), '보유 수 / 최대 보유 수', 착용 여부(`착용 중`, Inventory 탭만 넘김), 아이콘, 설명 |
+| `UAgEquipmentTab` | `UCommonActivatableWidget` | 일시정지 메뉴의 Equipment 탭. 켜질 때마다 전투 여부(`UAgCombatSubsystem::HasCombatants`)로 조작 버튼을 끄고 켠 뒤, 슬롯 리스트(CommonUI `UCommonListView`)를 슬롯 항목으로 채우고 슬롯 1을 고름. 고른 슬롯을 상세 패널(`UAgItemDetail`)이나 빈 슬롯 띠로 보이고, `착용`·`교체`는 상세 자리에 장신구 목록(`UCommonListView`)을 열어 줄 실행으로 인벤토리의 `Equip`, `해제`는 `Unequip`을 부름. 목록이 열린 동안만 뒤로 가기 동작을 등록해(`RegisterUIActionBinding`) Esc가 일시정지 메뉴보다 먼저 목록을 닫고, 탭이 꺼지면 목록을 닫음. 게임이 멈춘 동안 착용 상태가 탭 밖에서 바뀌지 않으므로 바뀜 알림은 받지 않음 |
+| `UAgEquipmentSlotEntry` | `UObject` | 슬롯 리스트의 항목 하나(슬롯 번호, 착용한 아이템 ID) |
+| `UAgEquipmentSlot` | `UCommonButtonBase`, `IUserObjectListEntry` | 장비 슬롯. 선택과 모양은 `UAgInventorySlot`처럼 리스트와 버튼 스타일이 맡음. 슬롯 이름 형식(`SlotNameFormat`, 문구 표 항목)은 위젯 블루프린트 기본값 |
+| `UAgAccessoryRow` | `UAgButton`, `IUserObjectListEntry` | 장신구 목록의 줄. 항목은 `UAgInventoryEntry`이고, 이름을 버튼 글자에, 설명(착용 효과 문구)을 그 아래에 표시 |
 | `UAgButton` | `UCommonButtonBase` | 메뉴의 공용 버튼(`WBP_Button`). 글자(`ButtonText`)는 버튼 스타일의 글자 스타일을 따르고, 마우스를 올리면 포커스와 선택을 그 버튼으로 옮김. 키 안내는 엔진 버튼의 키 아이콘 자리(`InputActionWidget`)에 둔 엔진 `UCommonActionWidget`이 맡아, 인스턴스의 `TriggeringEnhancedInputAction`을 정하면 그 키 아이콘을 보이고 그 키로 버튼을 실행하며, 비워 두면 아이콘이 접혀 글자만 가운데에 남음 |
 | `UAgEnemySelectScreen` | `UAgMenuScreen` | 적 선택 화면. 배치 자리 수만큼 드롭다운을 만들고, 자리의 선택이 바뀌면 모든 자리의 목록과 Start 잠금을 갱신 |
 | `UAgDropdown` | `UCommonUserWidget` | 메뉴 화면(적 선택, 스테이지 선택, Settings)이 함께 쓰는 드롭다운. 엔진 `UComboBoxKey`를 감싸 모양을 위젯 블루프린트(`WBP_Dropdown`, 적 선택의 `WBP_EnemySlot`)에 두고, 화면이 키와 표시 글자로 목록을 채우며, 사람이 고른 변경만 알림. 닫힌 칸 위젯(`SelectedWidgetClass`)을 목록 항목(`OptionWidgetClass`)과 따로 둘 수 있음 |
@@ -193,6 +197,7 @@ classDiagram
 - 처음 실행의 창 모드(Fullscreen, 모니터 해상도)는 `Config/DefaultGameUserSettings.ini`가 정합니다. 엔진 기본값(`GetDefaultWindowMode`, 테두리 없는 창)은 정적 함수라 하위 클래스로 바꿀 수 없고, 엔진은 이 파일의 `Version`이 엔진 설정 버전과 같을 때만 값을 읽으므로 엔진을 올려 버전이 바뀌면 함께 맞춥니다. PIE에서는 엔진이 해상도 요청을 처리하지 않아(`UGameEngine`만 처리) 창 모드와 해상도는 독립 실행에서 확인합니다.
 - 창 크기는 Settings의 해상도로만 바꿉니다. `Config/DefaultGame.ini`에서 창 크기 조절과 최대화(`bAllowWindowResize`, `bAllowMaximize`)를 꺼 둡니다. 켜 두면 창을 끌 때 엔진이 그 크기를 설정의 해상도로 써서, 목록에 없는 해상도가 되어 드롭다운이 지금 해상도를 표시하지 못합니다.
 - 엔진 뒤로 처리는 메뉴 입력 모드에서만 받으므로, 게임 입력 모드인 HUD는 뒤로 액션을 게임 입력 모드로 직접 바인딩해 일시정지 메뉴를 엽니다.
+- 일시정지 메뉴 탭의 리스트(Inventory 칸, Equipment 슬롯과 장신구 목록)는 위젯 블루프린트에서 엔진 `bReturnFocusToSelection`을 켭니다. CommonUI 리스트는 이미 고른 항목이 있으면 포커스를 받아도 그 항목으로 넘기지 않아, 첫 방향키가 그 항목으로 들어가는 데 쓰이기 때문입니다.
 - 일시정지 메뉴의 탭 바꾸기 액션(`IA_PreviousTab` Q, `IA_NextTab` E)과 Settings의 분류 바꾸기 액션(`IA_CategoryUp` W, `IA_CategoryDown` S)도 `IMC_UI`에 있습니다. Q는 게임 매핑의 궁극기와, W·S는 이동과 같은 키라서, 이 액션들은 입력을 소비하지 않게 두고 `IMC_UI`를 게임 매핑(우선순위 0)보다 높은 1로 겁니다. Enhanced Input은 매핑을 다시 만들 때 높은 맥락의 소비 액션이 쓴 키를 낮은 맥락에서 지우므로, 탭 액션이 소비하면 궁극기가 사라지고 `IMC_UI`가 낮으면 CommonUI가 Q를 탭 액션의 키로 찾지 못합니다. 게임 입력 모드에서는 탭 액션을 듣는 위젯이 없어 Q는 궁극기만 냅니다.
 - 게임 개요가 키보드·마우스만 지원하므로 CommonInput 플랫폼 설정의 `bSupportsGamepad`를 꺼 둡니다. 켜 둔 채 게임패드용 컨트롤러 데이터가 없으면 패드를 건드릴 때 입력 종류가 게임패드로 바뀌어 아이콘이 사라집니다. 게임패드를 지원할 때는 게임패드용 컨트롤러 데이터를 등록하고, 매핑과 뒤로 액션에 패드 키를 더하고, 이 설정을 켭니다.
 - 적 되돌리기는 값을 되돌리지 않고 적을 지우고 다시 생성합니다. 처음 상태(HP, PP, 그로기, 페이즈, 쿨다운, 자리, 비전투, AI 기억)가 레벨을 처음 열 때와 같은 생성 경로에서 나오므로, 되돌릴 항목의 목록을 따로 관리하지 않습니다. 지워지는 적은 엔진의 정리 순서대로 AI가 전투 중 목록에서 빠지고, 그 적을 노리던 락온과 날아가던 그 적의 탄환도 함께 끝납니다.
@@ -244,6 +249,7 @@ classDiagram
     UAgTabList ..> UAgTabButton : TabButtonClass
     UAgTabList ..> UAgSystemTab : Tabs
     UAgTabList ..> UAgInventoryTab : Tabs
+    UAgTabList ..> UAgEquipmentTab : Tabs
     UAgTabList ..> UAgSettingsPanel : Tabs
     UAgMenuScreen <|-- UAgSettingsScreen
     UAgTitleScreen ..> UAgSettingsScreen : SettingsScreenClass
@@ -254,7 +260,14 @@ classDiagram
     UAgInventoryTab *-- UAgInventorySlot : ItemGrid 항목
     UAgInventorySlot ..> UAgInventoryEntry
     UAgInventoryTab *-- UAgItemDetail : ItemDetail
-    UAgInventoryTab ..> UAgInventoryComponent : 보유 수
+    UAgInventoryTab ..> UAgInventoryComponent : 보유 수<br>착용 여부
+    UAgEquipmentTab *-- UAgEquipmentSlot : SlotList 항목
+    UAgEquipmentSlot ..> UAgEquipmentSlotEntry
+    UAgEquipmentTab *-- UAgAccessoryRow : AccessoryList 항목
+    UAgAccessoryRow ..> UAgInventoryEntry
+    UAgEquipmentTab *-- UAgItemDetail : ItemDetail
+    UAgEquipmentTab ..> UAgInventoryComponent : 착용·교체·해제
+    UAgEquipmentTab ..> UAgCombatSubsystem : 전투 여부
 ```
 
 ```mermaid

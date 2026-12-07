@@ -6,16 +6,17 @@
   <rect x="48" y="48" width="1824" height="984" fill="none" stroke="#9aa4b1" stroke-width="2" stroke-dasharray="12 10" opacity="0.4"/>
   <text x="56" y="34" font-size="16" fill="#9aa4b1">일시정지 메뉴 · Settings 탭 · Controls 분류 · 기준 해상도 1920 × 1080</text>
 
-  <!-- 탭 바: Inventory, System, Settings (탭 이름 사이 64px) -->
+  <!-- 탭 바: Inventory, Equipment, System, Settings (탭 이름 사이 64px) -->
   <g>
-    <rect x="632" y="51" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#1c1c20" stroke-opacity="0.6" stroke-width="1.5"/>
-    <text x="650" y="76" font-size="20" font-weight="700" fill="#1c1c20" text-anchor="middle">Q</text>
-    <text x="775" y="80" font-size="32" fill="#8a929d" text-anchor="middle">Inventory</text>
-    <text x="970" y="80" font-size="32" fill="#8a929d" text-anchor="middle">System</text>
-    <text x="1155" y="80" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Settings</text>
-    <rect x="1090" y="96" width="130" height="4" fill="#FFFFFF"/>
-    <rect x="1252" y="51" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#1c1c20" stroke-opacity="0.6" stroke-width="1.5"/>
-    <text x="1270" y="76" font-size="20" font-weight="700" fill="#1c1c20" text-anchor="middle">E</text>
+    <rect x="509" y="51" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#1c1c20" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="527" y="76" font-size="20" font-weight="700" fill="#1c1c20" text-anchor="middle">Q</text>
+    <text x="655" y="80" font-size="32" fill="#8a929d" text-anchor="middle">Inventory</text>
+    <text x="885" y="80" font-size="32" fill="#8a929d" text-anchor="middle">Equipment</text>
+    <text x="1093" y="80" font-size="32" fill="#8a929d" text-anchor="middle">System</text>
+    <text x="1278" y="80" font-size="32" font-weight="700" fill="#FFFFFF" text-anchor="middle">Settings</text>
+    <rect x="1213" y="96" width="130" height="4" fill="#FFFFFF"/>
+    <rect x="1375" y="51" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#1c1c20" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="1393" y="76" font-size="20" font-weight="700" fill="#1c1c20" text-anchor="middle">E</text>
   </g>
 
   <!-- Settings 내용: 분류 목록은 왼쪽 여백, 내용 칸은 화면 가운데, 위쪽은 탭 바 아래 72px -->
