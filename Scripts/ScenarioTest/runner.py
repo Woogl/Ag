@@ -338,7 +338,8 @@ class Ctx:
                 continue
             chain = list(_ui_chain(button))
             widgets = [w for w, _ in chain]
-            if top in widgets and all(w.is_rendered() for w in widgets) \
+            # 목록을 새 항목으로 바꾸면 옛 항목 위젯은 풀로 돌아가 보이는 상태 그대로 남고, 목록 순서만 -1이 된다.
+            if top in widgets and all(i >= 0 for _, i in chain) and all(w.is_rendered() for w in widgets) \
                     and all(w.is_activated() for w in widgets if isinstance(w, unreal.CommonActivatableWidget)):
                 shown.append((tuple(i for _, i in reversed(chain)), button))
         # 화면 위치(지오메트리)는 파이썬에서 0으로만 읽혀, 위젯 트리 순서로 정렬한다.
