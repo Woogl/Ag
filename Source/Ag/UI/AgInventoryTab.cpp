@@ -67,8 +67,10 @@ UWidget* UAgInventoryTab::NativeGetDesiredFocusTarget() const
 
 void UAgInventoryTab::HandleSelectionChanged(UObject* Item)
 {
-	if (const UAgInventoryEntry* Entry = Cast<UAgInventoryEntry>(Item))
+	const AAgPlayerController* PlayerController = GetOwningPlayer<AAgPlayerController>();
+	const UAgInventoryComponent* Inventory = PlayerController ? PlayerController->GetInventory() : nullptr;
+	if (const UAgInventoryEntry* Entry = Cast<UAgInventoryEntry>(Item); Entry && Inventory)
 	{
-		ItemDetail->SetItem(Entry->ItemId, Entry->Count);
+		ItemDetail->SetItem(Entry->ItemId, Entry->Count, Inventory->IsEquipped(Entry->ItemId));
 	}
 }

@@ -60,6 +60,12 @@ void UAgCombatSubsystem::GetCombatants(TArray<AAgEnemyCharacter*>& OutEnemies) c
 	}
 }
 
+bool UAgCombatSubsystem::HasCombatants() const
+{
+	return Combatants.ContainsByPredicate([](const FAgCombatant& Combatant)
+	{ return Combatant.Enemy.IsValid(); });
+}
+
 AAgBossCharacter* UAgCombatSubsystem::FindBoss() const
 {
 	for (const FAgCombatant& Combatant : Combatants)

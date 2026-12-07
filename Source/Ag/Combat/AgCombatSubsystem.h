@@ -22,6 +22,9 @@ public:
 	/** 전투 중인 적을 전투에 들어간 순서로 돌려줍니다. */
 	void GetCombatants(TArray<AAgEnemyCharacter*>& OutEnemies) const;
 
+	/** 플레이어와 전투 중인 적이 하나라도 있습니다. */
+	bool HasCombatants() const;
+
 	AAgBossCharacter* FindBoss() const;
 
 	/** 플레이어가 처형하는 동안 참입니다. 이때는 어떤 적도 패턴을 시작하지 않고, 실행 중인 패턴도 멈춥니다. */
