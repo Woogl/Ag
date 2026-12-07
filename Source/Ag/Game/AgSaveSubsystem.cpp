@@ -145,6 +145,11 @@ const TMap<FName, int32>& UAgSaveSubsystem::GetItemCounts() const
 	return Current->ItemCounts;
 }
 
+const TArray<FName>& UAgSaveSubsystem::GetEquippedItems() const
+{
+	return Current->EquippedItems;
+}
+
 FName UAgSaveSubsystem::GetLastStage() const
 {
 	return Current->LastStage;
@@ -174,6 +179,15 @@ void UAgSaveSubsystem::SetItemCounts(const TMap<FName, int32>& Counts)
 	if (!Current->ItemCounts.OrderIndependentCompareEqual(Counts))
 	{
 		Current->ItemCounts = Counts;
+		Save();
+	}
+}
+
+void UAgSaveSubsystem::SetEquippedItems(const TArray<FName>& Items)
+{
+	if (Current->EquippedItems != Items)
+	{
+		Current->EquippedItems = Items;
 		Save();
 	}
 }

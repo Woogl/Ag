@@ -44,6 +44,10 @@ public:
 	UPROPERTY()
 	TMap<FName, int32> ItemCounts;
 
+	/** 장비 슬롯 순서대로 낀 장비 아이템 ID입니다. 빈 슬롯은 NAME_None입니다. */
+	UPROPERTY()
+	TArray<FName> EquippedItems;
+
 	/** 키는 던전 레벨의 패키지 이름입니다. */
 	UPROPERTY()
 	TMap<FName, FAgDungeonProgress> Dungeons;

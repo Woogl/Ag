@@ -61,6 +61,9 @@ protected:
 	virtual void PreAttributeBaseChange(const FGameplayAttribute& Attribute, float& NewValue) const override;
 	virtual void PreAttributeChange(const FGameplayAttribute& Attribute, float& NewValue) override;
 
+	/** 최대값이 줄어도 현재 값의 기본값은 그대로라, 넘는 현재 값을 새 최대값으로 자릅니다. */
+	virtual void PostAttributeChange(const FGameplayAttribute& Attribute, float OldValue, float NewValue) override;
+
 	/** 대미지 GE는 HP를 먼저 바꾸므로 사망 판정이 먼저이고, 죽는 타격의 PP 감소는 그로기를 일으키지 않습니다(CanLosePP). */
 	virtual void PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data) override;
 

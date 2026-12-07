@@ -2,7 +2,9 @@
 
 #include "Item/AgInventoryComponent.h"
 
+#include "AbilitySystemComponent.h"
 #include "Ag.h"
+#include "Data/AgEffectData.h"
 #include "Data/AgItemData.h"
 #include "Engine/World.h"
 #include "Game/AgSaveSubsystem.h"
@@ -45,6 +47,14 @@ bool UAgInventoryComponent::RemoveItem(FName Item, int32 Count)
 		return false;
 	}
 	*Current -= Count;
+	if (*Current == 0)
+	{
+		const int32 Slot = Equipped.Find(Item);
+		if (Slot != INDEX_NONE)
+		{
+			Unequip(Slot);
+		}
+	}
 	HandleCountsChanged();
 	return true;
 }
@@ -60,9 +70,68 @@ void UAgInventoryComponent::Refill()
 	}
 }
 
+FName UAgInventoryComponent::GetEquippedItem(int32 Slot) const
+{
+	return Equipped.IsValidIndex(Slot) ? Equipped[Slot] : NAME_None;
+}
+
+bool UAgInventoryComponent::IsEquipped(FName Item) const
+{
+	return !Item.IsNone() && Equipped.Contains(Item);
+}
+
+bool UAgInventoryComponent::Equip(FName Item, int32 Slot)
+{
+	const FAgItemData* Data = UAgItemSet::FindItem(Item);
+	if (!Equipped.IsValidIndex(Slot) || !Data || Data->Category != EAgItemCategory::Equipment || GetCount(Item) <= 0)
+	{
+		return false;
+	}
+	if (Equipped[Slot] == Item)
+	{
+		return true;
+	}
+	if (IsEquipped(Item))
+	{
+		return false;
+	}
+	RemoveSlotEffect(Slot);
+	Equipped[Slot] = Item;
+	ApplySlotEffect(Slot);
+	HandleEquipmentChanged();
+	return true;
+}
+
+void UAgInventoryComponent::Unequip(int32 Slot)
+{
+	if (GetEquippedItem(Slot).IsNone())
+	{
+		return;
+	}
+	RemoveSlotEffect(Slot);
+	Equipped[Slot] = NAME_None;
+	HandleEquipmentChanged();
+}
+
+void UAgInventoryComponent::ApplyEquipment(UAbilitySystemComponent& ASC)
+{
+	for (int32 Slot = 0; Slot < Equipped.Num(); ++Slot)
+	{
+		RemoveSlotEffect(Slot);
+	}
+	EquipmentTarget = &ASC;
+	for (int32 Slot = 0; Slot < Equipped.Num(); ++Slot)
+	{
+		ApplySlotEffect(Slot);
+	}
+}
+
 void UAgInventoryComponent::InitializeComponent()
 {
 	Super::InitializeComponent();
+
+	Equipped.Init(NAME_None, EquipmentSlotCount);
+	EquipmentEffects.SetNum(EquipmentSlotCount);
 
 	// 게임 인스턴스가 없는 월드(블루프린트 미리 보기)에는 저장 서브시스템이 없습니다.
 	if (!GetWorld()->IsGameWorld())
@@ -77,10 +146,49 @@ void UAgInventoryComponent::InitializeComponent()
 		Counts.Add(Item.Key, Item.Value.bRefill ? Item.Value.MaxCount : FMath::Clamp(SaveSubsystem.GetItemCounts().FindRef(Item.Key), 0, Item.Value.MaxCount));
 	}
 	SaveSubsystem.SetItemCounts(Counts);
+
+	// 아이템 데이터가 바뀌어 끼울 수 없게 된 장비는 빼고 읽습니다.
+	const TArray<FName>& SavedEquipment = SaveSubsystem.GetEquippedItems();
+	for (int32 Slot = 0; Slot < FMath::Min(SavedEquipment.Num(), EquipmentSlotCount); ++Slot)
+	{
+		const FName Item = SavedEquipment[Slot];
+		const FAgItemData* Data = UAgItemSet::FindItem(Item);
+		if (Data && Data->Category == EAgItemCategory::Equipment && GetCount(Item) > 0 && !IsEquipped(Item))
+		{
+			Equipped[Slot] = Item;
+		}
+	}
+	SaveSubsystem.SetEquippedItems(Equipped);
+}
+
+void UAgInventoryComponent::ApplySlotEffect(int32 Slot)
+{
+	UAbilitySystemComponent* ASC = EquipmentTarget.Get();
+	const FAgItemData* Data = UAgItemSet::FindItem(Equipped[Slot]);
+	const UGameplayEffect* Effect = Data && !Data->Effect.IsNone() ? UAgEffectSet::FindEffect(Data->Effect) : nullptr;
+	if (ASC && Effect)
+	{
+		EquipmentEffects[Slot] = ASC->ApplyGameplayEffectToSelf(Effect, 1.f, ASC->MakeEffectContext());
+	}
+}
+
+void UAgInventoryComponent::RemoveSlotEffect(int32 Slot)
+{
+	if (UAbilitySystemComponent* ASC = EquipmentTarget.Get())
+	{
+		ASC->RemoveActiveGameplayEffect(EquipmentEffects[Slot]);
+	}
+	EquipmentEffects[Slot].Invalidate();
 }
 
 void UAgInventoryComponent::HandleCountsChanged()
 {
 	UAgSaveSubsystem::Get(this).SetItemCounts(Counts);
+	OnItemsChanged.Broadcast();
+}
+
+void UAgInventoryComponent::HandleEquipmentChanged()
+{
+	UAgSaveSubsystem::Get(this).SetEquippedItems(Equipped);
 	OnItemsChanged.Broadcast();
 }

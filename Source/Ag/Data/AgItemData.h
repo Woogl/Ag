@@ -13,7 +13,8 @@ UENUM()
 enum class EAgItemCategory : uint8
 {
 	Consumable,
-	Currency
+	Currency,
+	Equipment
 };
 
 USTRUCT()
@@ -42,6 +43,10 @@ struct FAgItemData
 	/** 체크포인트에서 휴식하면 최대 보유 수까지 채웁니다. */
 	UPROPERTY()
 	bool bRefill = false;
+
+	/** 장비 아이템을 끼고 있는 동안 거는 효과입니다. */
+	UPROPERTY(meta = (DataId = "Effects"))
+	FName Effect;
 };
 
 UCLASS()

@@ -145,6 +145,13 @@ void AAgPlayerCharacter::BeginPlay()
 	ASC->RegisterGameplayTagEvent(AgGameplayTags::State_TimeStop, EGameplayTagEventType::NewOrRemoved)
 		.AddUObject(this, &ThisClass::HandleTimeStopChanged);
 	UpdateRotationMode();
+
+	// 빙의는 BeginPlay보다 먼저라 그때는 스탯이 비어 있으므로, 스탯을 넣은 뒤 장비 효과를 걸고 늘어난 최대 HP까지 채웁니다.
+	if (UAgInventoryComponent* Inventory = GetController() ? GetController()->FindComponentByClass<UAgInventoryComponent>() : nullptr)
+	{
+		Inventory->ApplyEquipment(*ASC);
+		ASC->SetNumericAttributeBase(UAgAttributeSet::GetHPAttribute(), ASC->GetNumericAttribute(UAgAttributeSet::GetMaxHPAttribute()));
+	}
 }
 
 void AAgPlayerCharacter::NotifyControllerChanged()

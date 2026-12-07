@@ -7,5 +7,19 @@
     "MaxCount": 3,
     "StartCount": 3,
     "bRefill": true
+  },
+  "BronzePlaque": {
+    "Category": "Equipment",
+    "DisplayName": "LOCTABLE(\"StringTable\", \"Item.BronzePlaque\")",
+    "Description": "LOCTABLE(\"StringTable\", \"Item.BronzePlaque.Description\")",
+    "MaxCount": 1,
+    "Effect": "EquipBronzePlaque"
+  },
+  "RedJadeRing": {
+    "Category": "Equipment",
+    "DisplayName": "LOCTABLE(\"StringTable\", \"Item.RedJadeRing\")",
+    "Description": "LOCTABLE(\"StringTable\", \"Item.RedJadeRing.Description\")",
+    "MaxCount": 1,
+    "Effect": "EquipRedJadeRing"
   }
 }

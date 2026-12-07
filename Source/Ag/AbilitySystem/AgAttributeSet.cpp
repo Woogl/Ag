@@ -43,6 +43,34 @@ void UAgAttributeSet::PreAttributeChange(const FGameplayAttribute& Attribute, fl
 	ClampToRange(Attribute, NewValue);
 }
 
+void UAgAttributeSet::PostAttributeChange(const FGameplayAttribute& Attribute, float OldValue, float NewValue)
+{
+	Super::PostAttributeChange(Attribute, OldValue, NewValue);
+
+	FGameplayAttribute Current;
+	if (Attribute == GetMaxHPAttribute())
+	{
+		Current = GetHPAttribute();
+	}
+	else if (Attribute == GetMaxMPAttribute())
+	{
+		Current = GetMPAttribute();
+	}
+	else if (Attribute == GetMaxUPAttribute())
+	{
+		Current = GetUPAttribute();
+	}
+	else if (Attribute == GetMaxPPAttribute())
+	{
+		Current = GetPPAttribute();
+	}
+	UAbilitySystemComponent* ASC = GetOwningAbilitySystemComponent();
+	if (Current.IsValid() && NewValue < OldValue && ASC->GetNumericAttributeBase(Current) > NewValue)
+	{
+		ASC->SetNumericAttributeBase(Current, NewValue);
+	}
+}
+
 void UAgAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data)
 {
 	Super::PostGameplayEffectExecute(Data);

@@ -58,6 +58,8 @@ public:
 
 	const TMap<FName, int32>& GetItemCounts() const;
 
+	const TArray<FName>& GetEquippedItems() const;
+
 	FName GetLastStage() const;
 
 	/** 그 월드의 던전에서 마지막으로 휴식한 체크포인트 액터의 이름입니다. 없으면 NAME_None입니다. */
@@ -69,6 +71,8 @@ public:
 	const TMap<FName, int32>* FindChestItems(const AActor& Chest) const;
 
 	void SetItemCounts(const TMap<FName, int32>& Counts);
+
+	void SetEquippedItems(const TArray<FName>& Items);
 
 	void SetLastStage(FName Stage);
 

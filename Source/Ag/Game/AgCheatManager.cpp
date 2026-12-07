@@ -129,6 +129,16 @@ namespace AgCheatManagerPrivate
 		Report(Cheats, FString::Printf(TEXT("%s: %s %d/%d"), Command, *Id.ToString(), Inventory.GetCount(Id), UAgItemSet::FindItem(Id)->MaxCount));
 	}
 
+	void ReportEquipment(const UCheatManager& Cheats, const TCHAR* Command, const UAgInventoryComponent& Inventory)
+	{
+		FString Slots;
+		for (int32 Slot = 0; Slot < UAgInventoryComponent::EquipmentSlotCount; ++Slot)
+		{
+			Slots += FString::Printf(TEXT(" %d=%s"), Slot + 1, *Inventory.GetEquippedItem(Slot).ToString());
+		}
+		Report(Cheats, FString::Printf(TEXT("%s:%s"), Command, *Slots));
+	}
+
 	constexpr EAgCheatSwitch AllSwitches[] = {EAgCheatSwitch::Invincible, EAgCheatSwitch::NoCooldown, EAgCheatSwitch::InfiniteMP,
 		EAgCheatSwitch::InfiniteUP};
 
@@ -307,6 +317,20 @@ void UAgCheatManager::AgRemoveItem(FName Id, int32 Count)
 		const bool bRemoved = Inventory->RemoveItem(Id, Count);
 		AgCheatManagerPrivate::ReportItem(*this, bRemoved ? TEXT("AgRemoveItem") : TEXT("AgRemoveItem (not enough)"), Id, *Inventory);
 	}
+}
+
+void UAgCheatManager::AgEquipItem(FName Id, int32 Slot)
+{
+	UAgInventoryComponent& Inventory = *CastChecked<AAgPlayerController>(GetOuterAPlayerController())->GetInventory();
+	const bool bEquipped = Inventory.Equip(Id, Slot - 1);
+	AgCheatManagerPrivate::ReportEquipment(*this, bEquipped ? TEXT("AgEquipItem") : TEXT("AgEquipItem (not equipped)"), Inventory);
+}
+
+void UAgCheatManager::AgUnequipItem(int32 Slot)
+{
+	UAgInventoryComponent& Inventory = *CastChecked<AAgPlayerController>(GetOuterAPlayerController())->GetInventory();
+	Inventory.Unequip(Slot - 1);
+	AgCheatManagerPrivate::ReportEquipment(*this, TEXT("AgUnequipItem"), Inventory);
 }
 
 void UAgCheatManager::AgTargetGroggy()

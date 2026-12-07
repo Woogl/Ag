@@ -1,4 +1,16 @@
 {
+  "EquipBronzePlaque": {
+    "DurationPolicy": "Infinite",
+    "Modifiers": [
+      {"Attribute": "ATK", "Multiplier": 1.15}
+    ]
+  },
+  "EquipRedJadeRing": {
+    "DurationPolicy": "Infinite",
+    "Modifiers": [
+      {"Attribute": "MaxHP", "Multiplier": 1.1}
+    ]
+  },
   "SuperArmor": {
     "DurationPolicy": "Infinite",
     "GrantedTags": ["State.SuperArmor"]

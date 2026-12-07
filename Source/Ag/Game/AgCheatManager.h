@@ -63,6 +63,13 @@ public:
 	UFUNCTION(Exec)
 	void AgRemoveItem(FName Id, int32 Count);
 
+	/** 슬롯 번호는 화면처럼 1부터입니다. */
+	UFUNCTION(Exec)
+	void AgEquipItem(FName Id, int32 Slot);
+
+	UFUNCTION(Exec)
+	void AgUnequipItem(int32 Slot);
+
 	UFUNCTION(Exec)
 	void AgTargetGroggy();
 
