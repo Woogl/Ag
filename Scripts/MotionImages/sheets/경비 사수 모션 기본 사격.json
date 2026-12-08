@@ -1,0 +1,22 @@
+{
+  "image": "경비 사수 모션 기본 사격",
+  "animation": {
+    "segments": [
+      {
+        "clip": "Base/Characters/Mannequins/Anims/Pistol/MF_Pistol_Idle_ADS",
+        "from": 0.0,
+        "to": 1.2
+      },
+      {
+        "clip": "Base/Characters/Mannequins/Anims/Pistol/MF_Pistol_Idle_ADS",
+        "from": 1.2,
+        "hold": 0.8
+      },
+      {
+        "clip": "Base/Characters/Mannequins/Anims/Pistol/MM_Pistol_Reload",
+        "from": 0.0,
+        "to": 2.0
+      }
+    ]
+  }
+}

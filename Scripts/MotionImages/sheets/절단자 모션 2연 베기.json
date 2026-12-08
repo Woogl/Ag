@@ -1,0 +1,46 @@
+{
+  "image": "절단자 모션 2연 베기",
+  "animation": {
+    "segments": [
+      {
+        "clip": "Samurai/Attack_Combo1",
+        "from": 0.0,
+        "to": 0.15,
+        "rate": 0.6
+      },
+      {
+        "clip": "Samurai/Attack_Combo1",
+        "from": 0.15,
+        "to": 0.175,
+        "rate": 0.05
+      },
+      {
+        "clip": "Samurai/Attack_Combo1",
+        "from": 0.175,
+        "to": 0.3
+      },
+      {
+        "clip": "Samurai/Attack_Combo2",
+        "from": 0.0,
+        "to": 0.3,
+        "rate": 0.55
+      },
+      {
+        "clip": "Samurai/Attack_Combo2",
+        "from": 0.3,
+        "to": 0.42
+      },
+      {
+        "clip": "Samurai/Attack_Combo2",
+        "from": 0.42,
+        "to": 0.56,
+        "rate": 0.55
+      },
+      {
+        "clip": "Samurai/Attack_Combo2",
+        "from": 0.56,
+        "to": 0.9667
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "image": "절단자 모션 단발 베기",
+  "animation": {
+    "segments": [
+      {
+        "clip": "Samurai/Attack_Combo3",
+        "from": 0.0,
+        "to": 0.12
+      },
+      {
+        "clip": "Samurai/Attack_Combo3",
+        "from": 0.12,
+        "to": 0.2,
+        "rate": 0.15
+      },
+      {
+        "clip": "Samurai/Attack_Combo3",
+        "from": 0.2,
+        "to": 0.33
+      },
+      {
+        "clip": "Samurai/Attack_Combo3",
+        "from": 0.33,
+        "to": 0.8667,
+        "rate": 1.2
+      }
+    ]
+  }
+}
