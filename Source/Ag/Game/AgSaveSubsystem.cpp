@@ -230,8 +230,24 @@ void UAgSaveSubsystem::SetChestItems(const AActor& Chest, const TMap<FName, int3
 
 void UAgSaveSubsystem::ClearDungeonProgress(const UWorld& World)
 {
-	if (Current->Dungeons.Remove(AgSaveSubsystemPrivate::GetDungeonKey(World)) > 0)
+	FAgDungeonProgress* Progress = Current->Dungeons.Find(AgSaveSubsystemPrivate::GetDungeonKey(World));
+	if (Progress && (!Progress->Checkpoint.IsNone() || !Progress->OpenedDevices.IsEmpty()))
 	{
+		Progress->Checkpoint = NAME_None;
+		Progress->OpenedDevices.Empty();
+		Save();
+	}
+}
+
+void UAgSaveSubsystem::SaveTogether(TFunctionRef<void()> Changes)
+{
+	const bool bWasDeferred = bSaveDeferred;
+	bSaveDeferred = true;
+	Changes();
+	bSaveDeferred = bWasDeferred;
+	if (!bSaveDeferred && bSavePending)
+	{
+		bSavePending = false;
 		Save();
 	}
 }
@@ -248,6 +264,12 @@ UAgSaveGame* UAgSaveSubsystem::CreateNewGame()
 
 void UAgSaveSubsystem::Save()
 {
+	if (bSaveDeferred)
+	{
+		bSavePending = true;
+		return;
+	}
+
 	const double Now = FPlatformTime::Seconds();
 	Current->PlayTime += Now - PlayTimeStamp;
 	PlayTimeStamp = Now;

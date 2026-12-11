@@ -66,15 +66,18 @@ void AAgTreasureChest::Interact(AAgPlayerCharacter& Player)
 	UAgSaveSubsystem& SaveSubsystem = UAgSaveSubsystem::Get(this);
 	const bool bWasOpened = SaveSubsystem.FindChestItems(*this) != nullptr;
 	TMap<FName, int32> Remaining = GetRemainingItems();
-	for (TMap<FName, int32>::TIterator It = Remaining.CreateIterator(); It; ++It)
+	SaveSubsystem.SaveTogether([this, &SaveSubsystem, Inventory, &Remaining]()
 	{
-		It->Value -= Inventory->AddItem(It->Key, It->Value);
-		if (It->Value <= 0)
+		for (TMap<FName, int32>::TIterator It = Remaining.CreateIterator(); It; ++It)
 		{
-			It.RemoveCurrent();
+			It->Value -= Inventory->AddItem(It->Key, It->Value);
+			if (It->Value <= 0)
+			{
+				It.RemoveCurrent();
+			}
 		}
-	}
-	SaveSubsystem.SetChestItems(*this, Remaining);
+		SaveSubsystem.SetChestItems(*this, Remaining);
+	});
 
 	if (!bWasOpened)
 	{
