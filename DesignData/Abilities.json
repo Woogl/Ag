@@ -16,30 +16,30 @@
         "Attack1": [
           {"Task": "SendGameplayEvent", "Start": 0, "Event": "Event.BasicAttackStarted", "Targets": {"Preset": "Enemy", "Range": 5000}},
           {"Task": "RootMotion", "Start": 0, "End": 0.17, "TargetingRange": 170, "bWarpTranslation": true},
-          {"Task": "ApplyEffect", "Start": 0, "End": 0.33, "Effect": "Busy"},
+          {"Task": "ApplyEffect", "Start": 0, "End": 0.31, "Effect": "Busy"},
           {"Task": "WeaponHit", "Start": 0.27, "End": 0.3, "Damage": {"HPMultiplier": 0.7, "PPMultiplier": 0.7, "HitReaction": "Flinch", "AttackType": "Normal"}},
-          {"Task": "Transition", "Start": 0.33, "Event": "Input.Attack", "ToSection": "Attack2", "BlendTime": 0.25}
+          {"Task": "Transition", "Start": 0.31, "Event": "Input.Attack", "ToSection": "Attack2", "BlendTime": 0.25}
         ],
         "Attack2": [
           {"Task": "SendGameplayEvent", "Start": 0, "Event": "Event.BasicAttackStarted", "Targets": {"Preset": "Enemy", "Range": 5000}},
           {"Task": "RootMotion", "Start": 0, "End": 0.18, "TargetingRange": 220, "bWarpTranslation": true},
-          {"Task": "ApplyEffect", "Start": 0, "End": 0.35, "Effect": "Busy"},
+          {"Task": "ApplyEffect", "Start": 0, "End": 0.33, "Effect": "Busy"},
           {"Task": "WeaponHit", "Start": 0.28, "End": 0.32, "Damage": {"HPMultiplier": 0.7, "PPMultiplier": 0.7, "HitReaction": "Flinch", "AttackType": "Normal"}},
-          {"Task": "Transition", "Start": 0.35, "Event": "Input.Attack", "ToSection": "Attack3", "BlendTime": 0.25}
+          {"Task": "Transition", "Start": 0.33, "Event": "Input.Attack", "ToSection": "Attack3", "BlendTime": 0.25}
         ],
         "Attack3": [
           {"Task": "SendGameplayEvent", "Start": 0, "Event": "Event.BasicAttackStarted", "Targets": {"Preset": "Enemy", "Range": 5000}},
           {"Task": "RootMotion", "Start": 0, "End": 0.15, "TargetingRange": 220, "bWarpTranslation": true},
-          {"Task": "ApplyEffect", "Start": 0, "End": 0.33, "Effect": "Busy"},
+          {"Task": "ApplyEffect", "Start": 0, "End": 0.31, "Effect": "Busy"},
           {"Task": "WeaponHit", "Start": 0.25, "End": 0.3, "Damage": {"HPMultiplier": 0.7, "PPMultiplier": 0.7, "HitReaction": "Flinch", "AttackType": "Normal"}},
-          {"Task": "Transition", "Start": 0.33, "Event": "Input.Attack", "ToSection": "Attack4", "BlendTime": 0.25}
+          {"Task": "Transition", "Start": 0.31, "Event": "Input.Attack", "ToSection": "Attack4", "BlendTime": 0.25}
         ],
         "Attack4": [
           {"Task": "SendGameplayEvent", "Start": 0, "Event": "Event.BasicAttackStarted", "Targets": {"Preset": "Enemy", "Range": 5000}},
           {"Task": "RootMotion", "Start": 0, "End": 0.21, "bWarpTranslation": true},
-          {"Task": "ApplyEffect", "Start": 0, "End": 0.73, "Effect": "Busy"},
+          {"Task": "ApplyEffect", "Start": 0, "End": 0.5, "Effect": "Busy"},
           {"Task": "WeaponHit", "Start": 0.31, "End": 0.38, "Damage": {"HPMultiplier": 0.84, "PPMultiplier": 0.84, "HitReaction": "Flinch", "AttackType": "Normal"}},
-          {"Task": "Transition", "Start": 0.73, "Event": "Input.Attack", "ToSection": "Attack1", "BlendTime": 0.25}
+          {"Task": "Transition", "Start": 0.5, "Event": "Input.Attack", "ToSection": "Attack1", "BlendTime": 0.25}
         ]
       }
     }
@@ -145,7 +145,7 @@
           {"Task": "RootMotion", "Start": 0, "End": 0.43, "RotationMethod": "Slerp", "bWarpTranslation": true},
           {"Task": "ApplyEffect", "Start": 0, "End": 0.76, "Effect": "Busy"},
           {"Task": "ApplyEffect", "Start": 0, "End": 0.48, "Effect": "Invincible"},
-          {"Task": "WeaponHit", "Start": 0.43, "End": 0.48, "Damage": {"HPMultiplier": 1.5, "PPMultiplier": 1.5, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "WeaponHit", "Start": 0.43, "End": 0.48, "Damage": {"HPMultiplier": 1.05, "PPMultiplier": 1.05, "HitReaction": "Flinch", "AttackType": "Normal"}},
           {"Task": "ApplyEffect", "Start": 0.76, "Effect": "DodgeCounterRecovery", "bRemoveOnEnd": false}
         ]
       }
@@ -460,7 +460,7 @@
         {"AbilityTag": "Ability.Action.BasicAttack", "Section": "Attack4", "UP": 15},
         {"AbilityTag": "Ability.Action.DashAttack", "MP": 5},
         {"AbilityTag": "Ability.Action.JumpAttack", "MP": 5},
-        {"AbilityTag": "Ability.Action.DodgeCounter", "MP": 10},
+        {"AbilityTag": "Ability.Action.DodgeCounter", "MP": 5},
         {"AbilityTag": "Ability.Action.GuardCounter", "MP": 10},
         {"AbilityTag": "Ability.Action.Skill.1", "Section": "Throw", "UP": 15},
         {"AbilityTag": "Ability.Action.Skill.2", "UP": 15},
@@ -840,7 +840,7 @@
         ]
       }
     },
-    "PatternSelection": {"Phases": [1, 2], "Distance": {"Min": 0, "Max": 500}, "ResponseChance": 0.3}
+    "PatternSelection": {"Phases": [1, 2], "Distance": {"Min": 0, "Max": 500}, "ResponseChance": 0.2}
   },
   "SandbagSlam": {
     "AbilityTags": ["Ability.Enemy.Pattern"],

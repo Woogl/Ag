@@ -105,7 +105,7 @@
   },
   "PerfectDodgeReward": {
     "Modifiers": [
-      {"Attribute": "MP", "Value": 10},
+      {"Attribute": "MP", "Value": 5},
       {"Attribute": "UP", "Value": 10}
     ]
   },

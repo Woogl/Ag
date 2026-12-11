@@ -77,7 +77,7 @@
       "EnemyLockOn"
     ],
     "AI": {
-      "PostPatternDelayTime": {"Min": 0.5, "Max": 1.2},
+      "PostPatternDelayTime": {"Min": 1.5, "Max": 1.8},
       "PreferredDistance": {"Min": 0, "Max": 1000},
       "SightDistance": 2000,
       "SightAngle": 120
