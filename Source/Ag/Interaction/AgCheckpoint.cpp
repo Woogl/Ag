@@ -12,6 +12,12 @@
 
 AAgCheckpoint::AAgCheckpoint()
 {
+#if WITH_EDITORONLY_DATA
+	// 게임 모드는 월드 파티션 셀이 스트리밍되기 전에 플레이어를 놓으므로, 시작하는 자리인 체크포인트는 엔진의 PlayerStart처럼
+	// 항상 로드합니다.
+	bIsSpatiallyLoaded = false;
+#endif
+
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 
 	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh"));
