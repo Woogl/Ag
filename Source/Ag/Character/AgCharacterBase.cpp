@@ -46,7 +46,7 @@ AAgCharacterBase::AAgCharacterBase(const FObjectInitializer& ObjectInitializer)
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 	GetMesh()->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
 
-	GetMesh()->SetCollisionResponseToChannel(ECC_AgWeapon, ECR_Overlap);
+	GetMesh()->SetCollisionResponseToChannel(ECC_AgDamage, ECR_Overlap);
 
 	// 엔진은 메시 충돌에 물리가 켜져 있을 때만 피격 흔들림의 물리 자세를 섞습니다.
 	GetMesh()->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
@@ -211,9 +211,9 @@ void AAgCharacterBase::BeginPlay()
 	AbilitySystemComponent->RegisterGameplayTagEvent(AgGameplayTags::State_Hidden, EGameplayTagEventType::NewOrRemoved)
 		.AddUObject(this, &ThisClass::HandleHiddenChanged);
 	AbilitySystemComponent->RegisterGameplayTagEvent(AgGameplayTags::State_HitReaction_KnockUp, EGameplayTagEventType::NewOrRemoved)
-		.AddUObject(this, &ThisClass::HandleWeaponCapsuleTagChanged);
+		.AddUObject(this, &ThisClass::HandleDamageCapsuleTagChanged);
 	AbilitySystemComponent->RegisterGameplayTagEvent(AgGameplayTags::State_HitReaction_KnockDown, EGameplayTagEventType::NewOrRemoved)
-		.AddUObject(this, &ThisClass::HandleWeaponCapsuleTagChanged);
+		.AddUObject(this, &ThisClass::HandleDamageCapsuleTagChanged);
 	DeathEventHandle = AbilitySystemComponent->GenericGameplayEventCallbacks.FindOrAdd(AgGameplayTags::Event_Death)
 	                       .AddUObject(this, &ThisClass::HandleDeathEvent);
 	PawnResponse = GetCapsuleComponent()->GetCollisionResponseToChannel(ECC_Pawn);
@@ -463,13 +463,13 @@ void AAgCharacterBase::HandleHiddenChanged(const FGameplayTag Tag, int32 NewCoun
 	SetActorHiddenInGame(NewCount > 0);
 }
 
-void AAgCharacterBase::HandleWeaponCapsuleTagChanged(const FGameplayTag Tag, int32 NewCount)
+void AAgCharacterBase::HandleDamageCapsuleTagChanged(const FGameplayTag Tag, int32 NewCount)
 {
-	// 넉업·넉다운 동안은 공중 피격 모션이 몸을 뒤집고 저글이 높이를 올리거나 몸이 바닥에 붙어 무기가 피직스 바디를
-	// 비껴가므로, 캡슐도 무기에 맞습니다. 누워 있는 플레이어의 무적은 대미지 실행이 지킵니다.
+	// 넉업·넉다운 동안은 공중 피격 모션이 몸을 뒤집고 저글이 높이를 올리거나 몸이 바닥에 붙어 공격 판정이 피직스 바디를
+	// 비껴가므로, 캡슐도 공격 판정에 맞습니다. 누워 있는 플레이어의 무적은 대미지 실행이 지킵니다.
 	const bool bKnocked = AbilitySystemComponent->HasMatchingGameplayTag(AgGameplayTags::State_HitReaction_KnockUp) ||
 	                      AbilitySystemComponent->HasMatchingGameplayTag(AgGameplayTags::State_HitReaction_KnockDown);
-	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_AgWeapon, bKnocked ? ECR_Overlap : ECR_Ignore);
+	GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_AgDamage, bKnocked ? ECR_Overlap : ECR_Ignore);
 }
 
 void AAgCharacterBase::UpdateTimeDilation()

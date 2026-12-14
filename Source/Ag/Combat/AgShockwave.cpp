@@ -6,8 +6,8 @@
 #include "AbilitySystem/AgGameplayAbility.h"
 #include "AbilitySystem/AgGameplayEffectContext.h"
 #include "Character/AgCharacterBase.h"
-#include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Core/AgCollision.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/OverlapResult.h"
@@ -23,27 +23,18 @@ namespace AgShockwavePrivate
 	constexpr const TCHAR* DurationParameter = TEXT("User.Duration");
 	constexpr const TCHAR* IntervalParameter = TEXT("User.Interval");
 
-	/**
-	 * 닿은 컴포넌트가 고리 구간(InnerRadius ~ Radius)에 걸쳤는지 봅니다. 캐릭터 메시도 Pawn 오브젝트 종류라 몸 캡슐과 극한 회피
-	 * 판정 상자만 보며, 상자는 반 변을 반경으로 한 원기둥으로 봅니다.
-	 */
-	bool IsOnRing(const UPrimitiveComponent& Component, const FVector& Center, float InnerRadius, float Radius)
+	/** 닿은 바디(메시면 그 물리 바디, 아니면 컴포넌트)의 경계 상자가 고리 구간(InnerRadius ~ Radius)에 걸쳤는지 봅니다. */
+	bool IsOnRing(const FOverlapResult& Overlap, const FVector& Center, float InnerRadius, float Radius)
 	{
-		float BodyRadius = 0.f;
-		if (const UCapsuleComponent* Capsule = Cast<UCapsuleComponent>(&Component))
-		{
-			BodyRadius = Capsule->GetScaledCapsuleRadius();
-		}
-		else if (const UBoxComponent* Box = Cast<UBoxComponent>(&Component))
-		{
-			BodyRadius = Box->GetScaledBoxExtent().X;
-		}
-		else
-		{
-			return false;
-		}
-		const float Distance = FVector::Dist2D(Component.GetComponentLocation(), Center);
-		return Distance - BodyRadius <= Radius && Distance + BodyRadius >= InnerRadius;
+		const UPrimitiveComponent* Component = Overlap.GetComponent();
+		const FBodyInstance* Body = Component->GetBodyInstance(NAME_None, true, Overlap.ItemIndex);
+		const FBox Bounds = Body ? Body->GetBodyBounds() : Component->Bounds.GetBox();
+		const FVector2D Center2D(Center);
+		const FVector2D Min(Bounds.Min);
+		const FVector2D Max(Bounds.Max);
+		const FVector2D Nearest(FMath::Clamp(Center2D.X, Min.X, Max.X), FMath::Clamp(Center2D.Y, Min.Y, Max.Y));
+		const FVector2D Farthest(Center2D.X - Min.X > Max.X - Center2D.X ? Min.X : Max.X, Center2D.Y - Min.Y > Max.Y - Center2D.Y ? Min.Y : Max.Y);
+		return FVector2D::Distance(Nearest, Center2D) <= Radius && FVector2D::Distance(Farthest, Center2D) >= InnerRadius;
 	}
 } // namespace AgShockwavePrivate
 
@@ -112,7 +103,7 @@ void AAgShockwave::Tick(float DeltaSeconds)
 		}
 	}
 
-	// 고리 구간에 캡슐이 걸친 대상을 맞힙니다. 한 틱 이동이 너비보다 길어도 건너뛰는 곳이 없게 직전 반경까지 포함합니다. 높이는 지면 두께의 상자 질의가 가립니다.
+	// 고리 구간에 몸이 걸친 대상을 맞힙니다. 한 틱 이동이 너비보다 길어도 건너뛰는 곳이 없게 직전 반경까지 포함합니다. 높이는 지면 두께의 상자 질의가 가립니다.
 	const float PreviousRadius = Radius;
 	Radius = FMath::Min(Radius + SpawnData.Speed * DeltaSeconds, SpawnData.MaxRadius);
 	const float InnerRadius = FMath::Min(PreviousRadius, Radius - SpawnData.Width);
@@ -120,14 +111,14 @@ void AAgShockwave::Tick(float DeltaSeconds)
 	FCollisionQueryParams QueryParams(SCENE_QUERY_STAT(AgShockwave), false, this);
 	QueryParams.AddIgnoredActor(Shooter);
 	TArray<FOverlapResult> Overlaps;
-	GetWorld()->OverlapMultiByObjectType(Overlaps, Center + FVector(0.f, 0.f, SpawnData.Height * 0.5f), FQuat::Identity,
-		FCollisionObjectQueryParams(ECC_Pawn), FCollisionShape::MakeBox(FVector(Radius, Radius, SpawnData.Height * 0.5f)), QueryParams);
+	GetWorld()->OverlapMultiByChannel(Overlaps, Center + FVector(0.f, 0.f, SpawnData.Height * 0.5f), FQuat::Identity, ECC_AgDamage,
+		FCollisionShape::MakeBox(FVector(Radius, Radius, SpawnData.Height * 0.5f)), QueryParams);
 	const FGameplayEffectSpecHandle& Spec = HitSpecs[Wave];
 	for (const FOverlapResult& Overlap : Overlaps)
 	{
 		AAgCharacterBase* Target = Cast<AAgCharacterBase>(Overlap.GetActor());
 		if (!IsValid(Target) || TouchedActors.Contains(Target) || !Target->CanBeHitBy(*Shooter) ||
-			!AgShockwavePrivate::IsOnRing(*Overlap.GetComponent(), Center, InnerRadius, Radius))
+			!AgShockwavePrivate::IsOnRing(Overlap, Center, InnerRadius, Radius))
 		{
 			continue;
 		}

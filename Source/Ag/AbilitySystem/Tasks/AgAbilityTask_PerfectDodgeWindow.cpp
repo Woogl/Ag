@@ -24,10 +24,9 @@ void UAgAbilityTask_PerfectDodgeWindow::Activate()
 	AActor* Avatar = GetAvatarActor();
 	Box = NewObject<UBoxComponent>(Avatar, NAME_None, RF_Transient);
 	Box->SetBoxExtent(FVector(UAgCombatRules::Get().PerfectDodgeBoxSize * 0.5f), false);
-	// 투사체와 충격파는 Pawn 오브젝트 종류로 찾고 응답은 보지 않으므로, 응답은 무기 판정 채널만 둡니다.
-	Box->SetCollisionObjectType(ECC_Pawn);
+	// 공격 판정이 몸을 찾는 채널에만 응답해, 근처를 지나간 공격도 이 상자에 닿습니다.
 	Box->SetCollisionResponseToAllChannels(ECR_Ignore);
-	Box->SetCollisionResponseToChannel(ECC_AgWeapon, ECR_Overlap);
+	Box->SetCollisionResponseToChannel(ECC_AgDamage, ECR_Overlap);
 	Box->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	Box->SetGenerateOverlapEvents(false);
 	Box->SetCanEverAffectNavigation(false);

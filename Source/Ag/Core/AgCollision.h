@@ -4,8 +4,8 @@
 
 #include "Engine/EngineTypes.h"
 
-/** 채널 번호는 DefaultEngine.ini가 AgWeapon, AgInteraction에 준 슬롯과 같아야 합니다. */
-inline constexpr ECollisionChannel ECC_AgWeapon = ECC_GameTraceChannel1;
+/** 채널 번호는 DefaultEngine.ini가 AgDamage, AgInteraction에 준 슬롯과 같아야 합니다. */
+inline constexpr ECollisionChannel ECC_AgDamage = ECC_GameTraceChannel1;
 inline constexpr ECollisionChannel ECC_AgInteraction = ECC_GameTraceChannel2;
 
 namespace AgCollision

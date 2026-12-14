@@ -9,6 +9,7 @@
 #include "Character/AgCharacterBase.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/ShapeComponent.h"
+#include "Core/AgCollision.h"
 #include "Engine/World.h"
 #include "Data/AgEffectData.h"
 #include "NiagaraComponent.h"
@@ -222,8 +223,8 @@ void AAgProjectile::SweepContacts(const FVector& Move, const FCollisionQueryPara
 	{
 		const FVector Start = Shape->GetComponentLocation();
 		TArray<FHitResult> ShapeReached;
-		GetWorld()->SweepMultiByObjectType(ShapeReached, Start, Start + Move, Shape->GetComponentQuat(),
-			FCollisionObjectQueryParams(ECC_Pawn), Shape->GetCollisionShape(), QueryParams);
+		GetWorld()->SweepMultiByChannel(ShapeReached, Start, Start + Move, Shape->GetComponentQuat(), ECC_AgDamage,
+			Shape->GetCollisionShape(), QueryParams);
 		OutReached.Append(ShapeReached);
 	}
 	// 모든 모양이 같은 거리를 쓸므로 Time이 곧 이동 거리의 비율이고, 여러 모양의 충돌을 닿은 순서로 맞힙니다.

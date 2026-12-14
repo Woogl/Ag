@@ -227,7 +227,7 @@ bool UAgAbilityTask_WeaponHit::Sweep(FAgWeaponEdge& Edge, float AlphaEnd)
 		const FVector From = AgAbilityTask_WeaponHitPrivate::ArcLerp(Center, Edge.LastStart, EdgeStart, Alpha);
 		const FVector To = AgAbilityTask_WeaponHitPrivate::ArcLerp(Center, Edge.LastEnd, EdgeEnd, Alpha);
 		Touches.Reset();
-		GetWorld()->SweepMultiByChannel(Touches, From, To, FQuat::Identity, ECC_AgWeapon, Shape, QueryParams);
+		GetWorld()->SweepMultiByChannel(Touches, From, To, FQuat::Identity, ECC_AgDamage, Shape, QueryParams);
 		for (const FHitResult& Touch : Touches)
 		{
 			AAgCharacterBase* Target = Cast<AAgCharacterBase>(Touch.GetActor());
