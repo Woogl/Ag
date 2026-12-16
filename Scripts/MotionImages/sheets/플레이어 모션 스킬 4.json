@@ -1,0 +1,49 @@
+{
+  "image": "플레이어 모션 스킬 4",
+  "animation": {
+    "play_rate": 1.0,
+    "segments": [
+      {
+        "clip": "Samurai/Attack_Heavy1_Start",
+        "from": 0.0,
+        "to": 0.817
+      },
+      {
+        "clip": "Samurai/Attack_Heavy_Mid",
+        "from": 0.0,
+        "to": 0.5
+      },
+      {
+        "clip": "ACS2ComboSkill/Step_Slide_F",
+        "from": 0.0,
+        "to": 0.1
+      },
+      {
+        "clip": "ACS2ComboSkill/Step_Slide_F",
+        "from": 0.1,
+        "to": 0.2
+      },
+      {
+        "clip": "ACS2ComboSkill/Step_Slide_F",
+        "from": 0.1,
+        "to": 0.2
+      },
+      {
+        "clip": "ACS2ComboSkill/Step_Slide_F",
+        "from": 0.1,
+        "to": 0.2
+      },
+      {
+        "clip": "ACS2ComboSkill/Combo01_3",
+        "from": 0.0,
+        "to": 0.25,
+        "rate": 0.5
+      },
+      {
+        "clip": "ACS2ComboSkill/Combo01_3",
+        "from": 0.25,
+        "to": 1.9
+      }
+    ]
+  }
+}

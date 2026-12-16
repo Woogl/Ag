@@ -1,22 +1,33 @@
 {
   "image": "플레이어 모션 스킬 3",
   "animation": {
-    "play_rate": 1.2,
+    "play_rate": 1.0,
     "segments": [
       {
-        "clip": "ACS2ComboSkill/Combo01_1",
+        "clip": "Samurai/Attack_Heavy1",
         "from": 0.0,
-        "to": 0.5
+        "to": 0.4
       },
       {
-        "clip": "ACS2ComboSkill/Combo01_2",
-        "from": 0.0,
-        "to": 0.43
+        "clip": "Samurai/Evade_Forward",
+        "from": 0.1,
+        "to": 0.55,
+        "rate": 1.5
       },
       {
-        "clip": "ACS2ComboSkill/Combo01_3",
+        "clip": "Samurai/Attack_Airborne_Start",
         "from": 0.0,
-        "to": 1.9
+        "to": 0.317
+      },
+      {
+        "clip": "Samurai/Attack_Airborne_Mid",
+        "from": 0.0,
+        "to": 0.2
+      },
+      {
+        "clip": "Samurai/Attack_Airborne_End",
+        "from": 0.0,
+        "to": 0.633
       }
     ]
   }

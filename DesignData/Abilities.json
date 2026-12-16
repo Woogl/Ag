@@ -310,30 +310,31 @@
     "ActivationBlockedTags": ["State.Busy", "State.HitReaction", "State.Groggy", "State.Execution", "State.Dead"],
     "ActivationOwnedTags": ["State.Acting"],
     "CancelAbilitiesWithTag": ["Ability.Action", "Ability.Sprint"],
-    "Cost": {"MP": 10},
-    "Cooldown": 3,
-    "MaxCharges": 3,
-    "Targeting": {"Preset": "Attack", "Range": 2000, "TargetSpacing": 100},
+    "Cost": {"MP": 30},
+    "Cooldown": 6,
+    "Targeting": {"Preset": "Attack", "Range": 300, "TargetSpacing": -60},
+    "Tasks": [{"Task": "RootMotion"}],
     "Montage": {
-      "Asset": "/Game/Animations/AM_Player_Skill3.AM_Player_Skill3",
+      "Asset": "/Game/Animations/AM_Player_Skill3Chase.AM_Player_Skill3Chase",
       "Sections": {
-        "Attack1": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.35, "bWarpTranslation": false},
-          {"Task": "ApplyEffect", "Start": 0, "End": 0.5, "Effect": "Busy"},
-          {"Task": "SpawnActor", "Start": 0.39, "Actor": "CrescentWave", "Roll": 35},
-          {"Task": "Transition", "Start": 0.5, "Event": "Input.Skill3", "ToSection": "Attack2", "BlendTime": 0.2, "bCommitAbility": true}
+        "Rise": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.12, "RotationMethod": "Slerp", "bWarpTranslation": false},
+          {"Task": "Launch", "Start": 0, "Height": 140, "Direction": "Target", "MaxDistance": 300},
+          {"Task": "ApplyEffect", "Start": 0, "EndSection": "Land", "End": 0.2, "Effect": "Busy"},
+          {"Task": "Transition", "Start": 0.05, "EndSection": "Fall", "Event": "Event.Landed", "ToSection": "Land"},
+          {"Task": "AreaHit", "Start": 0.2, "Damage": {"HPMultiplier": 0.4, "PPMultiplier": 0.3, "HitReaction": "Flinch", "AttackType": "Normal"}, "Area": {"Preset": "Hit", "Range": 250}}
         ],
-        "Attack2": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.13, "bWarpTranslation": false},
-          {"Task": "ApplyEffect", "Start": 0, "End": 0.32, "Effect": "Busy"},
-          {"Task": "SpawnActor", "Start": 0.17, "Actor": "CrescentWave", "Roll": -30},
-          {"Task": "Transition", "Start": 0.32, "Event": "Input.Skill3", "ToSection": "Attack3", "BlendTime": 0.2, "bCommitAbility": true}
+        "Spin": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.1, "RotationMethod": "Slerp", "bWarpTranslation": false},
+          {"Task": "Launch", "Start": 0, "Height": 20, "Direction": "Target", "MaxDistance": 300},
+          {"Task": "AreaHit", "Start": 0.15, "Damage": {"HPMultiplier": 0.4, "PPMultiplier": 0.3, "HitReaction": "Flinch", "AttackType": "Normal"}, "Area": {"Preset": "Hit", "Range": 250}}
         ],
-        "Attack3": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.38, "bWarpTranslation": false},
-          {"Task": "ApplyEffect", "Start": 0, "End": 0.67, "Effect": "Busy"},
-          {"Task": "SpawnActor", "Start": 0.43, "Actor": "CrescentWave", "Roll": 40},
-          {"Task": "Transition", "Start": 0.67, "Event": "Input.Skill3", "ToSection": "Attack1", "BlendTime": 0.2, "bCommitAbility": true}
+        "Slam": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.2, "RotationMethod": "Slerp", "bWarpTranslation": false},
+          {"Task": "Plunge", "Start": 0.2, "EndSection": "Fall", "Speed": 1500}
+        ],
+        "Land": [
+          {"Task": "AreaHit", "Start": 0, "Damage": {"HPMultiplier": 1.5, "PPMultiplier": 1.2, "HitReaction": "KnockDown", "AttackType": "Normal"}, "Area": {"Preset": "Hit", "Range": 250}}
         ]
       }
     }
@@ -347,14 +348,28 @@
     "CancelAbilitiesWithTag": ["Ability.Action", "Ability.Sprint"],
     "Cost": {"MP": 40},
     "Cooldown": 8,
-    "Targeting": {"Preset": "Attack", "Range": 500, "TargetSpacing": 100},
+    "Targeting": {"Preset": "Attack", "Range": 1000, "TargetSpacing": 100},
     "Montage": {
-      "Asset": "/Game/Animations/AM_Player_Skill4.AM_Player_Skill4",
+      "Asset": "/Game/Animations/AM_Player_Skill4Up.AM_Player_Skill4Up",
       "Sections": {
-        "Default": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.87, "bWarpTranslation": true},
-          {"Task": "ApplyEffect", "Start": 0, "End": 1.55, "Effect": "Busy"},
-          {"Task": "SpawnActor", "Start": 1.03, "Actor": "PunishingEdgeVortex"}
+        "Charge": [
+          {"Task": "RootMotion", "Start": 0, "End": 1.25, "bWarpTranslation": false},
+          {"Task": "ApplyEffect", "Start": 0, "End": 1.317, "Effect": "Busy"},
+          {"Task": "Transition", "Start": 1.25, "ToSection": "Dash", "BlendTime": 0.1}
+        ],
+        "Dash": [
+          {"Task": "ApplyEffect", "Start": 0, "EndSection": "Spin", "End": 0.05, "Effect": "Busy"},
+          {"Task": "Dash", "Start": 0, "EndSection": "Hold", "Speed": 2000, "HomingTurnRate": 360, "Overshoot": -130, "MaxDistance": 1000}
+        ],
+        "Hold": [
+          {"Task": "Transition", "Start": 0, "TagRemoved": "State.Dashing", "ToSection": "Spin", "BlendTime": 0.08}
+        ],
+        "Spin": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.68, "bWarpTranslation": true},
+          {"Task": "ApplyEffect", "Start": 0, "End": 1.0, "Effect": "Busy"},
+          {"Task": "AreaHit", "Start": 0.15, "Damage": {"HPMultiplier": 0.45, "PPMultiplier": 0.3, "HitReaction": "Flinch", "AttackType": "Normal"}, "Area": {"Preset": "Hit", "Range": 400}},
+          {"Task": "AreaHit", "Start": 0.35, "Damage": {"HPMultiplier": 0.45, "PPMultiplier": 0.3, "HitReaction": "Flinch", "AttackType": "Normal"}, "Area": {"Preset": "Hit", "Range": 400}},
+          {"Task": "AreaHit", "Start": 0.68, "Damage": {"HPMultiplier": 2.1, "PPMultiplier": 1.4, "HitReaction": "KnockUp", "AttackType": "Normal"}, "Area": {"Preset": "Hit", "Range": 400}}
         ]
       }
     }
@@ -537,7 +552,7 @@
     "bAllowRetrigger": true,
     "Tasks": [
       {"Task": "RootMotion", "bKeepBack": true},
-      {"Task": "Launch", "Height": 70, "Direction": "Back", "Distance": 190}
+      {"Task": "Launch", "Height": 100, "Direction": "Back", "Distance": 190}
     ],
     "Montage": {
       "Asset": "/Game/Animations/AM_KnockUp.AM_KnockUp",
@@ -579,7 +594,7 @@
     ],
     "bAllowRetrigger": true,
     "Tasks": [
-      {"Task": "Launch", "Height": 15, "Altitude": 70, "Direction": "Back", "Distance": 50}
+      {"Task": "Launch", "Height": 15, "Altitude": 100, "Direction": "Back", "Distance": 50}
     ],
     "Montage": {
       "Asset": "/Game/Animations/AM_KnockUp.AM_KnockUp",
