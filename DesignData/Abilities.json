@@ -651,7 +651,7 @@
   },
   "DoubleStrike": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
       "Asset": "/Game/Animations/AM_Boss_DoubleStrike.AM_Boss_DoubleStrike",
@@ -673,7 +673,7 @@
   },
   "Sweep": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 5,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -691,7 +691,7 @@
   },
   "DashThrust": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 10,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -716,7 +716,7 @@
   },
   "GroundSlam": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 12,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "bRequired": true, "TargetSpacing": 150},
     "Tasks": [
@@ -739,7 +739,7 @@
   },
   "QuintupleStrike": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 8,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -791,7 +791,7 @@
   },
   "SwordWave": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 10,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -817,7 +817,7 @@
   },
   "JumpCleave": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 6,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -845,7 +845,7 @@
   },
   "Backstep": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 4,
     "Montage": {
       "Asset": "/Game/Animations/AM_Boss_Backstep.AM_Boss_Backstep",
@@ -859,7 +859,7 @@
   },
   "SandbagSlam": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Targeting": {"Preset": "Enemy", "Range": 300},
     "Montage": {
       "Asset": "/Game/Animations/AM_Sandbag_Slam.AM_Sandbag_Slam",
@@ -875,7 +875,7 @@
   },
   "SingleSlash": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Targeting": {"Preset": "Enemy", "Range": 1200, "TargetSpacing": 100},
     "Montage": {
       "Asset": "/Game/Animations/AM_Cutter_SingleSlash.AM_Cutter_SingleSlash",
@@ -891,7 +891,7 @@
   },
   "DoubleSlash": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 4,
     "Targeting": {"Preset": "Enemy", "Range": 1200, "TargetSpacing": 120},
     "Montage": {
@@ -914,7 +914,7 @@
   },
   "HeavyCleave": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 8,
     "Targeting": {"Preset": "Enemy", "Range": 1200, "TargetSpacing": 120},
     "Montage": {
@@ -931,7 +931,7 @@
   },
   "PistolShot": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 6,
     "Targeting": {"Preset": "Shooting", "Range": 3000, "bRequired": true},
     "Montage": {
@@ -973,6 +973,25 @@
       }
     }
   },
+  "Stun": {
+    "ActivationBlockedTags": ["State.HitReaction.KnockDown", "State.HitReaction.KnockUp", "State.HitReaction.GuardPushback", "State.Groggy", "State.Execution", "State.Dead"],
+    "CancelAbilitiesWithTag": ["Ability.Action", "Ability.Sprint", "Ability.Enemy.Pattern", "Ability.Reaction.HitReaction.Flinch"],
+    "AbilityTriggers": [
+      {"TriggerTag": "State.Stun", "TriggerSource": "OwnedTagPresent"}
+    ],
+    "End": "TriggerTag",
+    "Montage": {
+      "Asset": "/Game/Animations/AM_Boss_Groggy.AM_Boss_Groggy",
+      "Sections": {
+        "Fall": [
+          {"Task": "Transition", "Start": 0, "TagRemoved": "State.Airborne", "ToSection": "Start", "BlendTime": 0.25}
+        ],
+        "Loop": [
+          {"Task": "Transition", "Start": 0, "TagRemoved": "State.Stun", "bSectionEndsWithTag": true, "ToSection": "End"}
+        ]
+      }
+    }
+  },
   "Executed": {
     "AbilityTags": ["Ability.Reaction.Executed"],
     "ActivationRequiredTags": ["State.Groggy"],
@@ -992,7 +1011,7 @@
   },
   "PhaseTransition": {
     "AbilityTags": ["Ability.Reaction.PhaseTransition"],
-    "ActivationBlockedTags": ["State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "ActivationOwnedTags": ["State.Invincible"],
     "CancelAbilitiesWithTag": ["Ability.Enemy.Pattern"],
     "Montage": {

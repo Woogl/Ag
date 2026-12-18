@@ -116,7 +116,8 @@ bool AAgCharacterBase::IsFacingFixed() const
 	// 상체 슬롯만 쓰는 몽타주는 이동하면서 재생하므로 방향을 묶지 않습니다.
 	// 피격 반응 뒤의 그로기 자세는 몽타주가 아니라 애님 그래프가 재생합니다.
 	return (Animating && Animating->IsActive() && Montage && Montage->IsValidSlot(FAnimSlotGroup::DefaultSlotName)) ||
-	       AbilitySystemComponent->HasMatchingGameplayTag(AgGameplayTags::State_Groggy) || IsDead();
+	       AbilitySystemComponent->HasMatchingGameplayTag(AgGameplayTags::State_Groggy) ||
+	       AbilitySystemComponent->HasMatchingGameplayTag(AgGameplayTags::State_Stun) || IsDead();
 }
 
 bool AAgCharacterBase::IsBehind(const FVector& Location) const

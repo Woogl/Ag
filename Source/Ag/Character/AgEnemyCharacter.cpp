@@ -38,6 +38,7 @@ namespace AgEnemyCharacterPrivate
 	/** 마네킹의 머리 뼈 기준 +X가 정수리 쪽이며, 정수리까지 약 18cm입니다. */
 	const FVector NameplateOffset(18.f, 0.f, 0.f);
 	const FName GroggyEffectId(TEXT("Groggy"));
+	const FName StunEffectId(TEXT("Stun"));
 } // namespace AgEnemyCharacterPrivate
 
 AAgEnemyCharacter::AAgEnemyCharacter()
@@ -81,8 +82,25 @@ bool AAgEnemyCharacter::IsReacting() const
 	FGameplayTagContainer ReactionTags;
 	ReactionTags.AddTag(AgGameplayTags::State_HitReaction);
 	ReactionTags.AddTag(AgGameplayTags::State_Groggy);
+	ReactionTags.AddTag(AgGameplayTags::State_Stun);
 	ReactionTags.AddTag(AgGameplayTags::State_Execution);
 	return GetAbilitySystemComponent()->HasAnyMatchingGameplayTags(ReactionTags);
+}
+
+void AAgEnemyCharacter::ApplyStun()
+{
+	UAbilitySystemComponent* ASC = GetAbilitySystemComponent();
+	if (IsDead() || ASC->HasMatchingGameplayTag(AgGameplayTags::State_Groggy) || ASC->HasMatchingGameplayTag(AgGameplayTags::State_Execution))
+	{
+		return;
+	}
+	if (GetAttributeSet()->GetPP() <= 0.f && CanLosePP())
+	{
+		FGameplayEventData GroggyPayload;
+		ASC->HandleGameplayEvent(AgGameplayTags::Event_Groggy, &GroggyPayload);
+		return;
+	}
+	ASC->ApplyGameplayEffectToSelf(UAgEffectSet::FindEffect(AgEnemyCharacterPrivate::StunEffectId), 1.f, ASC->MakeEffectContext());
 }
 
 bool AAgEnemyCharacter::IsPhaseTransitionPending() const
@@ -201,6 +219,8 @@ void AAgEnemyCharacter::BeginPlay()
 	UAbilitySystemComponent* ASC = GetAbilitySystemComponent();
 	ASC->RegisterGameplayTagEvent(AgGameplayTags::State_Groggy, EGameplayTagEventType::NewOrRemoved)
 		.AddUObject(this, &ThisClass::HandleGroggyChanged);
+	ASC->RegisterGameplayTagEvent(AgGameplayTags::State_Stun, EGameplayTagEventType::NewOrRemoved)
+		.AddUObject(this, &ThisClass::HandleStunChanged);
 	GroggyEventHandle = ASC->GenericGameplayEventCallbacks.FindOrAdd(AgGameplayTags::Event_Groggy).AddUObject(this, &ThisClass::HandleGroggyEvent);
 	ASC->OnAbilityEnded.AddUObject(this, &ThisClass::HandleAbilityEnded);
 	if (!GroupId.IsNone())
@@ -331,6 +351,18 @@ void AAgEnemyCharacter::HandleGroggyEvent(const FGameplayEventData* Payload)
 	UAbilitySystemComponent* ASC = GetAbilitySystemComponent();
 	ASC->ApplyGameplayEffectToSelf(UAgEffectSet::FindEffect(AgEnemyCharacterPrivate::GroggyEffectId), 1.f, ASC->MakeEffectContext());
 	ASC->ExecuteGameplayCue(AgGameplayTags::GameplayCue_Groggy, ASC->MakeEffectContext());
+}
+
+void AAgEnemyCharacter::HandleStunChanged(const FGameplayTag Tag, int32 NewCount)
+{
+	if (NewCount > 0 || IsDead())
+	{
+		return;
+	}
+	if (AAgEnemyAIController* AIController = GetController<AAgEnemyAIController>())
+	{
+		AIController->ClearPostPatternDelay();
+	}
 }
 
 void AAgEnemyCharacter::HandleAbilityEnded(const FAbilityEndedData& Data)

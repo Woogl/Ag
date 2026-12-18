@@ -26,8 +26,11 @@ public:
 
 	virtual bool CanLosePP() const override;
 
-	/** 피격 반응, 그로기, 처형 피격 중입니다. */
+	/** 피격 반응, 그로기, 기절, 처형 피격 중입니다. */
 	bool IsReacting() const;
+
+	/** 기절 효과를 겁니다. 사망·그로기·처형 중에는 무시하고, PP가 0 이하이면 그로기를 시작합니다. */
+	void ApplyStun();
 
 	/** HP가 들어선 페이즈로 아직 전환하지 않았습니다. */
 	bool IsPhaseTransitionPending() const;
@@ -109,6 +112,8 @@ private:
 	void HandleGroggyChanged(const FGameplayTag Tag, int32 NewCount);
 
 	void HandleGroggyEvent(const FGameplayEventData* Payload);
+
+	void HandleStunChanged(const FGameplayTag Tag, int32 NewCount);
 
 	void HandleAbilityEnded(const FAbilityEndedData& Data);
 

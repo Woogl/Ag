@@ -56,6 +56,7 @@ namespace AgGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_Dead, "State.Dead", "상태 우선순위 1: 사망");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_Execution, "State.Execution", "상태 우선순위 2: 처형 중 (역할은 실행 문맥으로 구분)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_Groggy, "State.Groggy", "상태 우선순위 3: 그로기");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_Stun, "State.Stun", "기절 (그로기보다 짧은 행동 불가 상태)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_HitReaction, "State.HitReaction", "상태 우선순위 4의 피격 반응");
 	UE_DEFINE_GAMEPLAY_TAG(State_HitReaction_Flinch, "State.HitReaction.Flinch");
 	UE_DEFINE_GAMEPLAY_TAG(State_HitReaction_KnockDown, "State.HitReaction.KnockDown");
@@ -156,4 +157,5 @@ namespace AgGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_PotionBottle, "GameplayCue.PotionBottle", "회복병을 마시는 동안 왼손에 보이는 병");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_PotionHeal, "GameplayCue.PotionHeal", "회복병을 삼킨 순간의 회복 효과");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_Groggy, "GameplayCue.Groggy", "그로기가 시작되는 순간 유리 조각이 흩어지는 연출");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_Stun, "GameplayCue.Stun", "기절하는 동안 머리 위에 별이 도는 연출");
 } // namespace AgGameplayTags

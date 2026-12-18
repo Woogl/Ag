@@ -74,6 +74,9 @@ public:
 	void AgTargetGroggy();
 
 	UFUNCTION(Exec)
+	void AgTargetStun();
+
+	UFUNCTION(Exec)
 	void AgTargetPattern(FName Id);
 
 	UFUNCTION(Exec)

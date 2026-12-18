@@ -87,7 +87,8 @@ void UAgAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 
 	const UAbilitySystemComponent* AbilitySystem = Character->GetAbilitySystemComponent();
 	bIsGuarding = GuardMoveBlendSpace && AbilitySystem->HasMatchingGameplayTag(AgGameplayTags::State_Guarding);
-	bIsGroggy = GroggyAnimation && AbilitySystem->HasMatchingGameplayTag(AgGameplayTags::State_Groggy);
+	bIsGroggy = GroggyAnimation && (AbilitySystem->HasMatchingGameplayTag(AgGameplayTags::State_Groggy) ||
+									   AbilitySystem->HasMatchingGameplayTag(AgGameplayTags::State_Stun));
 
 	// 발사부터 반동이 끝날 때까지 발사 순간의 높이를 유지하므로, 조준 중에만 갱신합니다.
 	const AActor* AimTarget = AimOffset ? Character->GetLockOnTarget() : nullptr;

@@ -100,7 +100,8 @@ namespace AgDamageResultGameplayEffectComponentPrivate
 		{
 			Toughness = EAgToughness::Small;
 		}
-		else if (ASC->HasMatchingGameplayTag(AgGameplayTags::State_Groggy) && Toughness != EAgToughness::Small)
+		else if ((ASC->HasMatchingGameplayTag(AgGameplayTags::State_Groggy) || ASC->HasMatchingGameplayTag(AgGameplayTags::State_Stun)) &&
+				 Toughness != EAgToughness::Small)
 		{
 			Toughness = static_cast<EAgToughness>(static_cast<uint8>(Toughness) - 1);
 		}

@@ -200,6 +200,10 @@ UGameplayEffect* AgEffectData::MakeEffect(const FAgEffectDefinition& Definition,
 		Effect->FindOrAddComponent<UTargetTagRequirementsGameplayEffectComponent>().RemovalTagRequirements.TagQuery =
 			FGameplayTagQuery::MakeQuery_MatchAnyTags(Definition.RemovalTags);
 	}
+	for (const FGameplayTag& CueTag : Definition.GameplayCues)
+	{
+		Effect->GameplayCues.AddDefaulted_GetRef().GameplayCueTags.AddTag(CueTag);
+	}
 	if (Definition.RegenDelay)
 	{
 		Effect->AddComponent<UAgRegenDelayGameplayEffectComponent>().Delay = *Definition.RegenDelay;

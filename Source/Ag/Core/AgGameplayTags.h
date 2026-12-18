@@ -55,6 +55,7 @@ namespace AgGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Dead);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Execution);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Groggy);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Stun);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_HitReaction);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_HitReaction_Flinch);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_HitReaction_KnockDown);
@@ -149,4 +150,5 @@ namespace AgGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_PotionBottle);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_PotionHeal);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_Groggy);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_Stun);
 } // namespace AgGameplayTags

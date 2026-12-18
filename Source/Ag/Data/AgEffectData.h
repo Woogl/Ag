@@ -79,6 +79,9 @@ struct FAgEffectDefinition
 	FGameplayTagContainer RemovalTags;
 
 	UPROPERTY()
+	FGameplayTagContainer GameplayCues;
+
+	UPROPERTY()
 	TOptional<FAgRegenDelay> RegenDelay;
 
 	UPROPERTY()

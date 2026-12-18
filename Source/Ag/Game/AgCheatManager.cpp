@@ -346,6 +346,18 @@ void UAgCheatManager::AgTargetGroggy()
 	AgCheatManagerPrivate::ApplyOverride(*Player, *Enemy, UAgAttributeSet::GetPPAttribute(), 0.f);
 }
 
+void UAgCheatManager::AgTargetStun()
+{
+	AAgEnemyCharacter* Enemy = AgCheatManagerPrivate::FindTargetEnemy(AgCheatManagerPrivate::GetPlayer(*this));
+	if (!Enemy || Enemy->IsDead())
+	{
+		AgCheatManagerPrivate::Report(*this, TEXT("AgTargetStun: no living target enemy"));
+		return;
+	}
+
+	Enemy->ApplyStun();
+}
+
 void UAgCheatManager::AgTargetPattern(FName Id)
 {
 	AAgEnemyCharacter* Enemy = AgCheatManagerPrivate::FindTargetEnemy(AgCheatManagerPrivate::GetPlayer(*this));

@@ -86,6 +86,13 @@
     "GrantedTags": ["State.Groggy"],
     "RemovalTags": ["State.Execution", "State.Dead"]
   },
+  "Stun": {
+    "DurationPolicy": "HasDuration",
+    "Duration": 3,
+    "GrantedTags": ["State.Stun"],
+    "RemovalTags": ["State.Groggy", "State.Execution", "State.Dead"],
+    "GameplayCues": ["GameplayCue.Stun"]
+  },
   "PotionHeal": {
     "Modifiers": [
       {"Attribute": "HP", "Coefficient": 0.4, "BackingAttribute": "MaxHP"}
