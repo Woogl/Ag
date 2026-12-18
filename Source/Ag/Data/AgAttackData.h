@@ -8,7 +8,7 @@
 
 struct FGameplayEffectSpec;
 
-UENUM()
+UENUM(BlueprintType)
 enum class EAgHitReaction : uint8
 {
 	None,
