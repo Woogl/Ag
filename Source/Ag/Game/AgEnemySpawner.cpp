@@ -8,9 +8,11 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/SceneComponent.h"
 #include "Core/AgAssetManager.h"
+#include "Core/AgGameplayTags.h"
 #include "Data/AgAbilityData.h"
 #include "Engine/StreamableManager.h"
 #include "Engine/World.h"
+#include "Game/AgSaveSubsystem.h"
 
 #if WITH_EDITORONLY_DATA
 #include "AI/AgPatrolPreviewComponent.h"
@@ -41,6 +43,10 @@ AAgEnemySpawner::AAgEnemySpawner()
 void AAgEnemySpawner::Spawn()
 {
 	if (Enemy || bLoading || bSpawnHeld || EnemyClass.IsNull())
+	{
+		return;
+	}
+	if (!bRespawnOnRest && UAgSaveSubsystem::Get(this).IsSpawnerDefeated(*this))
 	{
 		return;
 	}
@@ -80,6 +86,14 @@ void AAgEnemySpawner::DestroyEnemy()
 {
 	if (Enemy)
 	{
+		if (EnemyDeadHandle.IsValid())
+		{
+			if (UAbilitySystemComponent* ASC = Enemy->GetAbilitySystemComponent())
+			{
+				ASC->RegisterGameplayTagEvent(AgGameplayTags::State_Dead, EGameplayTagEventType::NewOrRemoved).Remove(EnemyDeadHandle);
+			}
+			EnemyDeadHandle.Reset();
+		}
 		Enemy->Destroy();
 		Enemy = nullptr;
 	}
@@ -212,6 +226,22 @@ void AAgEnemySpawner::SpawnEnemy()
 		// 그룹 등록(BeginPlay)과 AI 시작(컴포넌트 초기화)이 생성을 마칠 때 일어나므로 그 전에 줍니다.
 		Enemy->SetPlacement(PatrolRoute, GroupId);
 		Enemy->FinishSpawning(Transform);
+		if (!bRespawnOnRest)
+		{
+			if (UAbilitySystemComponent* ASC = Enemy->GetAbilitySystemComponent())
+			{
+				EnemyDeadHandle = ASC->RegisterGameplayTagEvent(AgGameplayTags::State_Dead, EGameplayTagEventType::NewOrRemoved)
+				                      .AddUObject(this, &ThisClass::HandleEnemyDeadChanged);
+			}
+		}
+	}
+}
+
+void AAgEnemySpawner::HandleEnemyDeadChanged(const FGameplayTag Tag, int32 NewCount)
+{
+	if (NewCount > 0 && !bRespawnOnRest)
+	{
+		UAgSaveSubsystem::Get(this).AddDefeatedSpawner(*this);
 	}
 }
 

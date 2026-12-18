@@ -167,6 +167,12 @@ bool UAgSaveSubsystem::IsDeviceOpened(const AActor& Device) const
 	return Progress && Progress->OpenedDevices.Contains(Device.GetFName());
 }
 
+bool UAgSaveSubsystem::IsSpawnerDefeated(const AActor& Spawner) const
+{
+	const FAgDungeonProgress* Progress = Current->Dungeons.Find(AgSaveSubsystemPrivate::GetDungeonKey(*Spawner.GetWorld()));
+	return Progress && Progress->DefeatedSpawners.Contains(Spawner.GetFName());
+}
+
 const TMap<FName, int32>* UAgSaveSubsystem::FindChestItems(const AActor& Chest) const
 {
 	const FAgDungeonProgress* Progress = Current->Dungeons.Find(AgSaveSubsystemPrivate::GetDungeonKey(*Chest.GetWorld()));
@@ -217,6 +223,12 @@ void UAgSaveSubsystem::AddOpenedDevice(const AActor& Device)
 	Save();
 }
 
+void UAgSaveSubsystem::AddDefeatedSpawner(const AActor& Spawner)
+{
+	Current->Dungeons.FindOrAdd(AgSaveSubsystemPrivate::GetDungeonKey(*Spawner.GetWorld())).DefeatedSpawners.Add(Spawner.GetFName());
+	Save();
+}
+
 void UAgSaveSubsystem::SetChestItems(const AActor& Chest, const TMap<FName, int32>& Remaining)
 {
 	FAgDungeonProgress& Progress = Current->Dungeons.FindOrAdd(AgSaveSubsystemPrivate::GetDungeonKey(*Chest.GetWorld()));
@@ -231,10 +243,11 @@ void UAgSaveSubsystem::SetChestItems(const AActor& Chest, const TMap<FName, int3
 void UAgSaveSubsystem::ClearDungeonProgress(const UWorld& World)
 {
 	FAgDungeonProgress* Progress = Current->Dungeons.Find(AgSaveSubsystemPrivate::GetDungeonKey(World));
-	if (Progress && (!Progress->Checkpoint.IsNone() || !Progress->OpenedDevices.IsEmpty()))
+	if (Progress && (!Progress->Checkpoint.IsNone() || !Progress->OpenedDevices.IsEmpty() || !Progress->DefeatedSpawners.IsEmpty()))
 	{
 		Progress->Checkpoint = NAME_None;
 		Progress->OpenedDevices.Empty();
+		Progress->DefeatedSpawners.Empty();
 		Save();
 	}
 }

@@ -42,9 +42,43 @@ void AAgRail::StopMoving()
 	SetMovingState(false);
 }
 
+void AAgRail::ResetToStart()
+{
+	StopMoving();
+	DirectionSign = bReverseDirection ? -1.f : 1.f;
+	const float SplineLength = GetSplineLength();
+	for (FCartState& State : CartStates)
+	{
+		State.CurrentDistance = State.InitialDistance;
+		if (AActor* Cart = State.Cart.Get())
+		{
+			if (SplineLength > 0.f)
+			{
+				ApplyTransformAtDistance(*Cart, State.CurrentDistance, false);
+			}
+		}
+	}
+}
+
 bool AAgRail::IsMoving() const
 {
 	return bMoving;
+}
+
+bool AAgRail::IsAtStart() const
+{
+	if (bMoving || IsActorTickEnabled())
+	{
+		return false;
+	}
+	for (const FCartState& State : CartStates)
+	{
+		if (State.Cart.IsValid() && !FMath::IsNearlyEqual(State.CurrentDistance, State.InitialDistance, KINDA_SMALL_NUMBER))
+		{
+			return false;
+		}
+	}
+	return true;
 }
 
 bool AAgRail::IsClosedLoop() const
@@ -117,9 +151,16 @@ bool AAgRail::RegisterCart(AActor* Cart)
 	FCartState& State = CartStates.AddDefaulted_GetRef();
 	State.Cart = Cart;
 	State.CurrentDistance = GetSplineLength() > 0.f ? FindClosestDistance(Cart->GetActorLocation()) : 0.f;
+	State.InitialDistance = State.CurrentDistance;
+	// 광차 위의 캐릭터 이동 컴포넌트가 레일 이동을 같은 프레임에 따라가도록 레일이 광차보다 먼저 틱하게 합니다.
+	Cart->AddTickPrerequisiteActor(this);
+	if (USceneComponent* CartRoot = Cart->GetRootComponent())
+	{
+		CartRoot->PrimaryComponentTick.AddPrerequisite(this, PrimaryActorTick);
+	}
 	if (GetSplineLength() > 0.f)
 	{
-		ApplyTransformAtDistance(*Cart, State.CurrentDistance);
+		ApplyTransformAtDistance(*Cart, State.CurrentDistance, false);
 	}
 	Cart->OnActorBeginOverlap.AddDynamic(this, &ThisClass::HandleCartBeginOverlap);
 	Cart->OnActorEndOverlap.AddDynamic(this, &ThisClass::HandleCartEndOverlap);
@@ -136,6 +177,11 @@ void AAgRail::UnregisterCart(AActor* Cart)
 	if (!Cart)
 	{
 		return;
+	}
+	Cart->RemoveTickPrerequisiteActor(this);
+	if (USceneComponent* CartRoot = Cart->GetRootComponent())
+	{
+		CartRoot->PrimaryComponentTick.RemovePrerequisite(this, PrimaryActorTick);
 	}
 	Cart->OnActorBeginOverlap.RemoveDynamic(this, &ThisClass::HandleCartBeginOverlap);
 	Cart->OnActorEndOverlap.RemoveDynamic(this, &ThisClass::HandleCartEndOverlap);
@@ -194,6 +240,11 @@ void AAgRail::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	{
 		if (AActor* Cart = State.Cart.Get())
 		{
+			Cart->RemoveTickPrerequisiteActor(this);
+			if (USceneComponent* CartRoot = Cart->GetRootComponent())
+			{
+				CartRoot->PrimaryComponentTick.RemovePrerequisite(this, PrimaryActorTick);
+			}
 			Cart->OnActorBeginOverlap.RemoveDynamic(this, &ThisClass::HandleCartBeginOverlap);
 			Cart->OnActorEndOverlap.RemoveDynamic(this, &ThisClass::HandleCartEndOverlap);
 		}
@@ -330,12 +381,12 @@ void AAgRail::AdvanceShuttle(float DeltaSeconds, float SplineLength)
 		if (RemainingMove < DistanceToEnd)
 		{
 			State->CurrentDistance += DirectionSign * RemainingMove;
-			ApplyTransformAtDistance(Cart, State->CurrentDistance);
+			ApplyTransformAtDistance(Cart, State->CurrentDistance, true);
 			return;
 		}
 
 		State->CurrentDistance = TargetEnd;
-		ApplyTransformAtDistance(Cart, State->CurrentDistance);
+		ApplyTransformAtDistance(Cart, State->CurrentDistance, true);
 		if (EndWaitTime < 0.f)
 		{
 			StopMoving();
@@ -367,15 +418,20 @@ void AAgRail::AdvanceLoop(float DeltaSeconds, float SplineLength)
 		{
 			State.CurrentDistance += SplineLength;
 		}
-		ApplyTransformAtDistance(*Cart, State.CurrentDistance);
+		ApplyTransformAtDistance(*Cart, State.CurrentDistance, true);
 	}
 }
 
-void AAgRail::ApplyTransformAtDistance(AActor& Cart, float Distance) const
+void AAgRail::ApplyTransformAtDistance(AActor& Cart, float Distance, bool bNotifyMoved) const
 {
+	const FTransform OldTransform = Cart.GetActorTransform();
 	const FTransform RailTransform = GetTransformAtDistance(Distance, bReverseDirection);
 	// 다른 물체에 닿아도 설정된 속도와 방향을 유지하도록 스윕 없이 이동합니다.
 	Cart.SetActorLocationAndRotation(RailTransform.GetLocation(), RailTransform.GetRotation(), false);
+	if (bNotifyMoved)
+	{
+		OnCartMoved.Broadcast(&Cart, OldTransform, Cart.GetActorTransform());
+	}
 }
 
 void AAgRail::ApplyToOverlappingCharacters(FCartState& State)

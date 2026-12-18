@@ -20,6 +20,7 @@
 #include "Interaction/AgCheckpoint.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "Level/AgTrain.h"
 #include "TimerManager.h"
 #include "UI/AgBattleResultScreen.h"
 #include "UI/AgHUDWidget.h"
@@ -147,6 +148,10 @@ void AAgGameMode::HandleCharacterDied(AAgCharacterBase& DeadCharacter)
 
 void AAgGameMode::RespawnEnemies()
 {
+	for (TActorIterator<AAgTrain> It(GetWorld()); It; ++It)
+	{
+		It->ResetOnRest();
+	}
 	// 전투 서브시스템은 그룹원이 모두 빠져야 그 그룹의 인식 기록을 지우므로, 모두 지운 뒤에 생성합니다.
 	for (TActorIterator<AAgEnemySpawner> It(GetWorld()); It; ++It)
 	{

@@ -32,6 +32,10 @@ struct FAgDungeonProgress
 	/** 연 보물상자 액터의 이름과 그 상자에 남은 아이템입니다. */
 	UPROPERTY()
 	TMap<FName, FAgTreasureChestItems> Chests;
+
+	/** 휴식·재시작 시 되살아나지 않는 적 스포너 중 처치된 액터의 이름입니다. */
+	UPROPERTY()
+	TSet<FName> DefeatedSpawners;
 };
 
 /** 저장 슬롯 하나의 내용입니다. 읽고 쓰는 일은 UAgSaveSubsystem이 맡습니다. */

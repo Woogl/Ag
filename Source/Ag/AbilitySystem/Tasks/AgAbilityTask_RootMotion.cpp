@@ -7,6 +7,7 @@
 #include "AbilitySystem/Tasks/AgAbilityTask_PlayMontage.h"
 #include "Animation/AnimMontage.h"
 #include "Character/AgCharacterBase.h"
+#include "Components/PrimitiveComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "MotionWarpingComponent.h"
 #include "RootMotionModifier_SkewWarp.h"
@@ -96,6 +97,15 @@ void UAgAbilityTask_RootMotion::Activate()
 		WarpGoal = TargetLocation - (TargetLocation - Location).GetSafeNormal2D() * AgAbility->GetTargetSpacing();
 	}
 	const FVector Direction = GetFacingDirection();
+	// 움직이는 바닥(열차 등) 위에서는 워프 목표를 바닥 로컬 좌표로 저장해 매 틱 함께 옮깁니다.
+	if (UPrimitiveComponent* Base = Cast<UPrimitiveComponent>(Character->GetMovementBaseObject()))
+	{
+		if (Base->Mobility == EComponentMobility::Movable)
+		{
+			WarpBase = Base;
+			LocalWarpGoal = Base->GetComponentTransform().InverseTransformPosition(WarpGoal);
+		}
+	}
 	// 실행마다 자기 목표 이름을 써서 다른 구간의 목표를 덮거나 지우지 않습니다.
 	WarpTargetName = FName(TEXT("AgRootMotion"), static_cast<int32>(GetUniqueID()));
 	Warping->AddOrUpdateWarpTargetFromLocationAndRotation(WarpTargetName, WarpGoal,
@@ -147,19 +157,23 @@ void UAgAbilityTask_RootMotion::TickTask(float DeltaTime)
 			return;
 		}
 	}
-	const FVector Direction = GetFacingDirection();
-	if (Direction.IsNearlyZero())
+	if (UPrimitiveComponent* Base = WarpBase.Get())
 	{
-		return;
+		WarpGoal = Base->GetComponentTransform().TransformPosition(LocalWarpGoal);
 	}
-
+	const FVector Direction = GetFacingDirection();
 	// 몽타주가 루트 모션을 주는 동안은 엔진 Modifier가 워프 목표의 회전으로 돌립니다.
 	if (Instance->Montage->HasRootMotion() && !Instance->IsRootMotionDisabled())
 	{
-		if (!WarpTargetName.IsNone())
+		if (!WarpTargetName.IsNone() && (!Direction.IsNearlyZero() || WarpBase.IsValid()))
 		{
-			Character->GetMotionWarping()->AddOrUpdateWarpTargetFromLocationAndRotation(WarpTargetName, WarpGoal, Direction.Rotation());
+			Character->GetMotionWarping()->AddOrUpdateWarpTargetFromLocationAndRotation(WarpTargetName, WarpGoal,
+				Direction.IsNearlyZero() ? Character->GetActorRotation() : Direction.Rotation());
 		}
+		return;
+	}
+	if (Direction.IsNearlyZero())
+	{
 		return;
 	}
 

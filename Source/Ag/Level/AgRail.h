@@ -18,6 +18,7 @@ enum class EAgRailStartMode : uint8
 };
 
 DECLARE_MULTICAST_DELEGATE_OneParam(FAgRailMoveStateChanged, bool /* bMoving */);
+DECLARE_MULTICAST_DELEGATE_ThreeParams(FAgRailCartMoved, AActor* /* Cart */, const FTransform& /* OldTransform */, const FTransform& /* NewTransform */);
 
 /** 연결된 액터들을 스플라인을 따라 움직이는 레일입니다. Closed Loop가 꺼져 있으면 왕복형, 켜져 있으면 순환형입니다. */
 UCLASS()
@@ -36,8 +37,15 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Rail")
 	void StopMoving();
 
+	/** 주행을 멈추고 모든 광차를 처음 배치된 시작 위치로 되돌립니다. */
+	UFUNCTION(BlueprintCallable, Category = "Rail")
+	void ResetToStart();
+
 	UFUNCTION(BlueprintCallable, Category = "Rail")
 	bool IsMoving() const;
+
+	UFUNCTION(BlueprintCallable, Category = "Rail")
+	bool IsAtStart() const;
 
 	bool IsClosedLoop() const;
 	bool IsReverseDirection() const;
@@ -55,6 +63,7 @@ public:
 	void UnregisterCart(AActor* Cart);
 
 	FAgRailMoveStateChanged OnMoveStateChanged;
+	FAgRailCartMoved OnCartMoved;
 
 	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void BeginPlay() override;
@@ -68,6 +77,7 @@ private:
 	struct FCartState
 	{
 		TWeakObjectPtr<AActor> Cart;
+		float InitialDistance = 0.f;
 		float CurrentDistance = 0.f;
 		TSet<TWeakObjectPtr<AAgCharacterBase>> HitCharacters;
 		TSet<TWeakObjectPtr<AAgCharacterBase>> PendingCharacters;
@@ -78,7 +88,7 @@ private:
 	void SetMovingState(bool bNewMoving);
 	void AdvanceShuttle(float DeltaSeconds, float SplineLength);
 	void AdvanceLoop(float DeltaSeconds, float SplineLength);
-	void ApplyTransformAtDistance(AActor& Cart, float Distance) const;
+	void ApplyTransformAtDistance(AActor& Cart, float Distance, bool bNotifyMoved = false) const;
 	void ApplyToOverlappingCharacters(FCartState& State);
 	void TryApplyDamage(FCartState& State, AAgCharacterBase& Character);
 	void SchedulePendingProcessing();

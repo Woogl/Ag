@@ -13,6 +13,7 @@ class UAgAbilitySet;
 class UAgEnemySightPreviewComponent;
 class UAgPatrolPreviewComponent;
 class UMeshComponent;
+struct FGameplayTag;
 struct FStreamableHandle;
 
 /**
@@ -55,6 +56,11 @@ public:
 		return PatrolRoute;
 	}
 
+	bool IsRespawnOnRest() const
+	{
+		return bRespawnOnRest;
+	}
+
 	/**
 	 * 비동기 읽기가 끝나면 부릅니다. 생성을 미뤄 두지 않았으면 생성한 뒤에 부릅니다. 클래스를 읽지 못했을 때와 읽는 중에 스포너가
 	 * 사라질 때도 부릅니다.
@@ -82,6 +88,7 @@ private:
 	void HandleClassLoaded();
 	void HandleAssetsLoaded();
 	void SpawnEnemy();
+	void HandleEnemyDeadChanged(const FGameplayTag Tag, int32 NewCount);
 
 #if WITH_EDITOR
 	/** 편집 화면에 적 외형을 보여 주는 미리 보기 컴포넌트를 지금의 적 블루프린트로 다시 만듭니다. */
@@ -106,6 +113,10 @@ private:
 	UPROPERTY(EditInstanceOnly, Category = "Enemy")
 	FName GroupId;
 
+	/** 끄면 적이 쓰러진 뒤 휴식·사망 재시작·이어 하기에서 되살아나지 않습니다. Stage Clear 뒤에는 다시 나타납니다. */
+	UPROPERTY(EditInstanceOnly, Category = "Enemy")
+	bool bRespawnOnRest = true;
+
 	UPROPERTY(VisibleInstanceOnly, Category = "Enemy")
 	TObjectPtr<AAgEnemyCharacter> Enemy;
 
@@ -117,6 +128,8 @@ private:
 	TObjectPtr<UAgAbilitySet> AbilitySet;
 
 	TSharedPtr<FStreamableHandle> LoadHandle;
+
+	FDelegateHandle EnemyDeadHandle;
 
 	bool bLoading = false;
 

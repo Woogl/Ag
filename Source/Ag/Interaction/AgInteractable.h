@@ -29,5 +29,11 @@ public:
 	/** 안내를 띄울 지점입니다. */
 	virtual FVector GetInteractionLocation() const = 0;
 
+	/** 플레이어가 지금 이 장치와 상호작용할 수 있는지 반환합니다. */
+	virtual bool CanInteract(const AAgPlayerCharacter& Player) const
+	{
+		return true;
+	}
+
 	virtual void Interact(AAgPlayerCharacter& Player) = 0;
 };

@@ -98,8 +98,10 @@ namespace AgAbilityTask_TeleportPrivate
 				continue;
 			}
 			const FRotator Facing(0.f, (TargetLocation - *Location).Rotation().Yaw, 0.f);
+			FCollisionObjectQueryParams WallObjectParams(ECC_WorldStatic);
+			WallObjectParams.AddObjectTypesToQuery(ECC_WorldDynamic);
 			if (World->EncroachingBlockingGeometry(&Character, *Location, Facing) ||
-				World->LineTraceTestByObjectType(TargetLocation, *Location, FCollisionObjectQueryParams(ECC_WorldStatic), QueryParams))
+				World->LineTraceTestByObjectType(TargetLocation, *Location, WallObjectParams, QueryParams))
 			{
 				continue;
 			}

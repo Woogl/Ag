@@ -12,6 +12,7 @@
 #include "Combat/AgCombatSubsystem.h"
 #include "Core/AgGameplayTags.h"
 #include "Data/AgCharacterData.h"
+#include "Components/PrimitiveComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Navigation/PathFollowingComponent.h"
 #include "NavigationSystem.h"
@@ -39,12 +40,24 @@ namespace AgEnemyAITasksPrivate
 			EPathFollowingVelocityMode::Keep);
 	}
 
+	bool IsOnMovableBase(const AAgEnemyCharacter& Enemy)
+	{
+		const UPrimitiveComponent* Base = Cast<UPrimitiveComponent>(Enemy.GetMovementBaseObject());
+		return Base && Base->Mobility == EComponentMobility::Movable;
+	}
+
 	/**
 	 * 물러나기·좌우 걷기의 한 걸음입니다. 군중 회피는 경로 이동에만 적용되므로 경로 이동으로 걷되, 목적지를 직선으로 열린 곳까지로
 	 * 잘라 벽이나 내비메시 끝 앞에서 멈추고 돌아가지 않습니다.
 	 */
 	void WalkInsideNavMesh(AAgEnemyAIController& Controller, AAgEnemyCharacter& Enemy, const FVector& Direction)
 	{
+		if (IsOnMovableBase(Enemy))
+		{
+			StopPathMove(Controller);
+			Enemy.AddMovementInput(Direction);
+			return;
+		}
 		// 엔진 레이캐스트는 시작점이 내비메시 밖이면 모든 방향을 막힘으로 답합니다. 멈추며 끝을 조금 넘었거나 넉다운 등으로
 		// 벽에 붙거나 가장자리에 선 적도 안쪽이나 옆으로는 걷도록, 가장 가까운 내비메시 점에서 봅니다.
 		UNavigationSystemV1* NavSys = FNavigationSystem::GetCurrent<UNavigationSystemV1>(Enemy.GetWorld());
@@ -117,7 +130,7 @@ namespace AgEnemyAITasksPrivate
 		// 엔진의 막힘 감지나 부분 경로의 끝에 닿아 경로 이동이 도착 전에 끝날 수 있으므로, 다가가는 중에 멈춰 있으면 다시 요청합니다.
 		if (bApproach && (!InstanceData.bApproaching || Controller.GetMoveStatus() == EPathFollowingStatus::Idle))
 		{
-			Controller.MoveToActor(&Target);
+			Controller.MoveToActor(&Target, -1.f, true, !IsOnMovableBase(Enemy));
 		}
 		InstanceData.bApproaching = bApproach;
 		return false;

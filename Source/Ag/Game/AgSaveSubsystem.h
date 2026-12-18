@@ -67,6 +67,8 @@ public:
 
 	bool IsDeviceOpened(const AActor& Device) const;
 
+	bool IsSpawnerDefeated(const AActor& Spawner) const;
+
 	/** 그 보물상자에 남은 아이템입니다. 연 적 없는 상자는 nullptr입니다. */
 	const TMap<FName, int32>* FindChestItems(const AActor& Chest) const;
 
@@ -79,6 +81,8 @@ public:
 	void SetRestedCheckpoint(const AActor& Checkpoint);
 
 	void AddOpenedDevice(const AActor& Device);
+
+	void AddDefeatedSpawner(const AActor& Spawner);
 
 	void SetChestItems(const AActor& Chest, const TMap<FName, int32>& Remaining);
 

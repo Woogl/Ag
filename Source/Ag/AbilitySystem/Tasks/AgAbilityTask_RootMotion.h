@@ -8,6 +8,7 @@
 #include "RootMotionModifier.h"
 #include "AgAbilityTask_RootMotion.generated.h"
 
+class UPrimitiveComponent;
 class URootMotionModifier_SkewWarp;
 
 UENUM()
@@ -78,5 +79,7 @@ private:
 
 	FName WarpTargetName;
 	FVector WarpGoal = FVector::ZeroVector;
+	TWeakObjectPtr<UPrimitiveComponent> WarpBase;
+	FVector LocalWarpGoal = FVector::ZeroVector;
 	TWeakObjectPtr<URootMotionModifier_SkewWarp> Modifier;
 };

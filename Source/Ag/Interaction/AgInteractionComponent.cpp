@@ -60,9 +60,13 @@ namespace AgInteractionComponentPrivate
 		for (const FOverlapResult& Overlap : Overlaps)
 		{
 			IAgInteractable* Device = Cast<IAgInteractable>(Overlap.GetActor());
-			const FVector PromptLocation = Device ? Device->GetInteractionLocation() : FVector::ZeroVector;
+			if (!Device || !Device->CanInteract(Player))
+			{
+				continue;
+			}
+			const FVector PromptLocation = Device->GetInteractionLocation();
 			const double Distance = FVector::DistSquared(Center, PromptLocation);
-			if (Device && Distance < NearestDistance)
+			if (Distance < NearestDistance)
 			{
 				NearestDistance = Distance;
 				Interaction.Device = Device;

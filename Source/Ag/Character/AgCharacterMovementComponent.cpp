@@ -3,10 +3,24 @@
 #include "Character/AgCharacterMovementComponent.h"
 
 #include "Character/AgCharacterBase.h"
+#include "Components/PrimitiveComponent.h"
+#include "Level/AgTrain.h"
 
 float UAgCharacterMovementComponent::GetFallHeight(const FHitResult& LandingHit) const
 {
 	return FallTopZ - LandingHit.ImpactPoint.Z;
+}
+
+FVector UAgCharacterMovementComponent::GetImpartedMovementBaseVelocity() const
+{
+	const UPrimitiveComponent* Base = Cast<UPrimitiveComponent>(GetMovementBaseObject());
+	const AActor* BaseOwner = Base ? Base->GetOwner() : nullptr;
+	// 열차 내부 공중 이동은 AAgTrain이 매 틱 열차 델타로 직접 추종하므로, 바닥 속도 가산을 막아 이중 이동을 피합니다.
+	if (BaseOwner && (BaseOwner->IsA<AAgTrain>() || Cast<AAgTrain>(BaseOwner->GetAttachParentActor())))
+	{
+		return FVector::ZeroVector;
+	}
+	return Super::GetImpartedMovementBaseVelocity();
 }
 
 void UAgCharacterMovementComponent::PhysicsRotation(float DeltaTime)
