@@ -412,6 +412,7 @@ sequenceDiagram
 | 클래스 | 부모 | 역할 |
 | - | - | - |
 | `UAgDamageExecution` | `UGameplayEffectExecutionCalculation` | 피해(보너스 대미지 포함) 계산과 결과 태그 생성 |
+| `UAgEnvironmentDamageExecution` | `UGameplayEffectExecutionCalculation` | 환경 대미지의 극한 회피·무적 판정과 고정 HP·PP 피해 출력 |
 | `UAgFallDamageMagnitude` | `UGameplayModMagnitudeCalculation` | 스펙의 떨어진 높이, `CombatRules.json`의 두 높이, 대상의 MaxHP로 낙하 대미지의 HP 감소량을 계산합니다. |
 | `UAgDamageResultGameplayEffectComponent` | `UGameplayEffectComponent` | 강인도·슈퍼아머·현재 상태에 따른 반응 이벤트 선택, 물리 피격, 전투 결과와 실제 반응의 GameplayCue 전달·히트스톱·타의 첫 적중 알림(`Event.AttackHit`), 패리한 공격자에게 패리 대미지(패리한 공격의 PP 배율만 담은 `Damage` 스펙, 결과 연출과 대미지 숫자 없음. 투사체는 패리 대미지 대신 되돌려 보냄, `AAgProjectile::Reflect`), 가드한 쪽의 이동 잠금(`MoveLock`). 반응 억제와 다른 적중 처리를 분리합니다. |
 | `UAgGameplayCueNotify_Burst` | `UGameplayCueNotify_Burst` | 일회성 효과 재생 뒤 전투 카메라 연출을 요청합니다. 공통 정적 함수는 네 전투 태그만 처리하며 BurstLatent에서도 호출합니다. |
@@ -429,8 +430,10 @@ classDiagram
     }
     UAgEffectSet ..> UGameplayEffect : GetEffect(EAgEffect)<br>FindEffect(효과 ID)
     UGameplayEffectExecutionCalculation <|-- UAgDamageExecution
+    UGameplayEffectExecutionCalculation <|-- UAgEnvironmentDamageExecution
     UGameplayModMagnitudeCalculation <|-- UAgFallDamageMagnitude
     UGameplayEffect ..> UAgDamageExecution : Executions(Damage)
+    UGameplayEffect ..> UAgEnvironmentDamageExecution : Executions(EnvironmentDamage)
     UGameplayEffect ..> UAgFallDamageMagnitude : Modifiers(FallDamage의 HP)
     UGameplayEffectComponent <|-- UAgRegenDelayGameplayEffectComponent
     UGameplayEffect *-- UAgRegenDelayGameplayEffectComponent : GEComponents(RegenDelay)
@@ -446,14 +449,14 @@ classDiagram
     AAgGameplayCueNotify_BurstLatent ..> UAgGameplayCueNotify_Burst : PlayCombatCameraReactions
     UAgGameplayCueNotify_Burst ..> AAgPlayerCameraManager : PlayCameraReaction
     AAgEnemyCharacter ..> UGameplayEffect : Groggy(Event.Groggy),<br>PPRefill(그로기·처형 피격 끝, 페이즈 전환 끝)
-    AAgCharacterBase ..> UGameplayEffect : 시작 효과, Kill, FallDamage
+    AAgCharacterBase ..> UGameplayEffect : 시작 효과, Kill, FallDamage, EnvironmentDamage
 ```
 
 전투 연출은 `GameplayCue.Hit`·`GameplayCue.Guard`·`GameplayCue.Parry`·`GameplayCue.PerfectDodge`로 전달합니다. `GC_Hit`·`GC_Guard`·`GC_PerfectDodge`는 `UAgGameplayCueNotify_Burst`, `GC_Parry`는 `AAgGameplayCueNotify_BurstLatent`를 사용합니다. 각 Cue가 기존 이펙트·소리·포스트프로세스 실행 뒤 공통 `PlayCombatCameraReactions`를 호출하고, `OriginalTag`로 결과를 구분합니다. `IsOverride=true`이며 부모 Cue 전파는 사용하지 않습니다. 스펙 태그는 `AggregatedSourceTags`, 이번 타격의 실제 반응은 `AggregatedTargetTags`로 전달해 이전 타격의 상태와 구별합니다. 카메라 수치와 셰이크 참조는 `Camera.json`에서 읽습니다.
 
 #### 코드가 효과를 쓰는 방법
 
-- `EAgEffect`는 코드가 지정해 사용하는 효과(`Damage`, `Resource`, `Cooldown`, `Kill`, `Hitstop`, `PPRefill`, `FallDamage`)입니다. 효과 세트(`UAgEffectSet`)가 처음 값을 받을 때 값마다 `AgEffectData::MakeNativeEffect`로 한 번 만들어 `NativeEffects`에 UPROPERTY로 보관하며, JSON 재로딩 대상에서 제외합니다. 효과별 GE 클래스는 만들지 않습니다.
+- `EAgEffect`는 코드가 지정해 사용하는 효과(`Damage`, `Resource`, `Cooldown`, `Kill`, `Hitstop`, `PPRefill`, `FallDamage`, `EnvironmentDamage`)입니다. 효과 세트(`UAgEffectSet`)가 처음 값을 받을 때 값마다 `AgEffectData::MakeNativeEffect`로 한 번 만들어 `NativeEffects`에 UPROPERTY로 보관하며, JSON 재로딩 대상에서 제외합니다. 효과별 GE 클래스는 만들지 않습니다.
 - `UAgEffectSet::GetEffect(EAgEffect)`는 `NativeEffects`에서 찾습니다.
 - `UAgEffectSet::FindEffect(FName)`와 `DataId = "Effects"` 검증은 JSON 효과만 대상으로 합니다. 두 저장소는 서로 덮어쓰지 않습니다. 어빌리티가 아닌 코드가 JSON 효과를 거는 곳(피격 결과 처리 컴포넌트의 `GuardCounterChance`·`MoveLock`, 적 캐릭터의 `Groggy`)은 효과 ID를 그 파일의 상수로 둡니다.
 - 코드 전용 효과의 구성은 아래 표를 따릅니다. 구성 뒤 `OnGameplayEffectChanged`로 컴포넌트의 태그를 모읍니다. 적용할 때마다 새 스펙을 만들고, 스펙에만 공격 값·비용·쿨다운 시간·히트스톱 시간을 넣습니다.
@@ -467,6 +470,7 @@ classDiagram
 | `Hitstop` | 지속 효과와 `State.Hitstop` 부여. 지속 시간은 `CombatRules.json`의 `HitstopDuration`을 적용할 스펙에 지정 |
 | `PPRefill` | 즉시 효과. 대상의 MaxPP를 스냅샷 없이 읽어 PP에 덮어씀 |
 | `FallDamage` | 즉시 효과. `State.Dead` 대상 제외, HP에 `UAgFallDamageMagnitude`가 계산한 값을 더함. 캐릭터가 착지할 때마다 무브먼트 컴포넌트가 잰 떨어진 높이를 스펙에 넣어 겁니다 |
+| `EnvironmentDamage` | 즉시 효과. `Effect.Damage`, `State.Dead` 대상 제외, `UAgEnvironmentDamageExecution`과 `UAgDamageResultGameplayEffectComponent`. 캐릭터의 `ApplyEnvironmentDamage`가 고정 HP·PP 피해와 피격 반응을 스펙·컨텍스트에 넣어 겁니다 |
 
 - 걸 효과의 수와 종류를 데이터가 정하는 자리는 데이터의 효과 ID 목록으로 둡니다. 거는 때를 코드가 정하면, 코드는 그때 이벤트를 보내고 그 이벤트로 발동하는 어빌리티의 `ApplyEffect`가 겁니다(패리 보상은 Parry, 극한 회피 보상은 PerfectDodge). 적중 보상은 충전량을 공격마다 골라야 해서, HitReward 어빌리티의 HitReward Task가 고른 양을 자원 효과에 넣어 겁니다. 그로기 효과는 PP·그로기 규칙의 주인인 적 캐릭터가 `Event.Groggy`를 받아 직접 겁니다.
 - 걸 효과를 GE 클래스로만 받는 엔진 기능(추가 효과 컴포넌트, 실행의 조건부 효과)은 쓰지 않고 효과 ID 필드로 대신합니다. 엔진의 다른 효과 지우기 컴포넌트는 자기 자신을 GE 클래스의 기본 객체와 비교해 가려 내 실행 중에 만든 GE에서는 자기 자신을 가려 내지 못하고, 스택 방식은 정하는 함수가 에디터 전용이라, 리젠 대기는 걸린 대기 효과를 태그로 지우고 다시 겁니다.

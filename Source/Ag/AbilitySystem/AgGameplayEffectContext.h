@@ -24,6 +24,9 @@ struct FAgGameplayEffectContext : public FGameplayEffectContext
 
 	// 이전 공격의 지연 적중과 대상별 컨텍스트 복제도 같은 타의 첫 적중 여부를 공유합니다.
 	TSharedPtr<FAgHitState> HitState;
+
+	float FixedHPDamage = 0.f;
+	float FixedPPDamage = 0.f;
 };
 
 template <>

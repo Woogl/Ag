@@ -5,6 +5,7 @@
 #include "AbilitySystem/AgAttributeSet.h"
 #include "AbilitySystem/AgDamageExecution.h"
 #include "AbilitySystem/AgDamageResultGameplayEffectComponent.h"
+#include "AbilitySystem/AgEnvironmentDamageExecution.h"
 #include "AbilitySystem/AgFallDamageMagnitude.h"
 #include "AbilitySystem/AgRegenDelayGameplayEffectComponent.h"
 #include "AbilitySystem/AgSlowMotionGameplayEffectComponent.h"
@@ -151,6 +152,12 @@ UGameplayEffect* AgEffectData::MakeNativeEffect(EAgEffect Id, UObject& Outer)
 		case EAgEffect::FallDamage:
 			Effect->AddComponent<UTargetTagRequirementsGameplayEffectComponent>().ApplicationTagRequirements.IgnoreTags.AddTag(AgGameplayTags::State_Dead);
 			AgEffectDataPrivate::AddModifier(*Effect, UAgAttributeSet::GetHPAttribute(), EGameplayModOp::AddBase, AgEffectDataPrivate::MakeCustomCalculation(UAgFallDamageMagnitude::StaticClass()));
+			break;
+		case EAgEffect::EnvironmentDamage:
+			AgEffectDataPrivate::AddAssetTag(*Effect, AgGameplayTags::Effect_Damage);
+			Effect->AddComponent<UTargetTagRequirementsGameplayEffectComponent>().ApplicationTagRequirements.IgnoreTags.AddTag(AgGameplayTags::State_Dead);
+			Effect->Executions.AddDefaulted_GetRef().CalculationClass = UAgEnvironmentDamageExecution::StaticClass();
+			Effect->AddComponent<UAgDamageResultGameplayEffectComponent>();
 			break;
 	}
 
