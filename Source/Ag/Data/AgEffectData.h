@@ -18,6 +18,7 @@ enum class EAgEffect : uint8
 	Hitstop,
 	PPRefill,
 	FallDamage,
+	EnvironmentDamage,
 };
 
 USTRUCT()

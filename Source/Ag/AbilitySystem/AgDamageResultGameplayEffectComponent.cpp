@@ -217,16 +217,17 @@ namespace AgDamageResultGameplayEffectComponentPrivate
 		ASC.ApplyGameplayEffectSpecToSelf(*Spec.Data);
 	}
 
-	void StartPerfectDodge(AAgCharacterBase& Dodger, AAgCharacterBase& Attacker)
+	void StartPerfectDodge(AAgCharacterBase& Dodger, AAgCharacterBase* Attacker, AActor* Causer)
 	{
 		const FGameplayTagContainer WindowTag(AgGameplayTags::State_PerfectDodgeWindow);
 		if (Dodger.GetAbilitySystemComponent()->RemoveActiveEffectsWithGrantedTags(WindowTag) == 0)
 		{
 			return;
 		}
-		SendEvent(&Dodger, AgGameplayTags::Event_PerfectDodge, &Attacker);
+		SendEvent(&Dodger, AgGameplayTags::Event_PerfectDodge, Attacker ? static_cast<AActor*>(Attacker) : Causer);
 		FGameplayCueParameters Parameters;
-		Parameters.Instigator = &Attacker;
+		Parameters.Instigator = Attacker;
+		Parameters.EffectCauser = Causer;
 		Parameters.Location = Dodger.GetActorLocation();
 		Dodger.GetAbilitySystemComponent()->ExecuteGameplayCue(AgGameplayTags::GameplayCue_PerfectDodge, Parameters);
 	}
@@ -326,11 +327,13 @@ void UAgDamageResultGameplayEffectComponent::OnGameplayEffectExecuted(FActiveGam
 {
 	AAgCharacterBase* Target = CastChecked<AAgCharacterBase>(ActiveGEContainer.Owner->GetAvatarActor());
 	const FGameplayEffectContextHandle Context = GESpec.GetContext();
-	AAgCharacterBase* Attacker = CastChecked<AAgCharacterBase>(Context.GetInstigator());
+	// 환경 대미지는 공격자 캐릭터 없이 위험 요소 액터(EffectCauser)만 가집니다.
+	AAgCharacterBase* Attacker = Cast<AAgCharacterBase>(Context.GetInstigator());
+	AActor* Causer = Context.GetEffectCauser();
 	const FGameplayTagContainer& SpecTags = std::as_const(GESpec).CapturedSourceTags.GetSpecTags();
 	if (SpecTags.HasTagExact(AgGameplayTags::Effect_Damage_Result_PerfectDodge))
 	{
-		AgDamageResultGameplayEffectComponentPrivate::StartPerfectDodge(*Target, *Attacker);
+		AgDamageResultGameplayEffectComponentPrivate::StartPerfectDodge(*Target, Attacker, Causer);
 		return;
 	}
 	const TOptional<AgDamageResultGameplayEffectComponentPrivate::EAgDamageResult> Result = AgDamageResultGameplayEffectComponentPrivate::FindResult(SpecTags);
@@ -338,18 +341,22 @@ void UAgDamageResultGameplayEffectComponent::OnGameplayEffectExecuted(FActiveGam
 	{
 		return;
 	}
-	const AgDamageResultGameplayEffectComponentPrivate::FAgDamageOutcome Outcome{Target, Attacker, Context.GetEffectCauser(), SpecTags, Context, *Result};
+	const AgDamageResultGameplayEffectComponentPrivate::FAgDamageOutcome Outcome{Target, Attacker, Causer, SpecTags, Context, *Result};
 	const bool bParry = *Result == AgDamageResultGameplayEffectComponentPrivate::EAgDamageResult::Parry;
 	const bool bHit = *Result == AgDamageResultGameplayEffectComponentPrivate::EAgDamageResult::Hit;
 
-	UAISense_Damage::ReportDamageEvent(Target, Target, Attacker, 1.f, Attacker->GetActorLocation(), Context.GetOrigin());
+	if (Attacker)
+	{
+		UAISense_Damage::ReportDamageEvent(Target, Target, Attacker, 1.f, Attacker->GetActorLocation(), Context.GetOrigin());
+	}
 	const UAgAttributeSet* TargetStats = Target->GetAttributeSet();
+	const FString SourceName = Attacker ? Attacker->GetName() : (Causer ? Causer->GetName() : TEXT("Environment"));
 	UE_LOG(LogAg, Verbose, TEXT("Hit: %s -> %s, parry %d, guard %d, HP now %.0f, PP now %.0f"),
-		*Attacker->GetName(), *Target->GetName(), bParry, !bParry && !bHit, TargetStats->GetHP(), TargetStats->GetPP());
+		*SourceName, *Target->GetName(), bParry, !bParry && !bHit, TargetStats->GetHP(), TargetStats->GetPP());
 
 	// 사망 판정(어트리뷰트 세트)이 이 처리보다 먼저이므로, 이번 타격으로 죽었으면 반응하지 않습니다.
 	const FGameplayTag Reaction = Target->IsDead() ? FGameplayTag() : AgDamageResultGameplayEffectComponentPrivate::StartDefenderReaction(Outcome, GESpec);
-	if (!bHit)
+	if (!bHit && Attacker)
 	{
 		AgDamageResultGameplayEffectComponentPrivate::SendEvent(Attacker, AgGameplayTags::Event_AttackBlocked, Target, Context);
 	}
@@ -362,7 +369,7 @@ void UAgDamageResultGameplayEffectComponent::OnGameplayEffectExecuted(FActiveGam
 		{
 			const float HitstopDuration = UAgCombatRules::Get().HitstopDuration;
 			AgDamageResultGameplayEffectComponentPrivate::ApplyHitstop(*Target->GetAbilitySystemComponent(), HitstopDuration);
-			if (Outcome.Causer == Attacker)
+			if (Attacker && Outcome.Causer == Attacker)
 			{
 				AgDamageResultGameplayEffectComponentPrivate::ApplyHitstop(*Attacker->GetAbilitySystemComponent(), HitstopDuration);
 			}
@@ -370,7 +377,7 @@ void UAgDamageResultGameplayEffectComponent::OnGameplayEffectExecuted(FActiveGam
 	}
 
 	const TSharedPtr<FAgHitState> HitState = FAgGameplayEffectContext::GetHitState(Context);
-	if (bHit && HitState && !HitState->bLanded)
+	if (Attacker && bHit && HitState && !HitState->bLanded)
 	{
 		// 이 이벤트로 발동한 어빌리티가 다시 적중을 일으킬 수 있으므로 보내기 전에 표시합니다.
 		HitState->bLanded = true;

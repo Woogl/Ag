@@ -4,6 +4,7 @@
 
 #include "AbilitySystem/AgAttributeSet.h"
 #include "AbilitySystem/AgGameplayAbility.h"
+#include "AbilitySystem/AgGameplayEffectContext.h"
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
 #include "Ag.h"
@@ -17,6 +18,7 @@
 #include "Core/AgAssetManager.h"
 #include "Core/AgCollision.h"
 #include "Core/AgGameplayTags.h"
+#include "Data/AgAttackData.h"
 #include "Data/AgCharacterData.h"
 #include "Data/AgEffectData.h"
 #include "Game/AgGameMode.h"
@@ -126,6 +128,43 @@ void AAgCharacterBase::Kill()
 {
 	AbilitySystemComponent->ApplyGameplayEffectToSelf(UAgEffectSet::GetEffect(EAgEffect::Kill), 1.f,
 		AbilitySystemComponent->MakeEffectContext());
+}
+
+void AAgCharacterBase::ApplyEnvironmentDamage(AActor& Causer, float HPDamage, float PPDamage, EAgHitReaction HitReaction, const FVector& HitLocation)
+{
+	if (IsDead())
+	{
+		return;
+	}
+	const FGameplayEffectSpecHandle Spec = AbilitySystemComponent->MakeEffectSpec(EAgEffect::EnvironmentDamage);
+	if (!Spec.IsValid())
+	{
+		return;
+	}
+
+	FAgGameplayEffectContext* Context = new FAgGameplayEffectContext();
+	Context->AddInstigator(nullptr, &Causer);
+	Context->AddOrigin(HitLocation);
+	Context->FixedHPDamage = HPDamage;
+	Context->FixedPPDamage = PPDamage;
+	Spec.Data->SetContext(FGameplayEffectContextHandle(Context));
+
+	switch (HitReaction)
+	{
+		case EAgHitReaction::Flinch:
+			Spec.Data->AddDynamicAssetTag(AgGameplayTags::Effect_Damage_Reaction_Flinch);
+			break;
+		case EAgHitReaction::KnockUp:
+			Spec.Data->AddDynamicAssetTag(AgGameplayTags::Effect_Damage_Reaction_KnockUp);
+			break;
+		case EAgHitReaction::KnockDown:
+			Spec.Data->AddDynamicAssetTag(AgGameplayTags::Effect_Damage_Reaction_KnockDown);
+			break;
+		default:
+			break;
+	}
+
+	AbilitySystemComponent->ApplyGameplayEffectSpecToSelf(*Spec.Data);
 }
 
 void AAgCharacterBase::SetTimeCompensation(float Compensation)

@@ -18,6 +18,7 @@ struct FAgAbilityData;
 class UMotionWarpingComponent;
 class UAgHitPhysicsComponent;
 class UAnimMontage;
+enum class EAgHitReaction : uint8;
 struct FGameplayAbilitySpec;
 struct FGameplayEventData;
 struct FGameplayTag;
@@ -100,6 +101,8 @@ public:
 	bool IsBehind(const FVector& Location) const;
 
 	void Kill();
+
+	void ApplyEnvironmentDamage(AActor& Causer, float HPDamage, float PPDamage, EAgHitReaction HitReaction, const FVector& HitLocation);
 
 	void SetTimeCompensation(float Compensation);
 
