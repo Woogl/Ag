@@ -19,6 +19,8 @@ namespace AgPlayerCameraManagerPrivate
 	constexpr double LockOnFlickTime = 0.1;
 	constexpr float LockOnFlickAngle = 30.f;
 	constexpr float LockOnFlickRestAngle = 5.f;
+	const FName SprintFieldOfViewKey(TEXT("Sprint"));
+	const FName BreakRushFieldOfViewKey(TEXT("BreakRush"));
 
 	/**
 	 * CriticallyDampedSmoothing은 한 스텝이 SmoothingTime의 절반보다 짧을 때만 정확하므로 긴 프레임은 나눠 계산합니다.
@@ -193,6 +195,7 @@ void AAgPlayerCameraManager::SetObservedAbilitySystem(UAgAbilitySystemComponent*
 		ASC->OnAbilityEnded.RemoveAll(this);
 		ASC->RegisterGameplayTagEvent(AgGameplayTags::State_Sprinting, EGameplayTagEventType::NewOrRemoved).RemoveAll(this);
 		ASC->RegisterGameplayTagEvent(AgGameplayTags::Input_Move, EGameplayTagEventType::NewOrRemoved).RemoveAll(this);
+		ASC->RegisterGameplayTagEvent(AgGameplayTags::State_BreakRush, EGameplayTagEventType::NewOrRemoved).RemoveAll(this);
 		ASC->RegisterGameplayTagEvent(AgGameplayTags::State_Cutscene, EGameplayTagEventType::NewOrRemoved).RemoveAll(this);
 	}
 	ResetCameraState();
@@ -209,9 +212,12 @@ void AAgPlayerCameraManager::SetObservedAbilitySystem(UAgAbilitySystemComponent*
 		.AddUObject(this, &ThisClass::HandleSprintFieldOfViewChanged);
 	ASC->RegisterGameplayTagEvent(AgGameplayTags::Input_Move, EGameplayTagEventType::NewOrRemoved)
 		.AddUObject(this, &ThisClass::HandleSprintFieldOfViewChanged);
+	ASC->RegisterGameplayTagEvent(AgGameplayTags::State_BreakRush, EGameplayTagEventType::NewOrRemoved)
+		.AddUObject(this, &ThisClass::HandleBreakRushChanged);
 	ASC->RegisterGameplayTagEvent(AgGameplayTags::State_Cutscene, EGameplayTagEventType::NewOrRemoved)
 		.AddUObject(this, &ThisClass::HandleCutsceneChanged);
 	UpdateSprintFieldOfView();
+	HandleBreakRushChanged(AgGameplayTags::State_BreakRush, ASC->GetTagCount(AgGameplayTags::State_BreakRush));
 	HandleCutsceneChanged(AgGameplayTags::State_Cutscene, ASC->GetTagCount(AgGameplayTags::State_Cutscene));
 }
 
@@ -350,17 +356,29 @@ void AAgPlayerCameraManager::UpdateSprintFieldOfView()
 	const UAbilitySystemComponent& ASC = *ObservedAbilitySystem;
 	if (ASC.HasMatchingGameplayTag(AgGameplayTags::State_Sprinting) && ASC.HasMatchingGameplayTag(AgGameplayTags::Input_Move))
 	{
-		FieldOfViewCamera->Hold(GetPlayerCharacter()->GetCameraData().SprintFieldOfView);
+		FieldOfViewCamera->Hold(AgPlayerCameraManagerPrivate::SprintFieldOfViewKey, GetPlayerCharacter()->GetCameraData().SprintFieldOfView);
 	}
 	else
 	{
-		FieldOfViewCamera->Release();
+		FieldOfViewCamera->Release(AgPlayerCameraManagerPrivate::SprintFieldOfViewKey);
 	}
 }
 
 void AAgPlayerCameraManager::HandleSprintFieldOfViewChanged(const FGameplayTag Tag, int32 NewCount)
 {
 	UpdateSprintFieldOfView();
+}
+
+void AAgPlayerCameraManager::HandleBreakRushChanged(const FGameplayTag Tag, int32 NewCount)
+{
+	if (NewCount > 0)
+	{
+		FieldOfViewCamera->Hold(AgPlayerCameraManagerPrivate::BreakRushFieldOfViewKey, GetPlayerCharacter()->GetCameraData().BreakRushFieldOfView);
+	}
+	else
+	{
+		FieldOfViewCamera->Release(AgPlayerCameraManagerPrivate::BreakRushFieldOfViewKey);
+	}
 }
 
 void AAgPlayerCameraManager::HandleCutsceneChanged(const FGameplayTag Tag, int32 NewCount)

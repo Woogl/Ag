@@ -26,6 +26,8 @@ enum class EAgCameraSituation : uint8
 	ExecutionStab,
 	ExecutionBlow,
 	BossKill,
+	Break,
+	BreakFollowUpHit,
 };
 
 // 몽타주의 카메라 연출 노티파이에서도 고치므로 편집 가능하게 둡니다.
@@ -168,6 +170,9 @@ public:
 
 	UPROPERTY(Transient, VisibleAnywhere)
 	FAgFieldOfViewEffect SprintFieldOfView;
+
+	UPROPERTY(Transient, VisibleAnywhere)
+	FAgFieldOfViewEffect BreakRushFieldOfView;
 
 	UPROPERTY(Transient, VisibleAnywhere)
 	FAgExecutionCameraSettings Execution;

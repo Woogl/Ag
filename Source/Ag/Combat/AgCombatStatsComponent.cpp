@@ -33,7 +33,9 @@ void UAgCombatStatsComponent::BeginPlay()
 
 	UAgAbilitySystemComponent* ASC = CastChecked<AAgCharacterBase>(GetOwner())->GetAbilitySystemComponent();
 	ParryHandle = ASC->GenericGameplayEventCallbacks.FindOrAdd(AgGameplayTags::Event_Parry).AddUObject(this, &ThisClass::HandleParry);
+	ImpulseBreakHandle = ASC->GenericGameplayEventCallbacks.FindOrAdd(AgGameplayTags::Event_Break_Impulse).AddUObject(this, &ThisClass::HandleParry);
 	PerfectDodgeHandle = ASC->GenericGameplayEventCallbacks.FindOrAdd(AgGameplayTags::Event_PerfectDodge).AddUObject(this, &ThisClass::HandlePerfectDodge);
+	RepulseBreakHandle = ASC->GenericGameplayEventCallbacks.FindOrAdd(AgGameplayTags::Event_Break_Repulse).AddUObject(this, &ThisClass::HandlePerfectDodge);
 	ASC->OnGameplayEffectAppliedDelegateToSelf.AddUObject(this, &ThisClass::HandleEffectApplied);
 
 	// 블루프린트 편집기의 시뮬레이션은 미리 보기 월드에서도 BeginPlay를 부르고, 그 월드에는 월드 서브시스템이 없습니다.
@@ -54,7 +56,9 @@ void UAgCombatStatsComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	UAgAbilitySystemComponent* ASC = CastChecked<AAgCharacterBase>(GetOwner())->GetAbilitySystemComponent();
 	ASC->GenericGameplayEventCallbacks.FindOrAdd(AgGameplayTags::Event_Parry).Remove(ParryHandle);
+	ASC->GenericGameplayEventCallbacks.FindOrAdd(AgGameplayTags::Event_Break_Impulse).Remove(ImpulseBreakHandle);
 	ASC->GenericGameplayEventCallbacks.FindOrAdd(AgGameplayTags::Event_PerfectDodge).Remove(PerfectDodgeHandle);
+	ASC->GenericGameplayEventCallbacks.FindOrAdd(AgGameplayTags::Event_Break_Repulse).Remove(RepulseBreakHandle);
 	ASC->OnGameplayEffectAppliedDelegateToSelf.RemoveAll(this);
 
 	if (UAgCombatSubsystem* CombatSubsystem = GetWorld()->GetSubsystem<UAgCombatSubsystem>())

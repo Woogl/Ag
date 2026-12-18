@@ -251,6 +251,57 @@
       }
     }
   },
+  "ImpulseBreak": {
+    "AbilityTags": ["Ability.Action.BreakFollowUp"],
+    "ActivationBlockedTags": ["State.Dead"],
+    "ActivationOwnedTags": ["State.Acting"],
+    "CancelAbilitiesWithTag": ["Ability.Action", "Ability.Sprint"],
+    "AbilityTriggers": [
+      {"TriggerTag": "Event.Break.Impulse"}
+    ],
+    "Targeting": {"TargetSpacing": 100},
+    "Tasks": [
+      {"Task": "ApplyEffect", "Effect": "ParryReward"}
+    ],
+    "Montage": {
+      "Asset": "/Game/Animations/AM_Player_GuardCounter.AM_Player_GuardCounter",
+      "Sections": {
+        "Default": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.35, "RotationMethod": "Slerp", "bWarpTranslation": true},
+          {"Task": "ApplyEffect", "Start": 0, "End": 0.35, "Effect": "BreakRush"},
+          {"Task": "ApplyEffect", "Start": 0, "End": 0.38, "Effect": "Invincible"},
+          {"Task": "ApplyEffect", "Start": 0, "End": 0.43, "Effect": "Busy"},
+          {"Task": "WeaponHit", "Start": 0.35, "End": 0.38, "Damage": {"HPMultiplier": 1.5, "PPMultiplier": 3, "HitReaction": "Flinch", "AttackType": "Normal"}}
+        ]
+      }
+    }
+  },
+  "RepulseBreak": {
+    "AbilityTags": ["Ability.Action.BreakFollowUp"],
+    "ActivationBlockedTags": ["State.Dead"],
+    "ActivationOwnedTags": ["State.Acting"],
+    "CancelAbilitiesWithTag": ["Ability.Action", "Ability.Sprint"],
+    "AbilityTriggers": [
+      {"TriggerTag": "Event.Break.Repulse"}
+    ],
+    "Targeting": {"TargetSpacing": 100},
+    "Tasks": [
+      {"Task": "ApplyEffect", "Effect": "PerfectDodgeReward"},
+      {"Task": "ApplyEffect", "Effect": "PerfectDodgeSlowMotion"}
+    ],
+    "Montage": {
+      "Asset": "/Game/Animations/AM_Player_DodgeCounter.AM_Player_DodgeCounter",
+      "Sections": {
+        "Default": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.43, "RotationMethod": "Slerp", "bWarpTranslation": true},
+          {"Task": "ApplyEffect", "Start": 0, "End": 0.43, "Effect": "BreakRush"},
+          {"Task": "ApplyEffect", "Start": 0, "End": 0.48, "Effect": "Invincible"},
+          {"Task": "ApplyEffect", "Start": 0, "End": 0.76, "Effect": "Busy"},
+          {"Task": "WeaponHit", "Start": 0.43, "End": 0.48, "Damage": {"HPMultiplier": 1.5, "PPMultiplier": 3, "HitReaction": "Flinch", "AttackType": "Normal"}}
+        ]
+      }
+    }
+  },
   "Skill1": {
     "AbilityTags": ["Ability.Action.Skill.1"],
     "InputTag": "Input.Skill1",

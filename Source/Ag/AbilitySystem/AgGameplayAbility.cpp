@@ -179,7 +179,7 @@ const FGameplayEventData* UAgGameplayAbility::GetTriggerEvent() const
 
 void UAgGameplayAbility::RefreshTarget()
 {
-	if (!IsActive() || !Definition.Targeting)
+	if (!IsActive() || !Definition.Targeting || Definition.Targeting->Preset.IsNone())
 	{
 		return;
 	}
@@ -237,7 +237,7 @@ void UAgGameplayAbility::ActivateAbility(FGameplayAbilitySpecHandle Handle, cons
 	ActionTarget.Reset();
 	RefreshTarget();
 	const FGameplayEventData* TriggerEvent = GetTriggerEvent();
-	if (!Targeting && TriggerEvent)
+	if ((!Targeting || Targeting->Preset.IsNone()) && TriggerEvent)
 	{
 		ActionTarget = const_cast<AActor*>(TriggerEvent->Instigator.Get());
 	}
@@ -317,7 +317,7 @@ FGameplayEffectSpecHandle UAgGameplayAbility::MakeEffectSpec(EAgEffect Effect) c
 AActor* UAgGameplayAbility::FindTargetingTarget(const FAgAbilityData& Data) const
 {
 	AActor* Avatar = CurrentActorInfo ? CurrentActorInfo->AvatarActor.Get() : nullptr;
-	return Data.Targeting && Avatar ? AgTargeting::FindTarget(*Data.Targeting, *Avatar) : nullptr;
+	return Data.Targeting && !Data.Targeting->Preset.IsNone() && Avatar ? AgTargeting::FindTarget(*Data.Targeting, *Avatar) : nullptr;
 }
 
 void UAgGameplayAbility::FinishIfTasksDone()

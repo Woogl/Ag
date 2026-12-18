@@ -9,6 +9,7 @@
 #include "AbilitySystemComponent.h"
 #include "Ag.h"
 #include "Character/AgCharacterBase.h"
+#include "Character/AgEnemyCharacter.h"
 #include "Character/AgHitPhysicsComponent.h"
 #include "Combat/AgProjectile.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -218,18 +219,31 @@ namespace AgDamageResultGameplayEffectComponentPrivate
 		ASC.ApplyGameplayEffectSpecToSelf(*Spec.Data);
 	}
 
-	void StartPerfectDodge(AAgCharacterBase& Dodger, AAgCharacterBase* Attacker, AActor* Causer)
+	void StartPerfectDodge(AAgCharacterBase& Dodger, AAgCharacterBase* Attacker, AActor* Causer, const FGameplayTagContainer& SpecTags)
 	{
 		const FGameplayTagContainer WindowTag(AgGameplayTags::State_PerfectDodgeWindow);
 		if (Dodger.GetAbilitySystemComponent()->RemoveActiveEffectsWithGrantedTags(WindowTag) == 0)
 		{
 			return;
 		}
-		SendEvent(&Dodger, AgGameplayTags::Event_PerfectDodge, Attacker ? static_cast<AActor*>(Attacker) : Causer);
+		const bool bRepulseBreak = SpecTags.HasTagExact(AgGameplayTags::Effect_Damage_Repulse);
+		if (bRepulseBreak)
+		{
+			if (AAgEnemyCharacter* Enemy = Cast<AAgEnemyCharacter>(Attacker))
+			{
+				Enemy->ApplyStun();
+			}
+			SendEvent(&Dodger, AgGameplayTags::Event_Break_Repulse, Attacker ? static_cast<AActor*>(Attacker) : Causer);
+		}
+		else
+		{
+			SendEvent(&Dodger, AgGameplayTags::Event_PerfectDodge, Attacker ? static_cast<AActor*>(Attacker) : Causer);
+		}
 		FGameplayCueParameters Parameters;
 		Parameters.Instigator = Attacker;
 		Parameters.EffectCauser = Causer;
 		Parameters.Location = Dodger.GetActorLocation();
+		Parameters.AggregatedSourceTags = SpecTags;
 		Dodger.GetAbilitySystemComponent()->ExecuteGameplayCue(AgGameplayTags::GameplayCue_PerfectDodge, Parameters);
 	}
 
@@ -260,27 +274,47 @@ namespace AgDamageResultGameplayEffectComponentPrivate
 	{
 		UAgAbilitySystemComponent* TargetASC = Outcome.Target->GetAbilitySystemComponent();
 		FGameplayTag Reaction;
+		const bool bImpulseBreak = Outcome.Result == EAgDamageResult::Parry && Outcome.SpecTags.HasTagExact(AgGameplayTags::Effect_Damage_Impulse);
 		switch (Outcome.Result)
 		{
 			case EAgDamageResult::Parry:
 				TargetASC->RemoveActiveEffectsWithGrantedTags(FGameplayTagContainer(AgGameplayTags::State_ParryWindow));
 				// 투사체는 반사되어 돌아가 맞히므로 패리 대미지를 따로 주지 않습니다.
-				if (!Cast<AAgProjectile>(Outcome.Causer))
+				if (!Cast<AAgProjectile>(Outcome.Causer) && Outcome.Attacker)
 				{
 					DamageParriedAttacker(*TargetASC, *Outcome.Attacker, Spec);
 				}
-				SendEvent(Outcome.Target, AgGameplayTags::Event_Parry, Outcome.Causer, Outcome.Context);
+				if (bImpulseBreak)
+				{
+					if (AAgEnemyCharacter* Enemy = Cast<AAgEnemyCharacter>(Outcome.Attacker))
+					{
+						Enemy->ApplyStun();
+					}
+					SendEvent(Outcome.Target, AgGameplayTags::Event_Break_Impulse, Outcome.Attacker ? static_cast<AActor*>(Outcome.Attacker) : Outcome.Causer, Outcome.Context);
+				}
+				else
+				{
+					SendEvent(Outcome.Target, AgGameplayTags::Event_Parry, Outcome.Causer, Outcome.Context);
+				}
 				break;
 			case EAgDamageResult::Guard:
 				Reaction = StartGuardReaction(Outcome.Causer, Outcome.Target, Outcome.SpecTags, Outcome.Context);
 				LockMove(*TargetASC);
 				break;
 			case EAgDamageResult::Hit:
+				// 추가타가 기절한 적에게 맞으면 그 순간부터 기절 지속 시간을 처음부터 다시 셉니다.
+				if (Outcome.SpecTags.HasTagExact(AgGameplayTags::Ability_Action_BreakFollowUp) && TargetASC->HasMatchingGameplayTag(AgGameplayTags::State_Stun))
+				{
+					if (AAgEnemyCharacter* Enemy = Cast<AAgEnemyCharacter>(Outcome.Target))
+					{
+						Enemy->ApplyStun();
+					}
+				}
 				Reaction = StartHitReaction(Outcome.Causer, Outcome.Target, Outcome.SpecTags, Outcome.Context);
 				break;
 		}
-		// 패리 어빌리티가 발동하며 남은 기회를 지우므로, 패리 이벤트를 보낸 뒤에 겁니다.
-		if (Outcome.Result != EAgDamageResult::Hit)
+		// 패리 어빌리티가 발동하며 남은 기회를 지우므로, 패리 이벤트를 보낸 뒤에 겁니다. 임펄스 파훼는 추가타가 반격을 대신합니다.
+		if (Outcome.Result != EAgDamageResult::Hit && !bImpulseBreak)
 		{
 			GrantGuardCounterChance(*TargetASC);
 		}
@@ -334,7 +368,7 @@ void UAgDamageResultGameplayEffectComponent::OnGameplayEffectExecuted(FActiveGam
 	const FGameplayTagContainer& SpecTags = std::as_const(GESpec).CapturedSourceTags.GetSpecTags();
 	if (SpecTags.HasTagExact(AgGameplayTags::Effect_Damage_Result_PerfectDodge))
 	{
-		AgDamageResultGameplayEffectComponentPrivate::StartPerfectDodge(*Target, Attacker, Causer);
+		AgDamageResultGameplayEffectComponentPrivate::StartPerfectDodge(*Target, Attacker, Causer, SpecTags);
 		return;
 	}
 	const TOptional<AgDamageResultGameplayEffectComponentPrivate::EAgDamageResult> Result = AgDamageResultGameplayEffectComponentPrivate::FindResult(SpecTags);

@@ -114,12 +114,41 @@
         "HoldTime": 0.08,
         "BlendOutTime": 0.25
       }
+    },
+    "Break": {
+      "CameraShakes": [
+        "/Game/Camera/CS_Large.CS_Large_C"
+      ],
+      "FieldOfView": {
+        "Offset": -12.0,
+        "BlendInTime": 0.03,
+        "HoldTime": 0.15,
+        "BlendOutTime": 0.1
+      },
+      "bTurnToOpponent": true,
+      "TurnAngle": 0.0
+    },
+    "BreakFollowUpHit": {
+      "CameraShakes": [
+        "/Game/Camera/CS_Large.CS_Large_C"
+      ],
+      "FieldOfView": {
+        "Offset": -6.0,
+        "BlendInTime": 0.04,
+        "HoldTime": 0.1,
+        "BlendOutTime": 0.5
+      }
     }
   },
   "SprintFieldOfView": {
     "Offset": 6.0,
     "BlendInTime": 0.6,
     "BlendOutTime": 0.5
+  },
+  "BreakRushFieldOfView": {
+    "Offset": 10.0,
+    "BlendInTime": 0.1,
+    "BlendOutTime": 0.3
   },
   "Execution": {
     "Yaw": 135.0,

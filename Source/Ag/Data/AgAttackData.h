@@ -22,6 +22,8 @@ enum class EAgAttackType : uint8
 {
 	Normal,
 	Unblockable,
+	Impulse,
+	Repulse,
 };
 
 USTRUCT()

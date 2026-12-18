@@ -29,6 +29,7 @@ namespace AgGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Action_GuardCounter);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Action_Parry);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Action_PerfectDodge);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Action_BreakFollowUp);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Action_Skill_1);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Action_Skill_2);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Ability_Action_Skill_3);
@@ -83,6 +84,7 @@ namespace AgGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Hidden);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_TimeStop);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Dashing);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_BreakRush);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Cutscene);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_NonCombat);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(State_Aiming);
@@ -106,6 +108,8 @@ namespace AgGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Event_Death);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Event_Parry);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Event_PerfectDodge);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Event_Break_Impulse);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Event_Break_Repulse);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Event_BasicAttackStarted);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Event_AttackHit);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Event_AttackBlocked);
@@ -126,6 +130,8 @@ namespace AgGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Effect_Damage_Reaction_KnockDown);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Effect_Damage_IgnoreToughness);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Effect_Damage_Unblockable);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Effect_Damage_Impulse);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Effect_Damage_Repulse);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Effect_Damage_Finisher);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Effect_Damage_Parry);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Effect_Damage_Result_PerfectDodge);
@@ -135,6 +141,7 @@ namespace AgGameplayTags
 
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_PerfectDodgeScreen);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_HurtScreen);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_BreakRushScreen);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_PerfectDodge);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_Hit);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_Guard);
@@ -143,6 +150,8 @@ namespace AgGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_DamageFloater);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_UnblockableTelegraph);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_ParryTelegraph);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_ImpulseTelegraph);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_RepulseTelegraph);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_WeaponTrail);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_Teleport);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_BlinkRushThrust);

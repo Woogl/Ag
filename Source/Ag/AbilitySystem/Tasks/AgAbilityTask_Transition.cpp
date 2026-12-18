@@ -95,7 +95,7 @@ bool UAgAbilityTask_Transition::WaitForTag()
 		else
 		{
 			// 효과의 지속 시간은 월드 시간이므로 월드 타이머로 기다립니다.
-			GetWorld()->GetTimerManager().SetTimer(EndingTimer, FTimerDelegate::CreateUObject(this, &ThisClass::TryTransition), *Delay, false);
+			GetWorld()->GetTimerManager().SetTimer(EndingTimer, FTimerDelegate::CreateUObject(this, &ThisClass::HandleEndingTimer), *Delay, false);
 		}
 	}
 	return true;
@@ -107,6 +107,19 @@ void UAgAbilityTask_Transition::RecheckTag()
 	{
 		TryTransition();
 	}
+}
+
+void UAgAbilityTask_Transition::HandleEndingTimer()
+{
+	const UAbilitySystemComponent* ASC = AbilitySystemComponent.Get();
+	const TOptional<float> Delay = ASC ? FindTagEndingDelay(*ASC) : NullOpt;
+	if (Delay && *Delay > 0.f)
+	{
+		// 기절 리셋처럼 기다리는 동안 같은 태그 효과가 새로 걸려 종료 시각이 미뤄졌으면 남은 시간만큼 다시 기다립니다.
+		GetWorld()->GetTimerManager().SetTimer(EndingTimer, FTimerDelegate::CreateUObject(this, &ThisClass::HandleEndingTimer), *Delay, false);
+		return;
+	}
+	TryTransition();
 }
 
 void UAgAbilityTask_Transition::TryTransition()

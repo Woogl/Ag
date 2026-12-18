@@ -28,6 +28,11 @@ namespace AgGameplayCueNotify_BurstPrivate
 		{
 			return;
 		}
+		if (Tags.HasTagExact(AgGameplayTags::Ability_Action_BreakFollowUp))
+		{
+			CameraManager.PlayCameraReaction(EAgCameraSituation::BreakFollowUpHit, Target);
+			return;
+		}
 
 		CameraManager.PlayCameraReaction(IsHeavyHit(Parameters) ? EAgCameraSituation::PlayerHitHeavy : EAgCameraSituation::PlayerHit, Target);
 		if (Tags.HasTagExact(AgGameplayTags::Ability_Action_DodgeCounter))
@@ -82,11 +87,13 @@ void UAgGameplayCueNotify_Burst::PlayCombatCameraReactions(AActor* Target, const
 	}
 	else if (CueTag == AgGameplayTags::GameplayCue_Parry)
 	{
-		CameraManager->PlayCameraReaction(EAgCameraSituation::Parry, Attacker);
+		const bool bImpulseBreak = Parameters.AggregatedSourceTags.HasTagExact(AgGameplayTags::Effect_Damage_Impulse);
+		CameraManager->PlayCameraReaction(bImpulseBreak ? EAgCameraSituation::Break : EAgCameraSituation::Parry, Attacker);
 	}
 	else if (CueTag == AgGameplayTags::GameplayCue_PerfectDodge)
 	{
-		CameraManager->PlayCameraReaction(EAgCameraSituation::PerfectDodge, Attacker);
+		const bool bRepulseBreak = Parameters.AggregatedSourceTags.HasTagExact(AgGameplayTags::Effect_Damage_Repulse);
+		CameraManager->PlayCameraReaction(bRepulseBreak ? EAgCameraSituation::Break : EAgCameraSituation::PerfectDodge, Attacker);
 	}
 }
 

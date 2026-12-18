@@ -27,6 +27,7 @@ namespace AgGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(Ability_Action_GuardCounter, "Ability.Action.GuardCounter");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_Action_Parry, "Ability.Action.Parry", "패리 모션 (패리 이벤트로 발동, 가드를 끝내지 않음)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_Action_PerfectDodge, "Ability.Action.PerfectDodge", "극한 회피 모션 (극한 회피 이벤트로 발동, 회피를 끝냄)");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_Action_BreakFollowUp, "Ability.Action.BreakFollowUp", "임펄스·리펄스 파훼 추가타");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_Action_Skill_1, "Ability.Action.Skill.1", "스킬 1");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_Action_Skill_2, "Ability.Action.Skill.2", "스킬 2");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Ability_Action_Skill_3, "Ability.Action.Skill.3", "스킬 3");
@@ -85,6 +86,7 @@ namespace AgGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_Hidden, "State.Hidden", "캐릭터가 보이지 않음 (무기 포함)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_TimeStop, "State.TimeStop", "가진 캐릭터만 빼고 게임 전체의 시간을 멈춤");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_Dashing, "State.Dashing", "돌진 중 (Dash Task가 도는 동안)");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_BreakRush, "State.BreakRush", "파훼 추가타로 적에게 다가가는 중");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_Cutscene, "State.Cutscene", "컷신 재생 중 (PlayCutscene Task가 도는 동안)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_NonCombat, "State.NonCombat", "적이 전투 중이 아님 (비전투 상태, 플레이어 사망 뒤 대기)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_Aiming, "State.Aiming", "적이 조준 중. 이 동안만 상하 조준 높이를 갱신함");
@@ -109,6 +111,8 @@ namespace AgGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Event_Parry, "Event.Parry", "패리함 (피격 처리가 막은 쪽에 보냄, 패리 모션을 시작함)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Event_PerfectDodge, "Event.PerfectDodge",
 		"극한 회피함 (피격 처리가 피한 쪽에 보냄, Instigator는 공격한 캐릭터, 극한 회피 모션을 시작함)");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Event_Break_Impulse, "Event.Break.Impulse", "임펄스 패리 파훼 (Instigator는 공격한 적)");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Event_Break_Repulse, "Event.Break.Repulse", "리펄스 극한 회피 파훼 (Instigator는 공격한 적)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Event_BasicAttackStarted, "Event.BasicAttackStarted",
 		"플레이어가 기본 공격의 한 타, 대시 공격, 점프 공격을 시작함 (Backstep 검사)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Event_AttackHit, "Event.AttackHit",
@@ -132,6 +136,8 @@ namespace AgGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Effect_Damage_Reaction_KnockDown, "Effect.Damage.Reaction.KnockDown", "피격 반응 넉다운");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Effect_Damage_IgnoreToughness, "Effect.Damage.IgnoreToughness", "강인도와 관계없이 지정된 피격 반응을 그대로 적용하는 공격 (궁극기 마무리)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Effect_Damage_Unblockable, "Effect.Damage.Unblockable", "가드와 패리로 막을 수 없는 공격 (가드 불가)");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Effect_Damage_Impulse, "Effect.Damage.Impulse", "패리로 파훼하고 가드로 막을 수 없는 공격 (임펄스)");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Effect_Damage_Repulse, "Effect.Damage.Repulse", "극한 회피로 파훼하고 가드·패리로 막을 수 없는 공격 (리펄스)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Effect_Damage_Finisher, "Effect.Damage.Finisher", "처형의 마지막 일격");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Effect_Damage_Parry, "Effect.Damage.Parry", "패리한 공격자에게 주는 패리 대미지 (패리 연출이 대신하므로 결과 연출과 대미지 숫자 없음)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Effect_Damage_Result_PerfectDodge, "Effect.Damage.Result.PerfectDodge", "피격 결과 극한 회피");
@@ -141,6 +147,7 @@ namespace AgGameplayTags
 
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_PerfectDodgeScreen, "GameplayCue.PerfectDodgeScreen", "극한 회피 성공 포스트프로세스");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_HurtScreen, "GameplayCue.HurtScreen", "플레이어 피격 포스트프로세스");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_BreakRushScreen, "GameplayCue.BreakRushScreen", "파훼 추가타 다가가기 화면 흐림 포스트프로세스");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_PerfectDodge, "GameplayCue.PerfectDodge", "극한 회피 성공 연출");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_Hit, "GameplayCue.Hit", "일반 피격의 이펙트와 효과음");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_Guard, "GameplayCue.Guard", "가드의 이펙트와 효과음");
@@ -150,6 +157,8 @@ namespace AgGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_DamageFloater, "GameplayCue.DamageFloater", "대미지 숫자");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_UnblockableTelegraph, "GameplayCue.UnblockableTelegraph", "가드 불가 예고");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_ParryTelegraph, "GameplayCue.ParryTelegraph", "패리 예고");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_ImpulseTelegraph, "GameplayCue.ImpulseTelegraph", "임펄스(파란색) 예고");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_RepulseTelegraph, "GameplayCue.RepulseTelegraph", "리펄스(보라색) 예고");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_WeaponTrail, "GameplayCue.WeaponTrail", "무기 궤적");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_Teleport, "GameplayCue.Teleport", "순간이동으로 사라지거나 나타나는 자리의 효과");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_BlinkRushThrust, "GameplayCue.BlinkRushThrust", "스킬 1 베기에서 칼끝의 섬광");

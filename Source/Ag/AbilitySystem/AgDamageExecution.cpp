@@ -115,10 +115,12 @@ void UAgDamageExecution::Execute_Implementation(const FGameplayEffectCustomExecu
 	ExecutionParams.AttemptCalculateCapturedAttributeMagnitude(AgDamageExecutionPrivate::GetCaptures().DEF, EvaluateParameters, TargetDEF);
 
 	const UAgCombatRules& Rules = UAgCombatRules::Get();
-	const bool bGuardable = !AttackTags.HasTagExact(AgGameplayTags::Effect_Damage_Unblockable);
+	const bool bImpulse = AttackTags.HasTagExact(AgGameplayTags::Effect_Damage_Impulse);
+	const bool bParryable = !AttackTags.HasTagExact(AgGameplayTags::Effect_Damage_Unblockable) && !AttackTags.HasTagExact(AgGameplayTags::Effect_Damage_Repulse);
+	const bool bGuardable = bParryable && !bImpulse;
 	const float HPMultiplier = Spec.GetSetByCallerMagnitude(AgGameplayTags::SetByCaller_HPMultiplier) * AgDamageExecutionPrivate::GetBonusDamageRatio(Spec, Target, TargetTags, Rules);
 
-	if (TargetTags.HasTag(AgGameplayTags::State_ParryWindow) && bGuardable)
+	if (TargetTags.HasTag(AgGameplayTags::State_ParryWindow) && bParryable)
 	{
 		Spec.AddDynamicAssetTag(AgGameplayTags::Effect_Damage_Result_Parry);
 		return;

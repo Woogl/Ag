@@ -50,5 +50,7 @@ private:
 	TOptional<FAgCombatStats> StageResultStats;
 
 	FDelegateHandle ParryHandle;
+	FDelegateHandle ImpulseBreakHandle;
 	FDelegateHandle PerfectDodgeHandle;
+	FDelegateHandle RepulseBreakHandle;
 };

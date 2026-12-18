@@ -34,14 +34,15 @@ void UAgAbilityTask_RootMotion::Activate()
 		// 피격 방향은 이벤트의 공격자이므로 추적 거리로 제한하지 않습니다.
 		if (Window)
 		{
-			TargetingRange = FMath::Min(Params.TargetingRange.Get(AgAbility->GetTargetingRange()), AgAbility->GetTargetingRange());
+			const float AbilityRange = AgAbility->GetTargetingRange();
+			TargetingRange = AbilityRange > 0.f ? FMath::Min(Params.TargetingRange.Get(AbilityRange), AbilityRange) : Params.TargetingRange.Get(0.f);
 		}
 		AActor* ActionTarget = AgAbility->GetActionTarget();
-		bFacingOnly = !ActionTarget || (Window && !AgTargeting::IsInRange(*Character, *ActionTarget, TargetingRange));
+		bFacingOnly = !ActionTarget || (Window && TargetingRange > 0.f && !AgTargeting::IsInRange(*Character, *ActionTarget, TargetingRange));
 		FacingTarget = bFacingOnly ? Character->GetLockOnTarget() : ActionTarget;
 		// 공격이 바라볼 대상이 없으면 이동 입력 쪽으로 돌고, 구간 동안 바뀌는 입력을 따라갑니다. 피격 반응처럼 대상을
 		// 고르지 않는 행동은 입력을 따르지 않습니다.
-		if (!FacingTarget.IsValid() && AgAbility->GetDefinition().Targeting)
+		if (!FacingTarget.IsValid() && AgAbility->GetDefinition().Targeting && !AgAbility->GetDefinition().Targeting->Preset.IsNone())
 		{
 			MoveInputDirection = Character->GetMoveInputDirection();
 			bFollowMoveInput = !MoveInputDirection.IsNearlyZero();
@@ -139,7 +140,7 @@ void UAgAbilityTask_RootMotion::TickTask(float DeltaTime)
 	else if (Params.Direction == EAgRootMotionDirection::Target)
 	{
 		const AActor* Goal = FacingTarget.Get();
-		if (!Goal || (!bFacingOnly && !AgTargeting::IsInRange(*Character, *Goal, TargetingRange)))
+		if (!Goal || (!bFacingOnly && TargetingRange > 0.f && !AgTargeting::IsInRange(*Character, *Goal, TargetingRange)))
 		{
 			// 목표를 잃으면 워핑을 거두고, 남은 구간은 원래 루트 모션으로 움직입니다.
 			EndTask();

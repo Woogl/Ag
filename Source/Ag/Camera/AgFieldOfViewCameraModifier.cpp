@@ -11,23 +11,23 @@ UAgFieldOfViewCameraModifier::UAgFieldOfViewCameraModifier(const FObjectInitiali
 
 void UAgFieldOfViewCameraModifier::Play(const FAgFieldOfViewEffect& Effect, float Scale)
 {
-	Start(Effect, Scale, false);
+	Start(Effect, Scale, NAME_None);
 }
 
-void UAgFieldOfViewCameraModifier::Hold(const FAgFieldOfViewEffect& Effect)
+void UAgFieldOfViewCameraModifier::Hold(FName Key, const FAgFieldOfViewEffect& Effect)
 {
 	// 값이 같으면 방금 놓은 연출을 지금 세기에서 다시 잡고, 값이 바뀌었으면(데이터를 다시 읽음) 옛 연출은 빠져나갑니다.
-	Release();
-	Start(Effect, 1.f, true);
+	Release(Key);
+	Start(Effect, 1.f, Key);
 }
 
-void UAgFieldOfViewCameraModifier::Release()
+void UAgFieldOfViewCameraModifier::Release(FName Key)
 {
 	for (FAgActiveEffect& Active : ActiveEffects)
 	{
-		if (Active.bHold)
+		if (Active.HoldKey == Key)
 		{
-			Active.bHold = false;
+			Active.HoldKey = NAME_None;
 			Active.Phase = EAgPhase::BlendOut;
 		}
 	}
@@ -54,7 +54,7 @@ void UAgFieldOfViewCameraModifier::ModifyCamera(float DeltaTime, FVector ViewLoc
 				}
 				break;
 			case EAgPhase::Hold:
-				if (!Active.bHold)
+				if (Active.HoldKey.IsNone())
 				{
 					Active.HoldRemaining -= DeltaTime;
 					if (Active.HoldRemaining <= 0.f)
@@ -78,7 +78,7 @@ void UAgFieldOfViewCameraModifier::ModifyCamera(float DeltaTime, FVector ViewLoc
 	NewFOV = FOV + Offset;
 }
 
-void UAgFieldOfViewCameraModifier::Start(const FAgFieldOfViewEffect& Effect, float Scale, bool bHold)
+void UAgFieldOfViewCameraModifier::Start(const FAgFieldOfViewEffect& Effect, float Scale, FName HoldKey)
 {
 	if (Effect.Offset == 0.f || Scale <= 0.f)
 	{
@@ -86,7 +86,7 @@ void UAgFieldOfViewCameraModifier::Start(const FAgFieldOfViewEffect& Effect, flo
 	}
 	// 유지 중인 연출은 일회성 연출과 값이 같아도 따로 둡니다. 합치면 일회성 연출이 유지를 풀어 버립니다.
 	FAgActiveEffect* Active = ActiveEffects.FindByPredicate([&Effect](const FAgActiveEffect& Each)
-	{ return !Each.bHold && Each.Effect == Effect; });
+	{ return Each.HoldKey.IsNone() && Each.Effect == Effect; });
 	if (!Active)
 	{
 		Active = &ActiveEffects.AddDefaulted_GetRef();
@@ -95,5 +95,5 @@ void UAgFieldOfViewCameraModifier::Start(const FAgFieldOfViewEffect& Effect, flo
 	Active->Scale = Scale;
 	Active->Phase = EAgPhase::BlendIn;
 	Active->HoldRemaining = Effect.HoldTime;
-	Active->bHold = bHold;
+	Active->HoldKey = HoldKey;
 }

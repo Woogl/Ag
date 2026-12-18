@@ -57,6 +57,7 @@ private:
 	void HandleAbilityEnded(const FAbilityEndedData& EndedData);
 	void UpdateSprintFieldOfView();
 	void HandleSprintFieldOfViewChanged(const FGameplayTag Tag, int32 NewCount);
+	void HandleBreakRushChanged(const FGameplayTag Tag, int32 NewCount);
 	void HandleCutsceneChanged(const FGameplayTag Tag, int32 NewCount);
 
 	UPROPERTY(Transient)

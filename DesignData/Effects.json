@@ -167,5 +167,10 @@
   "Aiming": {
     "DurationPolicy": "Infinite",
     "GrantedTags": ["State.Aiming"]
+  },
+  "BreakRush": {
+    "DurationPolicy": "Infinite",
+    "GrantedTags": ["State.BreakRush"],
+    "GameplayCues": ["GameplayCue.BreakRushScreen"]
   }
 }

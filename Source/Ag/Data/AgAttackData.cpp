@@ -31,6 +31,12 @@ void FAgDamage::AddToSpec(FGameplayEffectSpec& Spec) const
 		case EAgAttackType::Unblockable:
 			Spec.AddDynamicAssetTag(AgGameplayTags::Effect_Damage_Unblockable);
 			break;
+		case EAgAttackType::Impulse:
+			Spec.AddDynamicAssetTag(AgGameplayTags::Effect_Damage_Impulse);
+			break;
+		case EAgAttackType::Repulse:
+			Spec.AddDynamicAssetTag(AgGameplayTags::Effect_Damage_Repulse);
+			break;
 		default:
 			break;
 	}

@@ -18,10 +18,10 @@ public:
 	/** 값이 같은 연출이 재생 중이면 겹치지 않고 지금 세기에서 들어가기부터 다시 시작합니다. */
 	void Play(const FAgFieldOfViewEffect& Effect, float Scale = 1.f);
 
-	/** Release를 부를 때까지 유지합니다. 유지하는 연출은 하나라, 다시 부르면 앞서 유지하던 연출은 빠져나갑니다. */
-	void Hold(const FAgFieldOfViewEffect& Effect);
+	/** Release를 부를 때까지 키마다 유지합니다. 같은 키로 다시 부르면 앞서 유지하던 연출은 빠져나갑니다. */
+	void Hold(FName Key, const FAgFieldOfViewEffect& Effect);
 
-	void Release();
+	void Release(FName Key);
 
 	void StopAll();
 
@@ -43,10 +43,10 @@ private:
 		EAgPhase Phase = EAgPhase::BlendIn;
 		float Weight = 0.f;
 		float HoldRemaining = 0.f;
-		bool bHold = false;
+		FName HoldKey;
 	};
 
-	void Start(const FAgFieldOfViewEffect& Effect, float Scale, bool bHold);
+	void Start(const FAgFieldOfViewEffect& Effect, float Scale, FName HoldKey);
 
 	TArray<FAgActiveEffect> ActiveEffects;
 };
