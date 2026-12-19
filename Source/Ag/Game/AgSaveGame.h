@@ -36,6 +36,10 @@ struct FAgDungeonProgress
 	/** 휴식·재시작 시 되살아나지 않는 적 스포너 중 처치된 액터의 이름입니다. */
 	UPROPERTY()
 	TSet<FName> DefeatedSpawners;
+
+	/** 잠금 풀기 결과를 적용한 완료 퀘스트의 ID입니다. */
+	UPROPERTY()
+	TSet<FName> CompletedQuests;
 };
 
 /** 저장 슬롯 하나의 내용입니다. 읽고 쓰는 일은 UAgSaveSubsystem이 맡습니다. */

@@ -39,6 +39,11 @@ void UAgCombatSubsystem::AddCombatant(AAgEnemyCharacter& Enemy)
 {
 	Combatants.AddDefaulted_GetRef().Enemy = &Enemy;
 	OnCombatantsChanged.Broadcast();
+	const FName GroupId = Enemy.GetGroupId();
+	if (!GroupId.IsNone())
+	{
+		OnGroupCombatEntered.Broadcast(GroupId);
+	}
 }
 
 void UAgCombatSubsystem::RemoveCombatant(const AAgEnemyCharacter& Enemy)
@@ -123,13 +128,15 @@ void UAgCombatSubsystem::AddGroupMember(AAgEnemyCharacter& Enemy)
 
 void UAgCombatSubsystem::RemoveGroupMember(AAgEnemyCharacter& Enemy)
 {
-	if (FAgEnemyGroup* Group = Groups.Find(Enemy.GetGroupId()))
+	const FName GroupId = Enemy.GetGroupId();
+	if (FAgEnemyGroup* Group = Groups.Find(GroupId))
 	{
 		Group->Members.Remove(&Enemy);
 		// 그룹원이 모두 사라지면 죽은 그룹원의 인식 기록도 지웁니다. 다시 생성된 그룹이 이전 그룹의 인식을 잇지 않습니다.
 		if (Group->Members.IsEmpty())
 		{
-			Groups.Remove(Enemy.GetGroupId());
+			Groups.Remove(GroupId);
+			OnGroupReset.Broadcast(GroupId);
 		}
 	}
 }
@@ -158,7 +165,8 @@ bool UAgCombatSubsystem::IsGroupNoticingTarget(FName GroupId) const
 
 void UAgCombatSubsystem::HandleGroupMemberDied(const AAgEnemyCharacter& Enemy, const AActor* Killer)
 {
-	FAgEnemyGroup* Group = Groups.Find(Enemy.GetGroupId());
+	const FName GroupId = Enemy.GetGroupId();
+	FAgEnemyGroup* Group = Groups.Find(GroupId);
 	const AAgEnemyAIController* Controller = Enemy.GetController<AAgEnemyAIController>();
 	// 엔진은 대미지 자극을 다음 지각 갱신에 넣으므로, 죽인 타격은 이때 죽은 적의 감각에 아직 없습니다.
 	const bool bKilledByHostile = Killer && FGenericTeamId::GetAttitude(&Enemy, Killer) == ETeamAttitude::Hostile;
@@ -166,6 +174,37 @@ void UAgCombatSubsystem::HandleGroupMemberDied(const AAgEnemyCharacter& Enemy, c
 	{
 		Group->DeadMemberNoticeEndTime = GetWorld()->GetTimeSeconds() + UAgCombatRules::Get().TargetLostTime;
 	}
+	if (!Group)
+	{
+		return;
+	}
+	// Die가 ApplyDeathState보다 먼저 이 함수를 부르므로, 방금 죽은 Enemy는 아직 IsDead가 거짓입니다.
+	const bool bAnyOtherAlive = Group->Members.ContainsByPredicate([&Enemy](const TWeakObjectPtr<AAgEnemyCharacter>& Member)
+	{ return Member.IsValid() && Member.Get() != &Enemy && !Member->IsDead(); });
+	if (!bAnyOtherAlive)
+	{
+		OnGroupDefeated.Broadcast(GroupId);
+	}
+}
+
+bool UAgCombatSubsystem::IsGroupInCombat(FName GroupId) const
+{
+	if (GroupId.IsNone())
+	{
+		return false;
+	}
+	return Combatants.ContainsByPredicate([GroupId](const FAgCombatant& Combatant)
+	{
+		const AAgEnemyCharacter* Enemy = Combatant.Enemy.Get();
+		return Enemy && !Enemy->IsDead() && Enemy->GetGroupId() == GroupId;
+	});
+}
+
+bool UAgCombatSubsystem::HasLivingGroupMembers(FName GroupId) const
+{
+	const FAgEnemyGroup* Group = Groups.Find(GroupId);
+	return Group && Group->Members.ContainsByPredicate([](const TWeakObjectPtr<AAgEnemyCharacter>& Member)
+	{ return Member.IsValid() && !Member->IsDead(); });
 }
 
 bool UAgCombatSubsystem::HasAttackTurn(const AAgEnemyCharacter& Enemy) const

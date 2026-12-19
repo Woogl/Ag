@@ -9,9 +9,9 @@
 
 class AAgCharacterBase;
 class AAgEnemySpawner;
+class AAgLockDoor;
 class AAgPlayerCharacter;
 class AAgRail;
-class UAgLockDoorComponent;
 class UBoxComponent;
 class USphereComponent;
 class UStaticMeshComponent;
@@ -80,9 +80,13 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "Train")
 	TObjectPtr<UBoxComponent> InteriorVolume;
 
-	/** 플레이어가 타고 내리는 입구 문(잠금 문)입니다. 광차 주행 조건을 따르며 로컬 +X가 열차 안쪽입니다. */
+	/** 플레이어가 타고 내리는 입구 문(잠금 문)이 붙는 기준점입니다. 로컬 +X가 열차 안쪽입니다. */
 	UPROPERTY(VisibleAnywhere, Category = "Train")
-	TObjectPtr<UAgLockDoorComponent> EntranceDoor;
+	TObjectPtr<USceneComponent> EntranceDoorPoint;
+
+	/** 입구 문으로 생성할 잠금 문 클래스입니다. */
+	UPROPERTY(EditDefaultsOnly, Category = "Train")
+	TSubclassOf<AAgLockDoor> EntranceDoorClass;
 
 	/** 열차 내부와 뒤쪽 적 공간 사이의 뒷문입니다. */
 	UPROPERTY(VisibleAnywhere, Category = "Train")
@@ -115,6 +119,9 @@ private:
 	/** 출발 장치 안내에 적는 행동 이름입니다. 문구 표(Content/StringTables/StringTable.csv)의 항목을 고릅니다. */
 	UPROPERTY(EditAnywhere, Category = "Train")
 	FText InteractionText;
+
+	UPROPERTY(Transient)
+	TObjectPtr<AAgLockDoor> EntranceDoor;
 
 	FDelegateHandle CartMovedHandle;
 	FDelegateHandle RailMoveStateHandle;

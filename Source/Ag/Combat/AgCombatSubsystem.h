@@ -10,6 +10,8 @@ class AActor;
 class AAgBossCharacter;
 class AAgEnemyCharacter;
 
+DECLARE_MULTICAST_DELEGATE_OneParam(FAgGroupEvent, FName /* GroupId */);
+
 UCLASS()
 class UAgCombatSubsystem : public UWorldSubsystem
 {
@@ -51,7 +53,16 @@ public:
 	/** 죽은 적의 지각은 계속 돌아가 셈에서 빼므로, 그때 인식하고 있었거나 적대 상대에게 죽었으면 죽은 순간을 놓친 순간으로 봅니다. */
 	void HandleGroupMemberDied(const AAgEnemyCharacter& Enemy, const AActor* Killer);
 
+	/** 해당 그룹에 전투 중인 살아 있는 적이 하나라도 있습니다. */
+	bool IsGroupInCombat(FName GroupId) const;
+
+	/** 해당 그룹에 살아 있는 적이 하나라도 있습니다. */
+	bool HasLivingGroupMembers(FName GroupId) const;
+
 	FSimpleMulticastDelegate OnCombatantsChanged;
+	FAgGroupEvent OnGroupCombatEntered;
+	FAgGroupEvent OnGroupDefeated;
+	FAgGroupEvent OnGroupReset;
 
 private:
 	struct FAgEnemyGroup

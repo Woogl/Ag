@@ -16,7 +16,7 @@
 #include "Game/AgSaveSubsystem.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Internationalization/StringTableRegistry.h"
-#include "Level/AgLockDoorComponent.h"
+#include "Level/AgLockDoor.h"
 #include "Level/AgRail.h"
 
 namespace AgTrainPrivate
@@ -45,8 +45,10 @@ AAgTrain::AAgTrain()
 	InteriorVolume->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	InteriorVolume->SetCanEverAffectNavigation(false);
 
-	EntranceDoor = CreateDefaultSubobject<UAgLockDoorComponent>(TEXT("EntranceDoor"));
-	EntranceDoor->SetupAttachment(RootComponent);
+	EntranceDoorPoint = CreateDefaultSubobject<USceneComponent>(TEXT("EntranceDoorPoint"));
+	EntranceDoorPoint->SetupAttachment(RootComponent);
+	EntranceDoorPoint->SetMobility(EComponentMobility::Movable);
+	EntranceDoorClass = AAgLockDoor::StaticClass();
 
 	RearDoorMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("RearDoorMesh"));
 	RearDoorMesh->SetupAttachment(RootComponent);
@@ -190,9 +192,24 @@ void AAgTrain::BeginPlay()
 {
 	Super::BeginPlay();
 
+	if (UWorld* World = GetWorld())
+	{
+		TSubclassOf<AAgLockDoor> DoorClass = EntranceDoorClass ? EntranceDoorClass : TSubclassOf<AAgLockDoor>(AAgLockDoor::StaticClass());
+		FActorSpawnParameters SpawnParams;
+		SpawnParams.Owner = this;
+		SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		EntranceDoor = World->SpawnActor<AAgLockDoor>(DoorClass, EntranceDoorPoint->GetComponentTransform(), SpawnParams);
+		if (EntranceDoor)
+		{
+			EntranceDoor->AttachToComponent(EntranceDoorPoint, FAttachmentTransformRules::SnapToTargetIncludingScale);
+		}
+	}
 	if (Rail)
 	{
-		EntranceDoor->SetRail(Rail);
+		if (EntranceDoor)
+		{
+			EntranceDoor->SetRail(Rail);
+		}
 		CartMovedHandle = Rail->OnCartMoved.AddUObject(this, &ThisClass::HandleCartMoved);
 		RailMoveStateHandle = Rail->OnMoveStateChanged.AddUObject(this, &ThisClass::HandleRailMoveStateChanged);
 	}
@@ -201,6 +218,11 @@ void AAgTrain::BeginPlay()
 
 void AAgTrain::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	if (EntranceDoor)
+	{
+		EntranceDoor->Destroy();
+		EntranceDoor = nullptr;
+	}
 	if (Rail)
 	{
 		if (CartMovedHandle.IsValid())

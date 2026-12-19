@@ -69,6 +69,8 @@ public:
 
 	bool IsSpawnerDefeated(const AActor& Spawner) const;
 
+	bool IsQuestCompleted(const UWorld& World, FName QuestId) const;
+
 	/** 그 보물상자에 남은 아이템입니다. 연 적 없는 상자는 nullptr입니다. */
 	const TMap<FName, int32>* FindChestItems(const AActor& Chest) const;
 
@@ -84,9 +86,11 @@ public:
 
 	void AddDefeatedSpawner(const AActor& Spawner);
 
+	void AddCompletedQuest(const UWorld& World, FName QuestId);
+
 	void SetChestItems(const AActor& Chest, const TMap<FName, int32>& Remaining);
 
-	/** 그 월드의 던전에서 휴식한 체크포인트와 연 장치를 지웁니다. 연 보물상자는 남깁니다. */
+	/** 그 월드의 던전에서 휴식한 체크포인트, 연 장치, 처치한 비리스폰 스포너, 완료한 퀘스트를 지웁니다. 연 보물상자는 남깁니다. */
 	void ClearDungeonProgress(const UWorld& World);
 
 	/** Changes 안에서 일어난 저장을 모아 끝난 뒤 한 번 씁니다. 함께 바뀌어야 하는 값이 파일에 따로 쓰이지 않게 묶습니다. */
