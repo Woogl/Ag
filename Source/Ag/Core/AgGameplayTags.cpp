@@ -71,7 +71,7 @@ namespace AgGameplayTags
 		"넉업·넉다운으로 바닥에 누워 있는 동안의 무적. 플레이어만 지키고, 적은 누워 있어도 맞음");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_PerfectDodgeWindow, "State.PerfectDodgeWindow", "극한 회피 구간");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_Guarding, "State.Guarding", "가드 중");
-	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_ParryWindow, "State.ParryWindow", "패리 구간");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_ParryWindow, "State.ParryWindow", "받은 공격을 패리함 (패리 구간, 패리 모션)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_MoveLocked, "State.MoveLocked", "이동 입력을 무시함");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_DodgeCounterChance, "State.DodgeCounterChance", "회피 반격 기회");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_GuardCounterChance, "State.GuardCounterChance", "가드 반격 기회");
