@@ -71,7 +71,7 @@ namespace AgGameplayTags
 		"넉업·넉다운으로 바닥에 누워 있는 동안의 무적. 플레이어만 지키고, 적은 누워 있어도 맞음");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_PerfectDodgeWindow, "State.PerfectDodgeWindow", "극한 회피 구간");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_Guarding, "State.Guarding", "가드 중");
-	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_ParryWindow, "State.ParryWindow", "패리 구간");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_ParryWindow, "State.ParryWindow", "받은 공격을 패리함 (패리 구간, 패리 모션)");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_MoveLocked, "State.MoveLocked", "이동 입력을 무시함");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_DodgeCounterChance, "State.DodgeCounterChance", "회피 반격 기회");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(State_GuardCounterChance, "State.GuardCounterChance", "가드 반격 기회");
@@ -161,6 +161,7 @@ namespace AgGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_RepulseTelegraph, "GameplayCue.RepulseTelegraph", "리펄스(보라색) 예고");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_WeaponTrail, "GameplayCue.WeaponTrail", "무기 궤적");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_Teleport, "GameplayCue.Teleport", "순간이동으로 사라지거나 나타나는 자리의 효과");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_EnemyAppear, "GameplayCue.EnemyAppear", "웨이브의 적이 나타나는 자리의 효과");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_BlinkRushThrust, "GameplayCue.BlinkRushThrust", "스킬 1 베기에서 칼끝의 섬광");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_UpperSlashBlade, "GameplayCue.UpperSlashBlade", "스킬 2 동작 동안 칼날에 서리는 기운");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_PotionBottle, "GameplayCue.PotionBottle", "회복병을 마시는 동안 왼손에 보이는 병");

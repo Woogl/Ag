@@ -52,6 +52,10 @@ AAgCharacterBase* AAgEnemyAIController::GetTarget() const
 
 bool AAgEnemyAIController::IsTargetNoticed() const
 {
+	if (GetEnemy()->AlwaysNoticesTarget())
+	{
+		return true;
+	}
 	const FName GroupId = GetEnemy()->GetGroupId();
 	return GroupId.IsNone() ? PerceivesTarget() : GetWorld()->GetSubsystem<UAgCombatSubsystem>()->IsGroupNoticingTarget(GroupId);
 }

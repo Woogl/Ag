@@ -24,6 +24,7 @@
 
 #if WITH_EDITOR
 #include "AI/AgPatrolRoute.h"
+#include "Data/AgQuestData.h"
 #include "Logging/MessageLog.h"
 #include "Logging/TokenizedMessage.h"
 #endif
@@ -120,10 +121,6 @@ void AAgLockDoor::UnlockQuestCondition(FName QuestId)
 	if (QuestId.IsNone())
 	{
 		return;
-	}
-	if (UWorld* World = GetWorld())
-	{
-		UAgSaveSubsystem::Get(this).AddCompletedQuest(*World, QuestId);
 	}
 	bool bChanged = false;
 	for (int32 Index = 0; Index < Conditions.Num() && Index < ConditionStates.Num(); ++Index)
@@ -235,6 +232,22 @@ void AAgLockDoor::CheckForErrors()
 		else if (Condition.Type == EAgLockConditionType::Quest && Condition.QuestId.IsNone())
 		{
 			Messages.Add(AAgPatrolRoute::MakeWarning(*this, FString::Printf(TEXT("Condition %d (Quest) has no QuestId."), Index + 1)));
+		}
+		else if (Condition.Type == EAgLockConditionType::Quest)
+		{
+			const FAgQuestData* Quest = UAgQuestSet::FindQuest(Condition.QuestId);
+			if (!Quest)
+			{
+				Messages.Add(AAgPatrolRoute::MakeWarning(*this, FString::Printf(TEXT("Quest '%s' is missing in Quests.json."), *Condition.QuestId.ToString())));
+			}
+			else if (!Quest->HasResult(EAgQuestResultType::UnlockDoor))
+			{
+				Messages.Add(AAgPatrolRoute::MakeWarning(*this, FString::Printf(TEXT("Quest '%s' has no UnlockDoor result, so this door never opens."), *Condition.QuestId.ToString())));
+			}
+			if (GetIsSpatiallyLoaded())
+			{
+				Messages.Add(AAgPatrolRoute::MakeWarning(*this, TEXT("Turn off Is Spatially Loaded. An unloaded door misses the quest result.")));
+			}
 		}
 	}
 	FMessageLog(TEXT("MapCheck")).AddMessages(Messages);

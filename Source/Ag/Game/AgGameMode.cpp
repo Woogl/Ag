@@ -15,6 +15,7 @@
 #include "Game/AgEnemySpawner.h"
 #include "Game/AgGameState.h"
 #include "Game/AgPlayerController.h"
+#include "Game/AgQuestSubsystem.h"
 #include "Game/AgSaveSubsystem.h"
 #include "GameMapsSettings.h"
 #include "Interaction/AgCheckpoint.h"
@@ -152,6 +153,7 @@ void AAgGameMode::RespawnEnemies()
 	{
 		It->ResetOnRest();
 	}
+	GetWorld()->GetSubsystem<UAgQuestSubsystem>()->ResetOnRest();
 	// 전투 서브시스템은 그룹원이 모두 빠져야 그 그룹의 인식 기록을 지우므로, 모두 지운 뒤에 생성합니다.
 	for (TActorIterator<AAgEnemySpawner> It(GetWorld()); It; ++It)
 	{
@@ -159,7 +161,11 @@ void AAgGameMode::RespawnEnemies()
 	}
 	for (TActorIterator<AAgEnemySpawner> It(GetWorld()); It; ++It)
 	{
-		It->Spawn();
+		// 웨이브의 적은 웨이브가 시작될 때 생성합니다.
+		if (!It->IsWaveSpawner())
+		{
+			It->Spawn();
+		}
 	}
 }
 

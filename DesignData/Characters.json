@@ -25,6 +25,7 @@
       "Guard",
       "GuardCounter",
       "Parry",
+      "ParryReward",
       "ImpulseBreak",
       "RepulseBreak",
       "Skill1",

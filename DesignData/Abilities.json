@@ -234,13 +234,12 @@
   "Parry": {
     "AbilityTags": ["Ability.Action.Parry"],
     "ActivationBlockedTags": ["State.Dead"],
-    "ActivationOwnedTags": ["State.Acting"],
+    "ActivationOwnedTags": ["State.Acting", "State.ParryWindow"],
     "AbilityTriggers": [
       {"TriggerTag": "Event.Parry"}
     ],
     "Tasks": [
-      {"Task": "RootMotion"},
-      {"Task": "ApplyEffect", "Effect": "ParryReward"}
+      {"Task": "RootMotion"}
     ],
     "Montage": {
       "Asset": "/Game/Animations/AM_Player_Parry.AM_Player_Parry",
@@ -250,6 +249,15 @@
         ]
       }
     }
+  },
+  "ParryReward": {
+    "ActivationBlockedTags": ["State.Dead"],
+    "AbilityTriggers": [
+      {"TriggerTag": "Event.Parry"}
+    ],
+    "Tasks": [
+      {"Task": "ApplyEffect", "Effect": "ParryReward"}
+    ]
   },
   "ImpulseBreak": {
     "AbilityTags": ["Ability.Action.BreakFollowUp"],

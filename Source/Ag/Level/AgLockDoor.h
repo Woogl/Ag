@@ -36,7 +36,7 @@ struct FAgLockCondition
 	TObjectPtr<AAgRail> Rail;
 
 	/** 퀘스트 조건에 연결할 퀘스트 ID입니다. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "LockDoor", meta = (EditCondition = "Type == EAgLockConditionType::Quest", EditConditionHides))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "LockDoor", meta = (EditCondition = "Type == EAgLockConditionType::Quest", EditConditionHides, GetOptions = "Ag.AgQuestSet.GetQuestIds"))
 	FName QuestId;
 };
 
