@@ -1,0 +1,30 @@
+{
+  "image": "단검 인형 모션 급습 찌르기",
+  "animation": {
+    "segments": [
+      {
+        "clip": "ACS2ComboSkill/Attack09",
+        "from": 0.0,
+        "to": 0.3,
+        "rate": 1.2
+      },
+      {
+        "clip": "ACS2ComboSkill/Attack09",
+        "from": 0.3,
+        "to": 0.753,
+        "rate": 0.906
+      },
+      {
+        "clip": "ACS2ComboSkill/Attack09",
+        "from": 0.753,
+        "to": 0.9
+      },
+      {
+        "clip": "ACS2ComboSkill/Attack09",
+        "from": 0.9,
+        "to": 2.0,
+        "rate": 1.3
+      }
+    ]
+  }
+}
