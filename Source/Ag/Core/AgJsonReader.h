@@ -60,6 +60,9 @@ public:
 	/** 글자 가운데 있는 패키지를 가리키는 경로만 더합니다. 에셋은 읽지 않습니다. */
 	static void AddAssetPaths(TConstArrayView<FString> Strings, TArray<FSoftObjectPath>& OutPaths);
 
+	/** 오류를 로그와 화면에 알리고 false를 돌려줍니다. 읽은 값을 스스로 검사하는 데이터가 같은 방식으로 알리는 데 씁니다. */
+	static bool ReportError(const FString& Path, const FString& Reason);
+
 	/** 다시 읽은 데이터를 기존 객체에 복사할 때도 같은 속성만 옮겨야, 읽은 값이 버려지지 않습니다. */
 	static bool IsField(const FProperty& Property);
 

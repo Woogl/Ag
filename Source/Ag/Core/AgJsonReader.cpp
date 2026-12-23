@@ -277,6 +277,11 @@ void FAgJsonReader::AddAssetPaths(TConstArrayView<FString> Strings, TArray<FSoft
 	}
 }
 
+bool FAgJsonReader::ReportError(const FString& Path, const FString& Reason)
+{
+	return AgJsonReaderPrivate::Fail(Path, Reason);
+}
+
 bool FAgJsonReader::IsField(const FProperty& Property)
 {
 	// 프로젝트의 데이터 클래스는 JSON으로 채우는 필드를 Transient로 표시하고, `Class`로 만드는 엔진 객체(대상 프리셋의

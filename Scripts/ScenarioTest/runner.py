@@ -395,9 +395,11 @@ def _setup():
     if not player and game_mode and game_mode.get_editor_property("default_pawn_class"):
         return
     # 적 스포너는 에셋을 비동기로 읽은 뒤 적을 생성하므로, 모두 생성할 때까지(늦어도 10초) 기다린다.
+    # 웨이브의 스포너는 웨이브가 시작될 때 생성하므로 기다리지 않는다.
     spawners = unreal.GameplayStatics.get_all_actors_of_class(world, unreal.load_class(None, "/Script/Ag.AgEnemySpawner"))
     ctx.spawn_wait_start = ctx.spawn_wait_start or time.time()
-    if time.time() - ctx.spawn_wait_start < 10.0 and any(not s.get_editor_property("Enemy") for s in spawners):
+    if time.time() - ctx.spawn_wait_start < 10.0 and any(
+            not s.get_editor_property("Enemy") and str(s.get_editor_property("WaveId")) == "None" for s in spawners):
         return
     ctx.spawn_wait_start = None
     ctx.world, ctx.pc, ctx.player, ctx.map = world, pc, player, world.get_name()

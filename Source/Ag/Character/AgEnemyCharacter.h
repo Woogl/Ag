@@ -74,8 +74,14 @@ public:
 		return HomeTransform;
 	}
 
-	/** 스포너가 생성을 마치기 전에 정찰 경로와 그룹을 줍니다. */
-	void SetPlacement(AAgPatrolRoute* InPatrolRoute, FName InGroupId);
+	/** 웨이브의 적이면 참입니다. 플레이어를 늘 인식한 것으로 보아 나타나자마자 전투에 들어가고 비전투로 돌아가지 않습니다. */
+	bool AlwaysNoticesTarget() const
+	{
+		return bAlwaysNoticesTarget;
+	}
+
+	/** 스포너가 생성을 마치기 전에 레벨의 배치 값을 줍니다. */
+	void SetPlacement(AAgPatrolRoute* InPatrolRoute, FName InGroupId, bool bInAlwaysNoticesTarget);
 
 	virtual void PreInitializeComponents() override;
 
@@ -129,6 +135,8 @@ private:
 	/** 같은 이름을 가진 적끼리 플레이어 인식을 나눕니다. 비어 있으면 그룹이 없습니다. */
 	UPROPERTY(VisibleInstanceOnly, Category = "AI")
 	FName GroupId;
+
+	bool bAlwaysNoticesTarget = false;
 
 	UPROPERTY(VisibleAnywhere, Category = "UI")
 	TObjectPtr<UWidgetComponent> LockOnMarker;
