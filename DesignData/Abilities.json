@@ -980,6 +980,79 @@
     },
     "PatternSelection": {"Distance": {"Min": 0, "Max": 230}, "Weight": 1}
   },
+  "DaggerFlurry": {
+    "AbilityTags": ["Ability.Enemy.Pattern"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
+    "Targeting": {"Preset": "Enemy", "Range": 1200, "TargetSpacing": 100},
+    "Montage": {
+      "Asset": "/Game/Animations/AM_DaggerDoll_Flurry.AM_DaggerDoll_Flurry",
+      "Sections": {
+        "Attack1": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.87, "bWarpTranslation": true},
+          {"Task": "RootMotion", "Direction": "Back", "Start": 0.87, "End": 1.36, "Distance": 0},
+          {"Task": "WeaponHit", "Start": 1.02, "End": 1.1, "Damage": {"HPMultiplier": 0.35, "PPMultiplier": 1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 1.21, "ToSection": "Attack2", "BlendTime": 0.05}
+        ],
+        "Attack2": [
+          {"Task": "RootMotion", "Direction": "Back", "Start": 0, "End": 0.29, "Distance": -10},
+          {"Task": "RootMotion", "Direction": "Back", "Start": 0.29, "End": 0.56, "Distance": 0},
+          {"Task": "WeaponHit", "Start": 0.21, "End": 0.29, "Damage": {"HPMultiplier": 0.35, "PPMultiplier": 1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 0.435, "ToSection": "Attack3", "BlendTime": 0.05}
+        ],
+        "Attack3": [
+          {"Task": "RootMotion", "Direction": "Back", "Start": 0, "End": 0.285, "Distance": -10},
+          {"Task": "RootMotion", "Direction": "Back", "Start": 0.285, "End": 0.55, "Distance": 0},
+          {"Task": "WeaponHit", "Start": 0.195, "End": 0.285, "Damage": {"HPMultiplier": 0.35, "PPMultiplier": 1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 0.435, "ToSection": "Attack4", "BlendTime": 0.05}
+        ],
+        "Attack4": [
+          {"Task": "RootMotion", "Direction": "Back", "Start": 0, "End": 0.245, "Distance": -10},
+          {"Task": "RootMotion", "Direction": "Back", "Start": 0.245, "End": 0.51, "Distance": 0},
+          {"Task": "WeaponHit", "Start": 0.18, "End": 0.245, "Damage": {"HPMultiplier": 0.35, "PPMultiplier": 1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 0.32, "ToSection": "Attack5", "BlendTime": 0.05}
+        ],
+        "Attack5": [
+          {"Task": "RootMotion", "Direction": "Back", "Start": 0, "End": 0.615, "Distance": -10},
+          {"Task": "RootMotion", "Direction": "Back", "Start": 0.615, "End": 1.36, "Distance": 0},
+          {"Task": "WeaponHit", "Start": 0.525, "End": 0.615, "Damage": {"HPMultiplier": 1.2, "HitReaction": "KnockDown", "AttackType": "Unblockable"}}
+        ]
+      }
+    },
+    "PatternSelection": {"Distance": {"Min": 0, "Max": 200}, "Weight": 2}
+  },
+  "AmbushThrust": {
+    "AbilityTags": ["Ability.Enemy.Pattern"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
+    "Cooldown": 8,
+    "Targeting": {"Preset": "Enemy", "Range": 1200, "TargetSpacing": 100},
+    "Montage": {
+      "Asset": "/Game/Animations/AM_DaggerDoll_AmbushThrust.AM_DaggerDoll_AmbushThrust",
+      "Sections": {
+        "Default": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.6, "bWarpTranslation": true},
+          {"Task": "RootMotion", "Direction": "Back", "Start": 0.6, "End": 1.74, "Distance": 0},
+          {"Task": "WeaponHit", "Start": 0.75, "End": 0.845, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 3.5, "HitReaction": "Flinch", "AttackType": "Normal"}}
+        ]
+      }
+    },
+    "PatternSelection": {"Distance": {"Min": 200, "Max": 500}, "Weight": 1}
+  },
+  "DaggerSlam": {
+    "AbilityTags": ["Ability.Enemy.Pattern"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
+    "Targeting": {"Preset": "Enemy", "Range": 1200, "TargetSpacing": 100},
+    "Montage": {
+      "Asset": "/Game/Animations/AM_DaggerDoll_Slam.AM_DaggerDoll_Slam",
+      "Sections": {
+        "Default": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.98, "bWarpTranslation": true},
+          {"Task": "RootMotion", "Direction": "Back", "Start": 0.98, "End": 1.98, "Distance": 0},
+          {"Task": "WeaponHit", "Start": 1.13, "End": 1.18, "Damage": {"HPMultiplier": 1.5, "PPMultiplier": 3.5, "HitReaction": "KnockDown", "AttackType": "Normal"}}
+        ]
+      }
+    },
+    "PatternSelection": {"Distance": {"Min": 0, "Max": 200}, "Weight": 3}
+  },
   "PistolShot": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
     "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],

@@ -156,6 +156,14 @@
     "OngoingIgnoredTags": ["State.Regen.PPDelay"],
     "RegenDelay": {"Effect": "PPRegenDelay"}
   },
+  "DaggerDollPPRegen": {
+    "DurationPolicy": "Infinite",
+    "Modifiers": [
+      {"Attribute": "PP", "PerSecond": 25}
+    ],
+    "OngoingIgnoredTags": ["State.Regen.PPDelay"],
+    "RegenDelay": {"Effect": "PPRegenDelay"}
+  },
   "GunnerPPRegen": {
     "DurationPolicy": "Infinite",
     "Modifiers": [

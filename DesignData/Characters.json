@@ -183,6 +183,40 @@
     },
     "Effects": ["CutterPPRegen"]
   },
+  "DaggerDoll": {
+    "DisplayName": "LOCTABLE(\"StringTable\", \"Character.DaggerDoll\")",
+    "Team": "Enemy",
+    "Toughness": "Medium",
+    "Attributes": {
+      "HP": 582,
+      "MaxHP": 582,
+      "PP": 764,
+      "MaxPP": 764,
+      "ATK": 150,
+      "MOV": 250
+    },
+    "Abilities": [
+      "DaggerFlurry",
+      "AmbushThrust",
+      "DaggerSlam",
+      "Flinch",
+      "FlinchAir",
+      "KnockDown",
+      "KnockUp",
+      "Juggle",
+      "Groggy",
+      "Stun",
+      "Executed",
+      "EnemyLockOn"
+    ],
+    "AI": {
+      "PostPatternDelayTime": {"Min": 2, "Max": 4},
+      "PreferredDistance": {"Min": 200, "Max": 400},
+      "SightDistance": 500,
+      "SightAngle": 120
+    },
+    "Effects": ["DaggerDollPPRegen"]
+  },
   "Gunner": {
     "DisplayName": "LOCTABLE(\"StringTable\", \"Character.Gunner\")",
     "Team": "Enemy",
