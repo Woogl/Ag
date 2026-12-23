@@ -252,12 +252,18 @@ void UAgCheatManager::AgKillBoss()
 
 void UAgCheatManager::AgKillEnemies()
 {
+	// 웨이브의 마지막 적이 죽으면 그 자리에서 다음 웨이브가 생성되므로, 지금 있는 적만 모은 뒤에 죽입니다.
+	TArray<AAgEnemyCharacter*> Enemies;
 	for (TActorIterator<AAgEnemyCharacter> It(GetWorld()); It; ++It)
 	{
 		if (!It->IsA<AAgBossCharacter>())
 		{
-			It->Kill();
+			Enemies.Add(*It);
 		}
+	}
+	for (AAgEnemyCharacter* Enemy : Enemies)
+	{
+		Enemy->Kill();
 	}
 }
 

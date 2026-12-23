@@ -154,6 +154,7 @@ namespace AgGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_RepulseTelegraph);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_WeaponTrail);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_Teleport);
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_EnemyAppear);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_BlinkRushThrust);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_UpperSlashBlade);
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_PotionBottle);

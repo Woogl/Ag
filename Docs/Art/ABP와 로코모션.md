@@ -32,7 +32,7 @@
 | 13 | `CinematicSlot`: 레벨 시퀀스의 자세 | 궁극기 컷신 `LS_UltimateCutscene` | 없음 |
 | 14 | 발 IK: 두 발을 바닥 높이와 기울기에 맞추고 그만큼 골반을 내림 (`Control Rig`) | 같음 | 같음 |
 
-- 일반 적은 보스와 같은 층 구성이고 넣는 에셋만 다릅니다. 절단자(`ABP_Cutter`)는 이동 `BS_CutterMove`, 제자리 회전 Samurai `Turn_*`, 그로기 Samurai `Stun`, 공중 템플릿 `MM_Fall_Loop`입니다. 경비 사수(`ABP_Gunner`)는 이동 `BS_GunnerMove`, 제자리 회전 Warrior `Turn_45*`·Halberd `Turn_90*`, 그로기 Samurai `Stun`, 공중 템플릿 `MM_Fall_Loop`, 상하 조준 `AO_Pistol`입니다.
+- 일반 적은 보스와 같은 층 구성이고 넣는 에셋만 다릅니다. 절단자(`ABP_Cutter`)는 이동 `BS_CutterMove`, 제자리 회전 Samurai `Turn_*`, 그로기 Samurai `Stun`, 공중 템플릿 `MM_Fall_Loop`입니다. 단검 인형은 `ABP_Cutter`를 함께 씁니다. 경비 사수(`ABP_Gunner`)는 이동 `BS_GunnerMove`, 제자리 회전 Warrior `Turn_45*`·Halberd `Turn_90*`, 그로기 Samurai `Stun`, 공중 템플릿 `MM_Fall_Loop`, 상하 조준 `AO_Pistol`입니다.
 - 상하 조준 층은 경비 사수만 씁니다. 행동 슬롯 뒤에 있어 사격 몽타주의 자세 위에 더해지며, 섞는 구간은 [일반 적 아트 구성](<일반 적 아트 구성.md#경비-사수-사격-모션>)을 따릅니다. 다른 캐릭터는 에셋이 비어 있고 섞지 않습니다.
 - 두 샌드백(`ABP_Sandbag`)은 이동만 템플릿 `BS_Idle_Walk_Run`이고 나머지는 경비 사수와 같습니다. 공격 샌드백도 할버드를 든 채 이 맨손 대기 자세로 섭니다.
 - 보스와 일반 적은 가드 이동 블렌드 스페이스가 비어 있어 가드 전환이 늘 일반 이동입니다.

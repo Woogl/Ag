@@ -1,0 +1,110 @@
+{
+  "image": "단검 인형 모션 5연타",
+  "animation": {
+    "segments": [
+      {
+        "clip": "Warrior/Attack_Combo1",
+        "from": 0.0,
+        "to": 0.15,
+        "rate": 0.35
+      },
+      {
+        "clip": "Warrior/Attack_Combo1",
+        "from": 0.15,
+        "to": 0.2,
+        "rate": 0.1
+      },
+      {
+        "clip": "Warrior/Attack_Combo1",
+        "from": 0.2,
+        "to": 0.35
+      },
+      {
+        "clip": "Warrior/Attack_Combo1",
+        "from": 0.35,
+        "to": 0.396,
+        "rate": 0.35
+      },
+      {
+        "clip": "Warrior/Attack_Combo2",
+        "from": 0.2,
+        "to": 0.29,
+        "rate": 0.45
+      },
+      {
+        "clip": "Warrior/Attack_Combo2",
+        "from": 0.29,
+        "to": 0.4
+      },
+      {
+        "clip": "Warrior/Attack_Combo2",
+        "from": 0.4,
+        "to": 0.45,
+        "rate": 0.4
+      },
+      {
+        "clip": "Warrior/Attack_ComboB4",
+        "from": 0.15,
+        "to": 0.24,
+        "rate": 0.5
+      },
+      {
+        "clip": "Warrior/Attack_ComboB4",
+        "from": 0.24,
+        "to": 0.36
+      },
+      {
+        "clip": "Warrior/Attack_ComboB4",
+        "from": 0.36,
+        "to": 0.414,
+        "rate": 0.4
+      },
+      {
+        "clip": "Warrior/Attack_Airborne",
+        "from": 0.1,
+        "to": 0.17,
+        "rate": 0.4
+      },
+      {
+        "clip": "Warrior/Attack_Airborne",
+        "from": 0.17,
+        "to": 0.26
+      },
+      {
+        "clip": "Warrior/Attack_Airborne",
+        "from": 0.26,
+        "to": 0.282,
+        "rate": 0.4
+      },
+      {
+        "clip": "Warrior/Attack_Airborne_Start",
+        "from": 0.05,
+        "to": 0.2,
+        "rate": 0.3
+      },
+      {
+        "clip": "Warrior/Attack_Airborne_Start",
+        "from": 0.2,
+        "to": 0.3166
+      },
+      {
+        "clip": "Warrior/Attack_Airborne_End",
+        "from": 0.05,
+        "to": 0.15,
+        "rate": 0.4
+      },
+      {
+        "clip": "Warrior/Attack_Airborne_End",
+        "from": 0.15,
+        "to": 0.35,
+        "rate": 0.8
+      },
+      {
+        "clip": "Warrior/Attack_Airborne_End",
+        "from": 0.35,
+        "to": 0.65,
+        "rate": 1.2
+      }
+    ]
+  }
+}

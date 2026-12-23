@@ -43,7 +43,7 @@ public:
 	/** 죽은 캐릭터가 부릅니다. 레벨에 놓였든 플레이 중에 생겼든 사망은 모두 이리로 옵니다. */
 	void HandleCharacterDied(AAgCharacterBase& DeadCharacter);
 
-	/** 스포너가 생성한 적을 모두 지우고 다시 생성해, 레벨을 처음 열었을 때의 상태로 되돌립니다. */
+	/** 퀘스트를 되돌리고, 스포너가 생성한 적을 모두 지운 뒤 웨이브의 적을 빼고 다시 생성해, 레벨을 처음 열었을 때의 상태로 되돌립니다. */
 	void RespawnEnemies();
 
 	/**

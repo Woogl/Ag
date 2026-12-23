@@ -22,6 +22,7 @@
 #if WITH_EDITOR
 #include "Components/SkeletalMeshComponent.h"
 #include "Data/AgCharacterData.h"
+#include "Data/AgQuestData.h"
 #include "Engine/BlueprintGeneratedClass.h"
 #include "Engine/SCS_Node.h"
 #include "Engine/SimpleConstructionScript.h"
@@ -46,7 +47,7 @@ void AAgEnemySpawner::Spawn()
 	{
 		return;
 	}
-	if (!bRespawnOnRest && UAgSaveSubsystem::Get(this).IsSpawnerDefeated(*this))
+	if (RemembersDefeat() && UAgSaveSubsystem::Get(this).IsSpawnerDefeated(*this))
 	{
 		return;
 	}
@@ -55,13 +56,7 @@ void AAgEnemySpawner::Spawn()
 		SpawnEnemy();
 		return;
 	}
-	bLoading = true;
-	LoadHandle = UAssetManager::GetStreamableManager().RequestAsyncLoad(EnemyClass.ToSoftObjectPath(), FStreamableDelegate::CreateUObject(this, &ThisClass::HandleClassLoaded));
-	// 엔진은 경로가 잘못된 요청에는 핸들도 완료 알림도 주지 않습니다.
-	if (!LoadHandle)
-	{
-		HandleClassLoaded();
-	}
+	Load();
 }
 
 void AAgEnemySpawner::HoldSpawn()
@@ -76,7 +71,7 @@ void AAgEnemySpawner::ReleaseSpawn()
 		return;
 	}
 	bSpawnHeld = false;
-	if (!bLoading && LoadedClass && !Enemy)
+	if (!IsWaveSpawner() && !bLoading && LoadedClass && !Enemy)
 	{
 		SpawnEnemy();
 	}
@@ -154,6 +149,7 @@ void AAgEnemySpawner::CheckForErrors()
 		Messages.Add(AAgPatrolRoute::MakeWarning(*this, TEXT("EnemyClass is not set, so nothing spawns here.")));
 	}
 	CollectPatrolProblems(Messages);
+	CollectWaveProblems(Messages);
 	CollectGroupProblems(Messages);
 	FMessageLog(TEXT("MapCheck")).AddMessages(Messages);
 }
@@ -163,7 +159,14 @@ void AAgEnemySpawner::BeginPlay()
 {
 	Super::BeginPlay();
 
-	Spawn();
+	if (!IsWaveSpawner())
+	{
+		Spawn();
+	}
+	else if (!EnemyClass.IsNull())
+	{
+		Load();
+	}
 }
 
 void AAgEnemySpawner::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -187,6 +190,17 @@ void AAgEnemySpawner::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	Super::EndPlay(EndPlayReason);
 }
 
+void AAgEnemySpawner::Load()
+{
+	bLoading = true;
+	LoadHandle = UAssetManager::GetStreamableManager().RequestAsyncLoad(EnemyClass.ToSoftObjectPath(), FStreamableDelegate::CreateUObject(this, &ThisClass::HandleClassLoaded));
+	// 엔진은 경로가 잘못된 요청에는 핸들도 완료 알림도 주지 않습니다.
+	if (!LoadHandle)
+	{
+		HandleClassLoaded();
+	}
+}
+
 void AAgEnemySpawner::HandleClassLoaded()
 {
 	LoadedClass = EnemyClass.Get();
@@ -208,7 +222,7 @@ void AAgEnemySpawner::HandleAssetsLoaded()
 	AbilitySet = UAgAssetManager::Get().LoadData<UAgAbilitySet>(LoadedClass->GetDefaultObject<AAgEnemyCharacter>()->GetCharacterDataId());
 	// 미리 읽은 에셋을 묶음이 붙잡은 뒤에 핸들을 놓습니다.
 	LoadHandle.Reset();
-	if (!bSpawnHeld)
+	if (!IsWaveSpawner() && !bSpawnHeld)
 	{
 		SpawnEnemy();
 	}
@@ -224,9 +238,9 @@ void AAgEnemySpawner::SpawnEnemy()
 	if (Enemy)
 	{
 		// 그룹 등록(BeginPlay)과 AI 시작(컴포넌트 초기화)이 생성을 마칠 때 일어나므로 그 전에 줍니다.
-		Enemy->SetPlacement(PatrolRoute, GroupId);
+		Enemy->SetPlacement(PatrolRoute, IsWaveSpawner() ? WaveId : GroupId, IsWaveSpawner());
 		Enemy->FinishSpawning(Transform);
-		if (!bRespawnOnRest)
+		if (RemembersDefeat())
 		{
 			if (UAbilitySystemComponent* ASC = Enemy->GetAbilitySystemComponent())
 			{
@@ -237,9 +251,14 @@ void AAgEnemySpawner::SpawnEnemy()
 	}
 }
 
+bool AAgEnemySpawner::RemembersDefeat() const
+{
+	return !IsWaveSpawner() && !bRespawnOnRest;
+}
+
 void AAgEnemySpawner::HandleEnemyDeadChanged(const FGameplayTag Tag, int32 NewCount)
 {
-	if (NewCount > 0 && !bRespawnOnRest)
+	if (NewCount > 0)
 	{
 		UAgSaveSubsystem::Get(this).AddDefeatedSpawner(*this);
 	}
@@ -342,9 +361,25 @@ void AAgEnemySpawner::CollectPatrolProblems(TArray<TSharedRef<FTokenizedMessage>
 	}
 }
 
+void AAgEnemySpawner::CollectWaveProblems(TArray<TSharedRef<FTokenizedMessage>>& OutMessages) const
+{
+	if (!IsWaveSpawner())
+	{
+		return;
+	}
+	if (!UAgQuestSet::GetWaveIds().Contains(WaveId.ToString()))
+	{
+		OutMessages.Add(AAgPatrolRoute::MakeWarning(*this, FString::Printf(TEXT("Wave '%s' is missing in Quests.json, so nothing spawns here."), *WaveId.ToString())));
+	}
+	if (GetIsSpatiallyLoaded())
+	{
+		OutMessages.Add(AAgPatrolRoute::MakeWarning(*this, TEXT("Turn off Is Spatially Loaded. An unloaded spawner removes its wave enemy.")));
+	}
+}
+
 void AAgEnemySpawner::CollectGroupProblems(TArray<TSharedRef<FTokenizedMessage>>& OutMessages) const
 {
-	if (GroupId.IsNone())
+	if (IsWaveSpawner() || GroupId.IsNone())
 	{
 		return;
 	}

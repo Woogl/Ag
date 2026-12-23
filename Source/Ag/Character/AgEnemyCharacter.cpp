@@ -170,10 +170,11 @@ bool AAgEnemyCharacter::IsRunningPattern() const
 	return false;
 }
 
-void AAgEnemyCharacter::SetPlacement(AAgPatrolRoute* InPatrolRoute, FName InGroupId)
+void AAgEnemyCharacter::SetPlacement(AAgPatrolRoute* InPatrolRoute, FName InGroupId, bool bInAlwaysNoticesTarget)
 {
 	PatrolRoute = InPatrolRoute;
 	GroupId = InGroupId;
+	bAlwaysNoticesTarget = bInAlwaysNoticesTarget;
 }
 
 void AAgEnemyCharacter::PreInitializeComponents()
