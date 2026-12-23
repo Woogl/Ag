@@ -47,6 +47,42 @@
       "AttackType": "Normal"
     }
   },
+  "Card": {
+    "Class": "/Game/Projectiles/BP_Card.BP_Card_C",
+    "Speed": 2500,
+    "Range": 2500,
+    "bDestroyOnHit": true,
+    "Damage": {
+      "HPMultiplier": 0.8,
+      "PPMultiplier": 2,
+      "HitReaction": "Flinch",
+      "AttackType": "Normal"
+    }
+  },
+  "VolleyCard": {
+    "Class": "/Game/Projectiles/BP_Card.BP_Card_C",
+    "Speed": 2500,
+    "Range": 2500,
+    "bDestroyOnHit": true,
+    "Damage": {
+      "HPMultiplier": 0.6,
+      "PPMultiplier": 2,
+      "HitReaction": "Flinch",
+      "AttackType": "Normal"
+    }
+  },
+  "UnblockableCard": {
+    "Class": "/Game/Projectiles/BP_Card.BP_Card_C",
+    "Speed": 2500,
+    "Range": 2500,
+    "bDestroyOnHit": true,
+    "Damage": {
+      "HPMultiplier": 1.5,
+      "PPMultiplier": 0,
+      "HitReaction": "KnockUp",
+      "AttackType": "Unblockable"
+    }
+  },
   "GroundSlamShockwave": {
     "Class": "/Game/Projectiles/BP_Earthquake.BP_Earthquake_C",
     "Speed": 1500,

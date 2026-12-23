@@ -89,6 +89,50 @@
     "PhaseTransitionHPRatios": [0.65],
     "Effects": ["PPRegen"]
   },
+  "Magician": {
+    "DisplayName": "LOCTABLE(\"StringTable\", \"Character.Magician\")",
+    "Team": "Enemy",
+    "Toughness": "Medium",
+    "Attributes": {
+      "HP": 5500,
+      "MaxHP": 5500,
+      "PP": 1500,
+      "MaxPP": 1500,
+      "ATK": 200,
+      "DEF": 100,
+      "MOV": 250
+    },
+    "Abilities": [
+      "CaneStrike",
+      "CardThrow",
+      "FeintCard",
+      "FeintDash",
+      "CanePush",
+      "CardVolley",
+      "CaneFlurry2",
+      "CaneFlurry3",
+      "CaneFlurry4",
+      "TrickCombo",
+      "MagicianBackstep",
+      "Flinch",
+      "FlinchAir",
+      "KnockDown",
+      "KnockUp",
+      "Juggle",
+      "Groggy",
+      "Executed",
+      "PhaseTransition",
+      "EnemyLockOn"
+    ],
+    "AI": {
+      "PostPatternDelayTime": {"Min": 1.5, "Max": 1.8},
+      "PreferredDistance": {"Min": 400, "Max": 1000},
+      "SightDistance": 2500,
+      "SightAngle": 120
+    },
+    "PhaseTransitionHPRatios": [0.6],
+    "Effects": ["PPRegen"]
+  },
   "Sandbag": {
     "DisplayName": "LOCTABLE(\"StringTable\", \"Character.Sandbag\")",
     "Team": "Neutral",
