@@ -267,7 +267,7 @@
     "AbilityTriggers": [
       {"TriggerTag": "Event.Break.Impulse"}
     ],
-    "Targeting": {"TargetSpacing": 100},
+    "Targeting": {"TargetSpacing": 60},
     "Tasks": [
       {"Task": "ApplyEffect", "Effect": "ParryReward"}
     ],
@@ -918,15 +918,15 @@
   },
   "CaneStrike": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
       "Asset": "/Game/Animations/AM_Magician_CaneStrike.AM_Magician_CaneStrike",
       "Sections": {
         "Attack1": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.45, "bWarpTranslation": true},
-          {"Task": "WeaponHit", "Start": 0.45, "End": 0.55, "Damage": {"HPMultiplier": 1, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
-          {"Task": "Transition", "Start": 0.75, "ToSection": "Attack2", "BlendTime": 0.15}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.85, "End": 0.95, "Damage": {"HPMultiplier": 1, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 1.15, "ToSection": "Attack2", "BlendTime": 0.15}
         ],
         "Attack2": [
           {"Task": "RootMotion", "Start": 0, "End": 0.4337, "bWarpTranslation": true},
@@ -938,15 +938,15 @@
   },
   "CardThrow": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 3,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
       "Asset": "/Game/Animations/AM_Magician_CardThrow.AM_Magician_CardThrow",
       "Sections": {
         "Default": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.5, "bWarpTranslation": false},
-          {"Task": "SpawnActor", "Start": 0.5, "Actor": "Card", "SocketName": "hand_l"}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": false},
+          {"Task": "SpawnActor", "Start": 0.85, "Actor": "Card", "SocketName": "hand_l"}
         ]
       }
     },
@@ -954,7 +954,7 @@
   },
   "FeintCard": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 6,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -965,8 +965,8 @@
           {"Task": "Transition", "Start": 0.79, "ToSection": "Throw", "BlendTime": 0.2}
         ],
         "Throw": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.5, "bWarpTranslation": false},
-          {"Task": "SpawnActor", "Start": 0.5, "Actor": "Card", "SocketName": "hand_l"}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": false},
+          {"Task": "SpawnActor", "Start": 0.85, "Actor": "Card", "SocketName": "hand_l"}
         ]
       }
     },
@@ -974,7 +974,7 @@
   },
   "FeintDash": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 8,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -1002,15 +1002,15 @@
   },
   "CanePush": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 6,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
       "Asset": "/Game/Animations/AM_Magician_CanePush.AM_Magician_CanePush",
       "Sections": {
         "Default": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.4667, "bWarpTranslation": false},
-          {"Task": "WeaponHit", "Start": 0.4667, "End": 0.5867, "Damage": {"HPMultiplier": 0.5, "PPMultiplier": 0.8, "HitReaction": "KnockDown", "AttackType": "Normal"}}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": false},
+          {"Task": "WeaponHit", "Start": 0.85, "End": 0.97, "Damage": {"HPMultiplier": 0.5, "PPMultiplier": 0.8, "HitReaction": "KnockDown", "AttackType": "Impulse"}}
         ]
       }
     },
@@ -1018,16 +1018,16 @@
   },
   "CardVolley": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 10,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
       "Asset": "/Game/Animations/AM_Magician_CardVolley.AM_Magician_CardVolley",
       "Sections": {
         "Attack1": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.5, "bWarpTranslation": false},
-          {"Task": "SpawnActor", "Start": 0.5, "Actor": "VolleyCard", "SocketName": "hand_l"},
-          {"Task": "Transition", "Start": 0.65, "ToSection": "Attack2", "BlendTime": 0.15}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": false},
+          {"Task": "SpawnActor", "Start": 0.85, "Actor": "VolleyCard", "SocketName": "hand_l"},
+          {"Task": "Transition", "Start": 1.0, "ToSection": "Attack2", "BlendTime": 0.15}
         ],
         "Attack2": [
           {"Task": "RootMotion", "Start": 0, "End": 0.29, "bWarpTranslation": false},
@@ -1044,16 +1044,16 @@
   },
   "CaneFlurry2": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 8,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
       "Asset": "/Game/Animations/AM_Magician_CaneFlurry2.AM_Magician_CaneFlurry2",
       "Sections": {
         "Attack1": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.3357, "bWarpTranslation": true},
-          {"Task": "WeaponHit", "Start": 0.3357, "End": 0.4357, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
-          {"Task": "Transition", "Start": 0.5857, "ToSection": "Attack2", "BlendTime": 0.15}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.85, "End": 0.95, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 1.1, "ToSection": "Attack2", "BlendTime": 0.15}
         ],
         "Attack2": [
           {"Task": "RootMotion", "Start": 0, "End": 0.3527, "bWarpTranslation": true},
@@ -1075,16 +1075,16 @@
   },
   "CaneFlurry3": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 8,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
       "Asset": "/Game/Animations/AM_Magician_CaneFlurry3.AM_Magician_CaneFlurry3",
       "Sections": {
         "Attack1": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.3357, "bWarpTranslation": true},
-          {"Task": "WeaponHit", "Start": 0.3357, "End": 0.4357, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
-          {"Task": "Transition", "Start": 0.5857, "ToSection": "Attack2", "BlendTime": 0.15}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.85, "End": 0.95, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 1.1, "ToSection": "Attack2", "BlendTime": 0.15}
         ],
         "Attack2": [
           {"Task": "RootMotion", "Start": 0, "End": 0.3527, "bWarpTranslation": true},
@@ -1106,16 +1106,16 @@
   },
   "CaneFlurry4": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 8,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
       "Asset": "/Game/Animations/AM_Magician_CaneFlurry4.AM_Magician_CaneFlurry4",
       "Sections": {
         "Attack1": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.3357, "bWarpTranslation": true},
-          {"Task": "WeaponHit", "Start": 0.3357, "End": 0.4357, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
-          {"Task": "Transition", "Start": 0.5857, "ToSection": "Attack2", "BlendTime": 0.15}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.85, "End": 0.95, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 1.1, "ToSection": "Attack2", "BlendTime": 0.15}
         ],
         "Attack2": [
           {"Task": "RootMotion", "Start": 0, "End": 0.3527, "bWarpTranslation": true},
@@ -1137,7 +1137,7 @@
   },
   "TrickCombo": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 12,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -1148,18 +1148,18 @@
           {"Task": "Transition", "Start": 0.79, "ToSection": "Throw", "BlendTime": 0.2}
         ],
         "Throw": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.5, "bWarpTranslation": false},
-          {"Task": "SpawnActor", "Start": 0.5, "Actor": "Card", "SocketName": "hand_l"},
-          {"Task": "Transition", "Start": 0.65, "ToSection": "Start", "BlendTime": 0.15}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": false},
+          {"Task": "SpawnActor", "Start": 0.85, "Actor": "Card", "SocketName": "hand_l"},
+          {"Task": "Transition", "Start": 1.0, "ToSection": "Start", "BlendTime": 0.15}
         ],
         "Start": [
           {"Task": "RootMotion", "Start": 0, "End": 0.817, "bWarpTranslation": false}
         ],
         "Dash": [
           {"Task": "RootMotion", "Start": 0, "End": 0.0833, "bWarpTranslation": false},
-          {"Task": "Dash", "Start": 0.1, "EndSection": "Hold", "Speed": 2000, "HomingTurnRate": 135, "Overshoot": 150, "MaxDistance": 1500},
-          {"Task": "WeaponHit", "Start": 0.1, "EndSection": "Hold", "Damage": {"HPMultiplier": 2, "PPMultiplier": 0, "HitReaction": "KnockUp", "AttackType": "Unblockable"}},
-          {"Task": "ApplyEffect", "Start": 0.1, "EndSection": "Hold", "Effect": "PassThrough"}
+          {"Task": "Dash", "Start": 0.23, "EndSection": "Hold", "Speed": 2000, "HomingTurnRate": 135, "Overshoot": 150, "MaxDistance": 1500},
+          {"Task": "WeaponHit", "Start": 0.23, "EndSection": "Hold", "Damage": {"HPMultiplier": 2, "PPMultiplier": 0, "HitReaction": "KnockUp", "AttackType": "Repulse"}},
+          {"Task": "ApplyEffect", "Start": 0.23, "EndSection": "Hold", "Effect": "PassThrough"}
         ],
         "Hold": [
           {"Task": "Transition", "Start": 0, "TagRemoved": "State.Dashing", "ToSection": "Recover", "BlendTime": 0.1}
@@ -1170,7 +1170,7 @@
   },
   "MagicianBackstep": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 4,
     "Montage": {
       "Asset": "/Game/Animations/AM_Magician_Backstep.AM_Magician_Backstep",

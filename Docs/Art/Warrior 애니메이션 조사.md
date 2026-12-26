@@ -27,7 +27,7 @@
 - 시퀀스 폴더: `/Game/Fab/ARPG_Pack/ARPG_Warrior/Animations_UE5`.
 - 에셋 이름은 표의 모션 이름 앞에 `ARPG_Warrior_Anim_UE_`를 붙입니다.
 - 스켈레톤: `/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin`.
-- 현재 루트 모션 활성 11개, 강제 루트 고정 4개. 원본 팩의 기본값과 현재 프로젝트 설정을 구분합니다.
+- 현재 루트 모션 활성 13개, 강제 루트 고정 4개. 원본 팩의 기본값과 현재 프로젝트 설정을 구분합니다.
 - 노티파이가 있는 시퀀스 0개. 애디티브 시퀀스 0개.
 - `_IPC`와 `_Rootmotion`은 별개의 시퀀스입니다. 이름의 `_Rootmotion`은 루트 본 이동 데이터가 있다는 뜻이며, 현재 `Enable Root Motion` 설정과 같은 뜻이 아닙니다.
 
@@ -46,7 +46,7 @@
 - `Attack_Heavy1_Start`는 뒤로 물러나는 준비 구간이고 `Attack_Heavy1`은 전진하는 발동 구간입니다. `Attack_Heavy_Mid`와 그 회전 변형은 별도 시퀀스이므로 유지 시간은 해당 동작의 기획에서 정합니다.
 - 공중 공격에는 Start·Mid·End 외에 `Attack_Airborne`과 `Attack_Airborne_Landing`이 있습니다. 점프·낙하·착지 동작과 함께 비교할 수 있습니다.
 - 처형 공격자는 `Execute`, `Execute_B`, `Execute_B2`, 피해자는 `Executed`, `Executed_B`, `Executed_B_2`, `Executed_Death`입니다. 이름에 같은 B가 있어도 대응 상대·시작 위치·동기화 시각은 시각적으로 맞춰 확인해야 합니다.
-- 현재 루트 모션을 켠 시퀀스는 `Execute`, `Executed`, `Executed_Death`와 모든 캐릭터의 옆 움찔에 쓰는 `Hit9`·`Hit10`입니다([아트 표현 사양](<아트 표현 사양.md#피격-모션>)). 가면 마술사 패턴에 쓰는 `Attack_Combo1`, `Attack_ComboB1`·`B2`·`B3`·`B5`, `Dodge`도 켰습니다([보스 캐릭터 - 가면 마술사](<../Design/Content/보스 캐릭터 - 가면 마술사.md>)). `Turn_45L`·`45R`·`90L`·`90R`은 강제 루트 고정 상태입니다.
+- 현재 루트 모션을 켠 시퀀스는 `Execute`, `Executed`, `Executed_Death`와 모든 캐릭터의 옆 움찔에 쓰는 `Hit9`·`Hit10`입니다([아트 표현 사양](<아트 표현 사양.md#피격-모션>)). 가면 마술사 패턴에 쓰는 `Attack_Combo1`, `Attack_ComboB1`·`B2`·`B3`·`B5`, `Attack_Heavy1_Start`, `Attack_Heavy1`, `Dodge`도 켰습니다([보스 캐릭터 - 가면 마술사](<../Design/Content/보스 캐릭터 - 가면 마술사.md>)). `Turn_45L`·`45R`·`90L`·`90R`은 강제 루트 고정 상태입니다.
 
 ## 처형·기상 자세
 
@@ -112,8 +112,8 @@
 | [Attack_Dodge](<GIF/Warrior/ARPG_Warrior_Anim_UE_Attack_Dodge.gif>) | 0.950 | 57 | 2.33 | 0.00 | 0.00 | 0.00 | 0.0 | — |
 | [Attack_Dodge_to_Combo1](<GIF/Warrior/ARPG_Warrior_Anim_UE_Attack_Dodge_to_Combo1.gif>) | 0.817 | 49 | 1.29 | 0.00 | 0.00 | 0.00 | 0.0 | — |
 | [Attack_Evade](<GIF/Warrior/ARPG_Warrior_Anim_UE_Attack_Evade.gif>) | 0.983 | 59 | 0.75 | 0.00 | 0.00 | 0.00 | 0.0 | — |
-| [Attack_Heavy1](<GIF/Warrior/ARPG_Warrior_Anim_UE_Attack_Heavy1.gif>) | 0.750 | 45 | 2.89 | 0.00 | 0.00 | 0.00 | 0.0 | — |
-| [Attack_Heavy1_Start](<GIF/Warrior/ARPG_Warrior_Anim_UE_Attack_Heavy1_Start.gif>) | 0.817 | 49 | -0.26 | 0.00 | 0.00 | 0.00 | 0.0 | — |
+| [Attack_Heavy1](<GIF/Warrior/ARPG_Warrior_Anim_UE_Attack_Heavy1.gif>) | 0.750 | 45 | 2.89 | 0.00 | 0.00 | 0.00 | 0.0 | RM |
+| [Attack_Heavy1_Start](<GIF/Warrior/ARPG_Warrior_Anim_UE_Attack_Heavy1_Start.gif>) | 0.817 | 49 | -0.26 | 0.00 | 0.00 | 0.00 | 0.0 | RM |
 | [Attack_Heavy2](<GIF/Warrior/ARPG_Warrior_Anim_UE_Attack_Heavy2.gif>) | 0.817 | 49 | 0.95 | 0.00 | 0.00 | 0.00 | 0.0 | — |
 | [Attack_HeavyB](<GIF/Warrior/ARPG_Warrior_Anim_UE_Attack_HeavyB.gif>) | 1.150 | 69 | 2.24 | 0.00 | 0.00 | 0.00 | 0.0 | — |
 | [Attack_Heavy_Mid](<GIF/Warrior/ARPG_Warrior_Anim_UE_Attack_Heavy_Mid.gif>) | 0.983 | 59 | 0.00 | 0.00 | 0.00 | 0.00 | 0.0 | — |
