@@ -924,9 +924,9 @@
       "Asset": "/Game/Animations/AM_Magician_CaneStrike.AM_Magician_CaneStrike",
       "Sections": {
         "Attack1": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.45, "bWarpTranslation": true},
-          {"Task": "WeaponHit", "Start": 0.45, "End": 0.55, "Damage": {"HPMultiplier": 1, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
-          {"Task": "Transition", "Start": 0.75, "ToSection": "Attack2", "BlendTime": 0.15}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.85, "End": 0.95, "Damage": {"HPMultiplier": 1, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 1.15, "ToSection": "Attack2", "BlendTime": 0.15}
         ],
         "Attack2": [
           {"Task": "RootMotion", "Start": 0, "End": 0.4337, "bWarpTranslation": true},
@@ -1009,8 +1009,8 @@
       "Asset": "/Game/Animations/AM_Magician_CanePush.AM_Magician_CanePush",
       "Sections": {
         "Default": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.4667, "bWarpTranslation": false},
-          {"Task": "WeaponHit", "Start": 0.4667, "End": 0.5867, "Damage": {"HPMultiplier": 0.5, "PPMultiplier": 0.8, "HitReaction": "KnockDown", "AttackType": "Normal"}}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": false},
+          {"Task": "WeaponHit", "Start": 0.85, "End": 0.97, "Damage": {"HPMultiplier": 0.5, "PPMultiplier": 0.8, "HitReaction": "KnockDown", "AttackType": "Normal"}}
         ]
       }
     },
@@ -1051,9 +1051,9 @@
       "Asset": "/Game/Animations/AM_Magician_CaneFlurry2.AM_Magician_CaneFlurry2",
       "Sections": {
         "Attack1": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.3357, "bWarpTranslation": true},
-          {"Task": "WeaponHit", "Start": 0.3357, "End": 0.4357, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
-          {"Task": "Transition", "Start": 0.5857, "ToSection": "Attack2", "BlendTime": 0.15}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.85, "End": 0.95, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 1.1, "ToSection": "Attack2", "BlendTime": 0.15}
         ],
         "Attack2": [
           {"Task": "RootMotion", "Start": 0, "End": 0.3527, "bWarpTranslation": true},
@@ -1082,9 +1082,9 @@
       "Asset": "/Game/Animations/AM_Magician_CaneFlurry3.AM_Magician_CaneFlurry3",
       "Sections": {
         "Attack1": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.3357, "bWarpTranslation": true},
-          {"Task": "WeaponHit", "Start": 0.3357, "End": 0.4357, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
-          {"Task": "Transition", "Start": 0.5857, "ToSection": "Attack2", "BlendTime": 0.15}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.85, "End": 0.95, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 1.1, "ToSection": "Attack2", "BlendTime": 0.15}
         ],
         "Attack2": [
           {"Task": "RootMotion", "Start": 0, "End": 0.3527, "bWarpTranslation": true},
@@ -1113,9 +1113,9 @@
       "Asset": "/Game/Animations/AM_Magician_CaneFlurry4.AM_Magician_CaneFlurry4",
       "Sections": {
         "Attack1": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.3357, "bWarpTranslation": true},
-          {"Task": "WeaponHit", "Start": 0.3357, "End": 0.4357, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
-          {"Task": "Transition", "Start": 0.5857, "ToSection": "Attack2", "BlendTime": 0.15}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.85, "End": 0.95, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 1.1, "ToSection": "Attack2", "BlendTime": 0.15}
         ],
         "Attack2": [
           {"Task": "RootMotion", "Start": 0, "End": 0.3527, "bWarpTranslation": true},
