@@ -1157,9 +1157,9 @@
         ],
         "Dash": [
           {"Task": "RootMotion", "Start": 0, "End": 0.0833, "bWarpTranslation": false},
-          {"Task": "Dash", "Start": 0.1, "EndSection": "Hold", "Speed": 2000, "HomingTurnRate": 135, "Overshoot": 150, "MaxDistance": 1500},
-          {"Task": "WeaponHit", "Start": 0.1, "EndSection": "Hold", "Damage": {"HPMultiplier": 2, "PPMultiplier": 0, "HitReaction": "KnockUp", "AttackType": "Unblockable"}},
-          {"Task": "ApplyEffect", "Start": 0.1, "EndSection": "Hold", "Effect": "PassThrough"}
+          {"Task": "Dash", "Start": 0.23, "EndSection": "Hold", "Speed": 2000, "HomingTurnRate": 135, "Overshoot": 150, "MaxDistance": 1500},
+          {"Task": "WeaponHit", "Start": 0.23, "EndSection": "Hold", "Damage": {"HPMultiplier": 2, "PPMultiplier": 0, "HitReaction": "KnockUp", "AttackType": "Unblockable"}},
+          {"Task": "ApplyEffect", "Start": 0.23, "EndSection": "Hold", "Effect": "PassThrough"}
         ],
         "Hold": [
           {"Task": "Transition", "Start": 0, "TagRemoved": "State.Dashing", "ToSection": "Recover", "BlendTime": 0.1}
