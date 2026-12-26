@@ -1057,7 +1057,7 @@
         ],
         "Attack2": [
           {"Task": "RootMotion", "Start": 0, "End": 0.3527, "bWarpTranslation": true},
-          {"Task": "WeaponHit", "Start": 0.3527, "End": 0.4527, "Damage": {"HPMultiplier": 1.5, "PPMultiplier": 0, "HitReaction": "KnockUp", "AttackType": "Unblockable"}},
+          {"Task": "WeaponHit", "Start": 0.3527, "End": 0.4527, "Damage": {"HPMultiplier": 1.5, "PPMultiplier": 0, "HitReaction": "KnockUp", "AttackType": "Repulse"}},
           {"Task": "Transition", "Start": 0.6027, "ToSection": "Attack3", "BlendTime": 0.15}
         ],
         "Attack3": [
@@ -1093,7 +1093,7 @@
         ],
         "Attack3": [
           {"Task": "RootMotion", "Start": 0, "End": 0.3857, "bWarpTranslation": true},
-          {"Task": "WeaponHit", "Start": 0.3857, "End": 0.4857, "Damage": {"HPMultiplier": 1.5, "PPMultiplier": 0, "HitReaction": "KnockUp", "AttackType": "Unblockable"}},
+          {"Task": "WeaponHit", "Start": 0.3857, "End": 0.4857, "Damage": {"HPMultiplier": 1.5, "PPMultiplier": 0, "HitReaction": "KnockUp", "AttackType": "Repulse"}},
           {"Task": "Transition", "Start": 0.6357, "ToSection": "Attack4", "BlendTime": 0.15}
         ],
         "Attack4": [
@@ -1129,7 +1129,7 @@
         ],
         "Attack4": [
           {"Task": "RootMotion", "Start": 0, "End": 0.4027, "bWarpTranslation": true},
-          {"Task": "WeaponHit", "Start": 0.4027, "End": 0.5027, "Damage": {"HPMultiplier": 1.5, "PPMultiplier": 0, "HitReaction": "KnockUp", "AttackType": "Unblockable"}}
+          {"Task": "WeaponHit", "Start": 0.4027, "End": 0.5027, "Damage": {"HPMultiplier": 1.5, "PPMultiplier": 0, "HitReaction": "KnockUp", "AttackType": "Repulse"}}
         ]
       }
     },
