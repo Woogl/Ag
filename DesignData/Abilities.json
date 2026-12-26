@@ -945,8 +945,8 @@
       "Asset": "/Game/Animations/AM_Magician_CardThrow.AM_Magician_CardThrow",
       "Sections": {
         "Default": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.5, "bWarpTranslation": false},
-          {"Task": "SpawnActor", "Start": 0.5, "Actor": "Card", "SocketName": "hand_l"}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": false},
+          {"Task": "SpawnActor", "Start": 0.85, "Actor": "Card", "SocketName": "hand_l"}
         ]
       }
     },
@@ -965,8 +965,8 @@
           {"Task": "Transition", "Start": 0.79, "ToSection": "Throw", "BlendTime": 0.2}
         ],
         "Throw": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.5, "bWarpTranslation": false},
-          {"Task": "SpawnActor", "Start": 0.5, "Actor": "Card", "SocketName": "hand_l"}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": false},
+          {"Task": "SpawnActor", "Start": 0.85, "Actor": "Card", "SocketName": "hand_l"}
         ]
       }
     },
@@ -1025,9 +1025,9 @@
       "Asset": "/Game/Animations/AM_Magician_CardVolley.AM_Magician_CardVolley",
       "Sections": {
         "Attack1": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.5, "bWarpTranslation": false},
-          {"Task": "SpawnActor", "Start": 0.5, "Actor": "VolleyCard", "SocketName": "hand_l"},
-          {"Task": "Transition", "Start": 0.65, "ToSection": "Attack2", "BlendTime": 0.15}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": false},
+          {"Task": "SpawnActor", "Start": 0.85, "Actor": "VolleyCard", "SocketName": "hand_l"},
+          {"Task": "Transition", "Start": 1.0, "ToSection": "Attack2", "BlendTime": 0.15}
         ],
         "Attack2": [
           {"Task": "RootMotion", "Start": 0, "End": 0.29, "bWarpTranslation": false},
@@ -1148,9 +1148,9 @@
           {"Task": "Transition", "Start": 0.79, "ToSection": "Throw", "BlendTime": 0.2}
         ],
         "Throw": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.5, "bWarpTranslation": false},
-          {"Task": "SpawnActor", "Start": 0.5, "Actor": "Card", "SocketName": "hand_l"},
-          {"Task": "Transition", "Start": 0.65, "ToSection": "Start", "BlendTime": 0.15}
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": false},
+          {"Task": "SpawnActor", "Start": 0.85, "Actor": "Card", "SocketName": "hand_l"},
+          {"Task": "Transition", "Start": 1.0, "ToSection": "Start", "BlendTime": 0.15}
         ],
         "Start": [
           {"Task": "RootMotion", "Start": 0, "End": 0.817, "bWarpTranslation": false}
