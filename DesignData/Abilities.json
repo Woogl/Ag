@@ -267,7 +267,7 @@
     "AbilityTriggers": [
       {"TriggerTag": "Event.Break.Impulse"}
     ],
-    "Targeting": {"TargetSpacing": 100},
+    "Targeting": {"TargetSpacing": 60},
     "Tasks": [
       {"Task": "ApplyEffect", "Effect": "ParryReward"}
     ],
@@ -918,7 +918,7 @@
   },
   "CaneStrike": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
       "Asset": "/Game/Animations/AM_Magician_CaneStrike.AM_Magician_CaneStrike",
@@ -938,7 +938,7 @@
   },
   "CardThrow": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 3,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -954,7 +954,7 @@
   },
   "FeintCard": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 6,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -974,7 +974,7 @@
   },
   "FeintDash": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 8,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -1002,7 +1002,7 @@
   },
   "CanePush": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 6,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -1010,7 +1010,7 @@
       "Sections": {
         "Default": [
           {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": false},
-          {"Task": "WeaponHit", "Start": 0.85, "End": 0.97, "Damage": {"HPMultiplier": 0.5, "PPMultiplier": 0.8, "HitReaction": "KnockDown", "AttackType": "Normal"}}
+          {"Task": "WeaponHit", "Start": 0.85, "End": 0.97, "Damage": {"HPMultiplier": 0.5, "PPMultiplier": 0.8, "HitReaction": "KnockDown", "AttackType": "Impulse"}}
         ]
       }
     },
@@ -1018,7 +1018,7 @@
   },
   "CardVolley": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 10,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -1044,7 +1044,7 @@
   },
   "CaneFlurry2": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 8,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -1075,7 +1075,7 @@
   },
   "CaneFlurry3": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 8,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -1106,7 +1106,7 @@
   },
   "CaneFlurry4": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 8,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -1137,7 +1137,7 @@
   },
   "TrickCombo": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 12,
     "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
     "Montage": {
@@ -1158,7 +1158,7 @@
         "Dash": [
           {"Task": "RootMotion", "Start": 0, "End": 0.0833, "bWarpTranslation": false},
           {"Task": "Dash", "Start": 0.23, "EndSection": "Hold", "Speed": 2000, "HomingTurnRate": 135, "Overshoot": 150, "MaxDistance": 1500},
-          {"Task": "WeaponHit", "Start": 0.23, "EndSection": "Hold", "Damage": {"HPMultiplier": 2, "PPMultiplier": 0, "HitReaction": "KnockUp", "AttackType": "Unblockable"}},
+          {"Task": "WeaponHit", "Start": 0.23, "EndSection": "Hold", "Damage": {"HPMultiplier": 2, "PPMultiplier": 0, "HitReaction": "KnockUp", "AttackType": "Repulse"}},
           {"Task": "ApplyEffect", "Start": 0.23, "EndSection": "Hold", "Effect": "PassThrough"}
         ],
         "Hold": [
@@ -1170,7 +1170,7 @@
   },
   "MagicianBackstep": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Execution", "State.Dead", "State.NonCombat"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 4,
     "Montage": {
       "Asset": "/Game/Animations/AM_Magician_Backstep.AM_Magician_Backstep",
