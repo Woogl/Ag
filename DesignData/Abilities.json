@@ -292,7 +292,7 @@
     "AbilityTriggers": [
       {"TriggerTag": "Event.Break.Repulse"}
     ],
-    "Targeting": {"TargetSpacing": 100},
+    "Targeting": {"TargetSpacing": 60},
     "Tasks": [
       {"Task": "ApplyEffect", "Effect": "PerfectDodgeReward"},
       {"Task": "ApplyEffect", "Effect": "PerfectDodgeSlowMotion"}
