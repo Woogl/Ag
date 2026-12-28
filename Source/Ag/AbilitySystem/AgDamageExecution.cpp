@@ -14,10 +14,12 @@ namespace AgDamageExecutionPrivate
 	struct FAgDamageCaptures
 	{
 		FGameplayEffectAttributeCaptureDefinition ATK;
+		FGameplayEffectAttributeCaptureDefinition IMP;
 		FGameplayEffectAttributeCaptureDefinition DEF;
 
 		FAgDamageCaptures()
 			: ATK(UAgAttributeSet::GetATKAttribute(), EGameplayEffectAttributeCaptureSource::Source, true)
+			, IMP(UAgAttributeSet::GetIMPAttribute(), EGameplayEffectAttributeCaptureSource::Source, true)
 			, DEF(UAgAttributeSet::GetDEFAttribute(), EGameplayEffectAttributeCaptureSource::Target, false)
 		{
 		}
@@ -51,9 +53,9 @@ namespace AgDamageExecutionPrivate
 		return Target.GetCharacterData()->Team == EAgTeam::Player;
 	}
 
-	int32 CalculateDamage(float SourceATK, float Multiplier, float TargetDEF, float DefenseConstant, float Reduction = 1.f)
+	int32 CalculateDamage(float SourceStat, float Multiplier, float TargetDEF, float DefenseConstant, float Reduction = 1.f)
 	{
-		return FMath::RoundToInt(SourceATK * Multiplier * (DefenseConstant / (DefenseConstant + TargetDEF)) * Reduction);
+		return FMath::RoundToInt(SourceStat * Multiplier * (DefenseConstant / (DefenseConstant + TargetDEF)) * Reduction);
 	}
 
 	float GetBonusDamageRatio(const FGameplayEffectSpec& Spec, const AAgCharacterBase& Target, const FGameplayTagContainer& TargetTags, const UAgCombatRules& Rules)
@@ -86,6 +88,7 @@ namespace AgDamageExecutionPrivate
 UAgDamageExecution::UAgDamageExecution()
 {
 	RelevantAttributesToCapture.Add(AgDamageExecutionPrivate::GetCaptures().ATK);
+	RelevantAttributesToCapture.Add(AgDamageExecutionPrivate::GetCaptures().IMP);
 	RelevantAttributesToCapture.Add(AgDamageExecutionPrivate::GetCaptures().DEF);
 }
 
@@ -136,7 +139,9 @@ void UAgDamageExecution::Execute_Implementation(const FGameplayEffectCustomExecu
 	// 사망 판정이 그로기 판정보다 먼저이도록 HP를 먼저 낮춥니다.
 	Spec.AddDynamicAssetTag(AgGameplayTags::Effect_Damage_Result_Hit);
 	const int32 HPDamage = AgDamageExecutionPrivate::CalculateDamage(SourceATK, HPMultiplier, TargetDEF, Rules.DefenseConstant);
-	const int32 PPDamage = AgDamageExecutionPrivate::CalculateDamage(SourceATK, Spec.GetSetByCallerMagnitude(AgGameplayTags::SetByCaller_PPMultiplier), TargetDEF, Rules.DefenseConstant);
+	float SourceIMP = 0.f;
+	ExecutionParams.AttemptCalculateCapturedAttributeMagnitude(AgDamageExecutionPrivate::GetCaptures().IMP, EvaluateParameters, SourceIMP);
+	const int32 PPDamage = AgDamageExecutionPrivate::CalculateDamage(SourceIMP, Spec.GetSetByCallerMagnitude(AgGameplayTags::SetByCaller_PPMultiplier), TargetDEF, Rules.DefenseConstant);
 	AgDamageExecutionPrivate::AddOutput(OutExecutionOutput, UAgAttributeSet::GetHPAttribute(), -HPDamage);
 	AgDamageExecutionPrivate::AddOutput(OutExecutionOutput, UAgAttributeSet::GetPPAttribute(), -PPDamage);
 }

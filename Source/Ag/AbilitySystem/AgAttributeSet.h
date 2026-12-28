@@ -50,6 +50,10 @@ public:
 	ATTRIBUTE_ACCESSORS_BASIC(UAgAttributeSet, ATK)
 
 	UPROPERTY(BlueprintReadOnly, Category = "Stats")
+	FGameplayAttributeData IMP;
+	ATTRIBUTE_ACCESSORS_BASIC(UAgAttributeSet, IMP)
+
+	UPROPERTY(BlueprintReadOnly, Category = "Stats")
 	FGameplayAttributeData DEF;
 	ATTRIBUTE_ACCESSORS_BASIC(UAgAttributeSet, DEF)
 

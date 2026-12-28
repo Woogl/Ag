@@ -64,6 +64,9 @@ struct FAgAttributes
 	float ATK = 0.f;
 
 	UPROPERTY()
+	float IMP = 0.f;
+
+	UPROPERTY()
 	float DEF = 0.f;
 
 	UPROPERTY()
