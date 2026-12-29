@@ -929,8 +929,13 @@
           {"Task": "Transition", "Start": 1.15, "ToSection": "Attack2", "BlendTime": 0.15}
         ],
         "Attack2": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.4337, "bWarpTranslation": true},
-          {"Task": "WeaponHit", "Start": 0.4337, "End": 0.5337, "Damage": {"HPMultiplier": 1.2, "PPMultiplier": 1.1, "HitReaction": "KnockUp", "AttackType": "Normal"}}
+          {"Task": "RootMotion", "Start": 0, "End": 0.4, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.4, "End": 0.5, "Damage": {"HPMultiplier": 1, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 0.7, "ToSection": "Attack3", "BlendTime": 0.15}
+        ],
+        "Attack3": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.4, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.4, "End": 0.5, "Damage": {"HPMultiplier": 1.2, "PPMultiplier": 1.1, "HitReaction": "KnockUp", "AttackType": "Normal"}}
         ]
       }
     },
@@ -1000,22 +1005,6 @@
     },
     "PatternSelection": {"Phases": [1, 2], "Distance": {"Min": 500, "Max": 1500}, "Weight": 3}
   },
-  "CanePush": {
-    "AbilityTags": ["Ability.Enemy.Pattern"],
-    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
-    "Cooldown": 6,
-    "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
-    "Montage": {
-      "Asset": "/Game/Animations/AM_Magician_CanePush.AM_Magician_CanePush",
-      "Sections": {
-        "Default": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": false},
-          {"Task": "WeaponHit", "Start": 0.85, "End": 0.97, "Damage": {"HPMultiplier": 0.5, "PPMultiplier": 0.8, "HitReaction": "KnockDown", "AttackType": "Impulse"}}
-        ]
-      }
-    },
-    "PatternSelection": {"Phases": [1, 2], "Distance": {"Min": 0, "Max": 200}, "Weight": 2}
-  },
   "CardVolley": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
     "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
@@ -1041,6 +1030,32 @@
       }
     },
     "PatternSelection": {"Phases": [2], "Distance": {"Min": 400, "Max": 2500}, "Weight": 6}
+  },
+  "CaneOffbeat": {
+    "AbilityTags": ["Ability.Enemy.Pattern"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
+    "Cooldown": 12,
+    "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
+    "Montage": {
+      "Asset": "/Game/Animations/AM_Magician_CaneOffbeat.AM_Magician_CaneOffbeat",
+      "Sections": {
+        "Attack1": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.85, "End": 0.95, "Damage": {"HPMultiplier": 1, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 1.15, "ToSection": "Attack2", "BlendTime": 0.15}
+        ],
+        "Attack2": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.75, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.75, "End": 0.85, "Damage": {"HPMultiplier": 1, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 1, "ToSection": "Attack3", "BlendTime": 0.15}
+        ],
+        "Attack3": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.4, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.4, "End": 0.5, "Damage": {"HPMultiplier": 1.2, "PPMultiplier": 1.1, "HitReaction": "KnockUp", "AttackType": "Normal"}}
+        ]
+      }
+    },
+    "PatternSelection": {"Phases": [2], "Distance": {"Min": 0, "Max": 300}, "Weight": 1}
   },
   "CaneFlurry2": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
@@ -1134,6 +1149,43 @@
       }
     },
     "PatternSelection": {"Phases": [2], "Distance": {"Min": 0, "Max": 300}, "Weight": 2}
+  },
+  "CaneFinale": {
+    "AbilityTags": ["Ability.Enemy.Pattern"],
+    "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
+    "Cooldown": 12,
+    "Targeting": {"Preset": "Enemy", "Range": 5000, "TargetSpacing": 150},
+    "Montage": {
+      "Asset": "/Game/Animations/AM_Magician_CaneFinale.AM_Magician_CaneFinale",
+      "Sections": {
+        "Attack1": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.85, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.85, "End": 0.95, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 1.1, "ToSection": "Attack2", "BlendTime": 0.15}
+        ],
+        "Attack2": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.3527, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.3527, "End": 0.4527, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 0.6027, "ToSection": "Attack3", "BlendTime": 0.15}
+        ],
+        "Attack3": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.3857, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.3857, "End": 0.4857, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 1.1, "HitReaction": "Flinch", "AttackType": "Normal"}},
+          {"Task": "Transition", "Start": 0.6357, "ToSection": "Attack4", "BlendTime": 0.15}
+        ],
+        "Attack4": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.65, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.65, "End": 0.75, "Damage": {"HPMultiplier": 1.5, "PPMultiplier": 0, "HitReaction": "KnockUp", "AttackType": "Unblockable"}},
+          {"Task": "Transition", "Start": 0.9, "ToSection": "Attack5", "BlendTime": 0.15}
+        ],
+        "Attack5": [
+          {"Task": "RootMotion", "Start": 0, "End": 0.7, "bWarpTranslation": false},
+          {"Task": "RootMotion", "Start": 0.7, "End": 0.95, "bWarpTranslation": true},
+          {"Task": "WeaponHit", "Start": 0.95, "End": 1.07, "Damage": {"HPMultiplier": 1, "PPMultiplier": 1.1, "HitReaction": "KnockDown", "AttackType": "Impulse"}}
+        ]
+      }
+    },
+    "PatternSelection": {"Phases": [2], "Distance": {"Min": 0, "Max": 300}, "Weight": 4}
   },
   "TrickCombo": {
     "AbilityTags": ["Ability.Enemy.Pattern"],
