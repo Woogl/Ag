@@ -1298,13 +1298,16 @@
     "AbilityTags": ["Ability.Enemy.Pattern"],
     "ActivationBlockedTags": ["State.HitReaction", "State.Groggy", "State.Stun", "State.Execution", "State.Dead", "State.NonCombat"],
     "Cooldown": 8,
-    "Targeting": {"Preset": "Enemy", "Range": 1200, "TargetSpacing": 100},
+    "Targeting": {"Preset": "Enemy", "Range": 1200, "TargetSpacing": 120},
     "Montage": {
       "Asset": "/Game/Animations/AM_DaggerDoll_AmbushThrust.AM_DaggerDoll_AmbushThrust",
       "Sections": {
         "Default": [
-          {"Task": "RootMotion", "Start": 0, "End": 0.6, "bWarpTranslation": true},
-          {"Task": "RootMotion", "Direction": "Back", "Start": 0.6, "End": 1.74, "Distance": 0},
+          {"Task": "RootMotion", "Start": 0, "End": 0.25, "bWarpTranslation": false},
+          {"Task": "RootMotion", "Start": 0.25, "End": 0.54, "bWarpTranslation": true},
+          {"Task": "RootMotion", "Start": 0.54, "End": 0.63, "bWarpTranslation": true},
+          {"Task": "RootMotion", "Start": 0.63, "End": 0.72, "bWarpTranslation": true},
+          {"Task": "RootMotion", "Direction": "Back", "Start": 0.72, "End": 1.74, "Distance": 0},
           {"Task": "WeaponHit", "Start": 0.75, "End": 0.845, "Damage": {"HPMultiplier": 0.6, "PPMultiplier": 3.5, "HitReaction": "Flinch", "AttackType": "Normal"}}
         ]
       }
