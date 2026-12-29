@@ -1,2 +1,16 @@
 {
+  "AmusementPark_Circus": {
+    "Conditions": [
+      {"Type": "DeviceActivated", "Device": "AmusementPark_Circus_Device"}
+    ],
+    "Actions": [
+      {"Type": "Wave", "Wave": "AmusementPark_Circus_Wave1"},
+      {"Type": "Wave", "Wave": "AmusementPark_Circus_Wave2"},
+      {"Type": "Wave", "Wave": "AmusementPark_Circus_Wave3"},
+      {"Type": "Save"}
+    ],
+    "Results": [
+      {"Type": "UnlockDoor"}
+    ]
+  }
 }
